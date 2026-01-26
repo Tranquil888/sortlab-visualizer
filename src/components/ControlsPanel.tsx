@@ -1,6 +1,7 @@
-import { DEFAULT_ARRAY_SIZE, MIN_ARRAY_SIZE, MAX_ARRAY_SIZE, DEFAULT_SPEED, MIN_SPEED, MAX_SPEED } from '@/config/defaults'
+import { MIN_ARRAY_SIZE, MAX_ARRAY_SIZE, MIN_SPEED, MAX_SPEED } from '@/config/defaults'
 import type { AlgorithmId } from '@/algorithms/types'
 import type { ArrayType } from '@/utils/arrayGeneration'
+import { useI18n } from '../i18n'
 
 interface ControlsPanelProps {
   algorithm: AlgorithmId
@@ -39,14 +40,16 @@ export default function ControlsPanel({
   onShowBarValuesChange,
   algorithmOptions,
 }: ControlsPanelProps) {
+  const { t } = useI18n()
+
   return (
     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg space-y-6">
-      <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Controls</h2>
+      <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">{t.controls.title}</h2>
 
       {/* Algorithm Selection */}
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Algorithm
+          {t.controls.algorithm}
         </label>
         <select
           value={algorithm}
@@ -56,7 +59,7 @@ export default function ControlsPanel({
         >
           {algorithmOptions.map((opt) => (
             <option key={opt.id} value={opt.id}>
-              {opt.name}
+              {t.algorithms[opt.id]?.name || opt.name}
             </option>
           ))}
         </select>
@@ -65,7 +68,7 @@ export default function ControlsPanel({
       {/* Array Size */}
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Array Size: {arraySize}
+          {t.controls.arraySize}: {arraySize}
         </label>
         <input
           type="range"
@@ -81,7 +84,7 @@ export default function ControlsPanel({
       {/* Array Type */}
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Array Distribution
+          {t.controls.arrayDistribution}
         </label>
         <div className="space-y-2">
           {(['random', 'nearlySorted', 'reversed', 'fewUnique'] as ArrayType[]).map((type) => (
@@ -96,7 +99,10 @@ export default function ControlsPanel({
                 disabled={isPlaying}
               />
               <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">
-                {type === 'nearlySorted' ? 'Nearly Sorted' : type === 'fewUnique' ? 'Few Unique' : type}
+                {type === 'nearlySorted' ? t.controls.distributionTypes.nearlySorted : 
+                 type === 'fewUnique' ? t.controls.distributionTypes.fewUnique : 
+                 type === 'reversed' ? t.controls.distributionTypes.reversed : 
+                 t.controls.distributionTypes.random}
               </span>
             </label>
           ))}
@@ -106,7 +112,7 @@ export default function ControlsPanel({
       {/* Speed */}
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Speed: {speed}ms per step
+          {t.controls.speed}: {speed}{t.controls.speedUnit}
         </label>
         <input
           type="range"
@@ -127,7 +133,7 @@ export default function ControlsPanel({
             onChange={onShowBarValuesChange}
             className="mr-2"
           />
-          <span className="text-sm text-gray-700 dark:text-gray-300">Show Bar Values</span>
+          <span className="text-sm text-gray-700 dark:text-gray-300">{t.controls.showBarValues}</span>
         </label>
       </div>
 
@@ -138,27 +144,27 @@ export default function ControlsPanel({
           disabled={isPlaying}
           className="w-full px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
         >
-          Generate Array
+          {t.controls.generateArray}
         </button>
         <button
           onClick={onStartPause}
           className="w-full px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md transition-colors"
         >
-          {isPlaying ? 'Pause' : 'Start'}
+          {isPlaying ? t.controls.pause : t.controls.start}
         </button>
         <button
           onClick={onStep}
           disabled={isPlaying}
           className="w-full px-4 py-2 bg-yellow-500 hover:bg-yellow-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
         >
-          Step
+          {t.controls.step}
         </button>
         <button
           onClick={onReset}
           disabled={isPlaying}
           className="w-full px-4 py-2 bg-red-500 hover:bg-red-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
         >
-          Reset
+          {t.controls.reset}
         </button>
       </div>
     </div>

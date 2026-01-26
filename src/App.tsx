@@ -16,6 +16,8 @@ import {
 import type { AlgorithmId } from './algorithms/types'
 import type { ArrayType } from './utils/arrayGeneration'
 import type { SortStep } from './algorithms/types'
+import { I18nContext, defaultLanguage, translations } from './i18n'
+import type { Language } from './i18n/types'
 
 interface AppState {
   algorithm: AlgorithmId
@@ -32,6 +34,7 @@ interface AppState {
   }
   isDark: boolean
   showBarValues: boolean
+  language: Language
 }
 
 type AppAction =
@@ -47,6 +50,7 @@ type AppAction =
   | { type: 'TICK' }
   | { type: 'TOGGLE_THEME' }
   | { type: 'TOGGLE_SHOW_VALUES' }
+  | { type: 'SET_LANGUAGE'; payload: Language }
 
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -187,6 +191,9 @@ function appReducer(state: AppState, action: AppAction): AppState {
     case 'TOGGLE_SHOW_VALUES':
       return { ...state, showBarValues: !state.showBarValues }
 
+    case 'SET_LANGUAGE':
+      return { ...state, language: action.payload }
+
     default:
       return state
   }
@@ -201,6 +208,10 @@ function getInitialState(): AppState {
   // Check if dark mode is preferred
   const isDark = localStorage.getItem('theme') === 'dark' || 
     (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  
+  // Check if language is saved in localStorage
+  const savedLanguage = localStorage.getItem('language') as Language
+  const language = savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ru') ? savedLanguage : defaultLanguage
   
   if (isDark) {
     document.documentElement.classList.add('dark')
@@ -221,6 +232,7 @@ function getInitialState(): AppState {
     },
     isDark,
     showBarValues: false,
+    language,
   }
 }
 
@@ -252,7 +264,7 @@ function App() {
   const currentArray = currentStep?.array || state.array
   const algorithm = algorithms[state.algorithm]
   const algorithmOptions = getAllAlgorithmIds().map((id) => ({
-    id,
+    id: id as AlgorithmId,
     name: algorithms[id].name,
   }))
 
@@ -262,10 +274,16 @@ function App() {
     localStorage.setItem('theme', newIsDark ? 'dark' : 'light')
   }
 
+  const handleLanguageChange = (language: Language) => {
+    dispatch({ type: 'SET_LANGUAGE', payload: language })
+    localStorage.setItem('language', language)
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <Header isDark={state.isDark} onThemeToggle={handleThemeToggle} />
-      <div className="container mx-auto px-4 py-6 max-w-7xl">
+    <I18nContext.Provider value={{ language: state.language, t: translations[state.language], setLanguage: handleLanguageChange }}>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <Header isDark={state.isDark} onThemeToggle={handleThemeToggle} />
+        <div className="container mx-auto px-4 py-6 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Left Column - Controls */}
           <div className="lg:col-span-1">
@@ -309,8 +327,9 @@ function App() {
             />
           </div>
         </div>
+        </div>
       </div>
-    </div>
+    </I18nContext.Provider>
   )
 }
 
