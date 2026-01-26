@@ -68,8 +68,18 @@ function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'SET_ALGORITHM': {
       const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
-      const algorithm = algorithms[action.payload]
-      const steps = algorithm.sortFunction(newArray)
+      let steps: SortStep[]
+      
+      if (action.payload === 'custom' && state.customAlgorithmCode) {
+        // Use custom algorithm if available
+        const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
+        steps = result.success && result.steps ? result.steps : []
+      } else {
+        // Use built-in algorithm
+        const algorithm = algorithms[action.payload]
+        steps = algorithm.sortFunction(newArray)
+      }
+      
       return {
         ...state,
         algorithm: action.payload,
@@ -187,8 +197,18 @@ function appReducer(state: AppState, action: AppAction): AppState {
 
     case 'RESET': {
       const initialArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
-      const algorithm = algorithms[state.algorithm]
-      const steps = algorithm.sortFunction(initialArray)
+      let steps: SortStep[]
+      
+      if (state.algorithm === 'custom' && state.customAlgorithmCode) {
+        // Use custom algorithm if available
+        const result = validateCustomAlgorithm(state.customAlgorithmCode, initialArray)
+        steps = result.success && result.steps ? result.steps : []
+      } else {
+        // Use built-in algorithm
+        const algorithm = algorithms[state.algorithm]
+        steps = algorithm.sortFunction(initialArray)
+      }
+      
       return {
         ...state,
         array: initialArray,

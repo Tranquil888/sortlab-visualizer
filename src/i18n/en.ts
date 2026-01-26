@@ -94,6 +94,10 @@ export const en: Translation = {
       name: 'Shaker Sort',
       description: 'Also known as Cocktail Sort, this is a bidirectional bubble sort that sorts in both directions - left to right, then right to left.',
     },
+    custom: {
+      name: 'Custom Algorithm',
+      description: 'User-defined sorting algorithm implemented in JavaScript',
+    },
   },
   customAlgorithm: {
     title: 'Custom Algorithm',
