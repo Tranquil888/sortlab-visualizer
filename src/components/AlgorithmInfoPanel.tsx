@@ -5,14 +5,37 @@ interface AlgorithmInfoPanelProps {
   algorithm: AlgorithmMetadata
   comparisons: number
   swaps: number
+  isCustomAlgorithm?: boolean
+  hasValidCustomCode?: boolean
 }
 
 export default function AlgorithmInfoPanel({
   algorithm,
   comparisons,
   swaps,
+  isCustomAlgorithm = false,
+  hasValidCustomCode = false
 }: AlgorithmInfoPanelProps) {
   const { t } = useI18n()
+
+  // Show message when custom algorithm is selected but no valid code exists
+  if (isCustomAlgorithm && !hasValidCustomCode) {
+    return (
+      <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+        <div className="text-center py-8">
+          <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4">
+            {t.customAlgorithm?.noValidCode || 'No Valid Custom Algorithm'}
+          </h3>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">
+            {t.customAlgorithm?.writeAndTest || 'Write and test your custom algorithm in the Custom Algorithm panel to visualize it.'}
+          </p>
+          <p className="text-sm text-gray-500 dark:text-gray-500">
+            {t.customAlgorithm?.clickToggle || 'Click the "Custom Algorithm" button in the controls panel to get started.'}
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">

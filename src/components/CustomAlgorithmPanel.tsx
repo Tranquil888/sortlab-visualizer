@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useI18n } from '../i18n'
 
 interface CustomAlgorithmPanelProps {
@@ -8,6 +7,7 @@ interface CustomAlgorithmPanelProps {
   isTesting: boolean
   testResult: { success: boolean; message: string } | null
   isVisible: boolean
+  code: string // Add code as a prop
 }
 
 export default function CustomAlgorithmPanel({
@@ -16,52 +16,12 @@ export default function CustomAlgorithmPanel({
   onUseCustomAlgorithm,
   isTesting,
   testResult,
-  isVisible
+  isVisible,
+  code
 }: CustomAlgorithmPanelProps) {
   const { t } = useI18n()
-  const [code, setCode] = useState(`// Write your sorting algorithm in JavaScript
-// Your function should take an array of numbers and return a sorted array
-// Example:
-
-function customSort(arr) {
-  const steps = []
-  const array = [...arr] // Create a copy
-  
-  // Your sorting logic here
-  // Add steps for visualization:
-  // steps.push({
-  //   array: [...array],
-  //   action: 'compare',
-  //   indices: [i, j],
-  //   description: 'Comparing elements'
-  // })
-  
-  for (let i = 0; i < array.length - 1; i++) {
-    for (let j = 0; j < array.length - i - 1; j++) {
-      steps.push({
-        array: [...array],
-        action: 'compare',
-        indices: [j, j + 1],
-        description: \`Comparing \${array[j]} and \${array[j + 1]}\`
-      })
-      
-      if (array[j] > array[j + 1]) {
-        [array[j], array[j + 1]] = [array[j + 1], array[j]]
-        steps.push({
-          array: [...array],
-          action: 'swap',
-          indices: [j, j + 1],
-          description: \`Swapping \${array[j + 1]} and \${array[j]}\`
-        })
-      }
-    }
-  }
-  
-  return steps
-}`)
 
   const handleCodeChange = (newCode: string) => {
-    setCode(newCode)
     onCodeChange(newCode)
   }
 

@@ -107,5 +107,8 @@ export const en: Translation = {
     instruction2: 'Return an array of sorting steps',
     instruction3: 'Each step should include: array, action, indices',
     instruction4: 'Supported actions: compare, swap, move',
+    noValidCode: 'No Valid Custom Algorithm',
+    writeAndTest: 'Write and test your custom algorithm in the Custom Algorithm panel to visualize it.',
+    clickToggle: 'Click the "Custom Algorithm" button in the controls panel to get started.',
   },
 }

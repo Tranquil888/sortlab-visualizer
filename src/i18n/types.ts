@@ -71,5 +71,8 @@ export interface Translation {
     instruction2: string
     instruction3: string
     instruction4: string
+    noValidCode: string
+    writeAndTest: string
+    clickToggle: string
   }
 }

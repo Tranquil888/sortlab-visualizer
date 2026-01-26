@@ -83,8 +83,18 @@ function appReducer(state: AppState, action: AppAction): AppState {
 
     case 'GENERATE_ARRAY': {
       const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
-      const algorithm = algorithms[state.algorithm]
-      const steps = algorithm.sortFunction(newArray)
+      let steps: SortStep[]
+      
+      if (state.algorithm === 'custom' && state.customAlgorithmCode) {
+        // Use custom algorithm if available
+        const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
+        steps = result.success && result.steps ? result.steps : []
+      } else {
+        // Use built-in algorithm
+        const algorithm = algorithms[state.algorithm]
+        steps = algorithm.sortFunction(newArray)
+      }
+      
       return {
         ...state,
         array: newArray,
@@ -97,8 +107,18 @@ function appReducer(state: AppState, action: AppAction): AppState {
 
     case 'SET_ARRAY_SIZE': {
       const newArray = generateArray(state.arrayType, action.payload, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
-      const algorithm = algorithms[state.algorithm]
-      const steps = algorithm.sortFunction(newArray)
+      let steps: SortStep[]
+      
+      if (state.algorithm === 'custom' && state.customAlgorithmCode) {
+        // Use custom algorithm if available
+        const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
+        steps = result.success && result.steps ? result.steps : []
+      } else {
+        // Use built-in algorithm
+        const algorithm = algorithms[state.algorithm]
+        steps = algorithm.sortFunction(newArray)
+      }
+      
       return {
         ...state,
         arraySize: action.payload,
@@ -112,8 +132,18 @@ function appReducer(state: AppState, action: AppAction): AppState {
 
     case 'SET_ARRAY_TYPE': {
       const newArray = generateArray(action.payload, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
-      const algorithm = algorithms[state.algorithm]
-      const steps = algorithm.sortFunction(newArray)
+      let steps: SortStep[]
+      
+      if (state.algorithm === 'custom' && state.customAlgorithmCode) {
+        // Use custom algorithm if available
+        const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
+        steps = result.success && result.steps ? result.steps : []
+      } else {
+        // Use built-in algorithm
+        const algorithm = algorithms[state.algorithm]
+        steps = algorithm.sortFunction(newArray)
+      }
+      
       return {
         ...state,
         arrayType: action.payload,
@@ -273,6 +303,47 @@ function getInitialState(): AppState {
     document.documentElement.classList.add('dark')
   }
 
+  const defaultCode = `// Write your sorting algorithm in JavaScript
+// Your function should take an array of numbers and return a sorted array
+// Example:
+
+function customSort(arr) {
+  const steps = []
+  const array = [...arr] // Create a copy
+  
+  // Your sorting logic here
+  // Add steps for visualization:
+  // steps.push({
+  //   array: [...array],
+  //   action: 'compare',
+  //   indices: [i, j],
+  //   description: 'Comparing elements'
+  // })
+  
+  for (let i = 0; i < array.length - 1; i++) {
+    for (let j = 0; j < array.length - i - 1; j++) {
+      steps.push({
+        array: [...array],
+        action: 'compare',
+        indices: [j, j + 1],
+        description: \`Comparing \${array[j]} and \${array[j + 1]}\`
+      })
+      
+      if (array[j] > array[j + 1]) {
+        [array[j], array[j + 1]] = [array[j + 1], array[j]]
+        steps.push({
+          array: [...array],
+          action: 'swap',
+          indices: [j, j + 1],
+          description: \`Swapping \${array[j + 1]} and \${array[j]}\`
+        })
+      }
+    }
+  }
+  
+  return steps
+}`
+
   return {
     algorithm: initialAlgorithm,
     array: initialArray,
@@ -290,7 +361,7 @@ function getInitialState(): AppState {
     showBarValues: false,
     language,
     showCustomAlgorithm: false,
-    customAlgorithmCode: '',
+    customAlgorithmCode: defaultCode,
     customAlgorithmSteps: null,
     isTestingCustomAlgorithm: false,
     testResult: null,
@@ -415,12 +486,15 @@ function App() {
                 isTesting={state.isTestingCustomAlgorithm}
                 testResult={state.testResult}
                 onUseCustomAlgorithm={handleUseCustomAlgorithm}
+                code={state.customAlgorithmCode}
               />
             ) : (
               <AlgorithmInfoPanel
                 algorithm={algorithm}
                 comparisons={state.stats.comparisons}
                 swaps={state.stats.swaps}
+                isCustomAlgorithm={state.algorithm === 'custom'}
+                hasValidCustomCode={state.customAlgorithmSteps !== null}
               />
             )}
           </div>
