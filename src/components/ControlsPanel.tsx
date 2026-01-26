@@ -20,6 +20,8 @@ interface ControlsPanelProps {
   onReset: () => void
   onShowBarValuesChange: () => void
   algorithmOptions: { id: AlgorithmId; name: string }[]
+  onToggleCustomAlgorithm: () => void
+  showCustomAlgorithm: boolean
 }
 
 export default function ControlsPanel({
@@ -39,6 +41,8 @@ export default function ControlsPanel({
   onReset,
   onShowBarValuesChange,
   algorithmOptions,
+  onToggleCustomAlgorithm,
+  showCustomAlgorithm,
 }: ControlsPanelProps) {
   const { t } = useI18n()
 
@@ -135,6 +139,21 @@ export default function ControlsPanel({
           />
           <span className="text-sm text-gray-700 dark:text-gray-300">{t.controls.showBarValues}</span>
         </label>
+      </div>
+
+      {/* Custom Algorithm Toggle */}
+      <div>
+        <button
+          onClick={onToggleCustomAlgorithm}
+          disabled={isPlaying}
+          className={`w-full px-4 py-2 rounded-md transition-colors ${
+            showCustomAlgorithm
+              ? 'bg-purple-500 hover:bg-purple-600 text-white'
+              : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200'
+          } disabled:bg-gray-400 disabled:cursor-not-allowed`}
+        >
+          {showCustomAlgorithm ? (t.customAlgorithm?.title || 'Custom Algorithm') : (t.customAlgorithm?.title || 'Custom Algorithm')}
+        </button>
       </div>
 
       {/* Control Buttons */}

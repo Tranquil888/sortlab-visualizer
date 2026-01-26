@@ -95,4 +95,17 @@ export const ru: Translation = {
       description: 'Также известная как коктейльная сортировка, это двунаправленная сортировка пузырьком, которая сортирует в обоих направлениях - слева направо, затем справа налево.',
     },
   },
+  customAlgorithm: {
+    title: 'Пользовательский алгоритм',
+    description: 'Напишите свой алгоритм сортировки на JavaScript',
+    placeholder: 'Напишите ваш JavaScript код здесь...',
+    test: 'Тестировать алгоритм',
+    testing: 'Тестирование...',
+    visualize: 'Визуализировать алгоритм',
+    instructions: 'Инструкции:',
+    instruction1: 'Название функции должно быть "customSort"',
+    instruction2: 'Верните массив шагов сортировки',
+    instruction3: 'Каждый шаг должен включать: array, action, indices',
+    instruction4: 'Поддерживаемые действия: compare, swap, move',
+  },
 }

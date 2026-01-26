@@ -9,6 +9,7 @@ import { countingSort } from './countingSort'
 import { shellSort } from './shellSort'
 import { radixSort } from './radixSort'
 import { shakerSort } from './shakerSort'
+import { customSort } from './customSort'
 
 export const algorithms: Record<string, AlgorithmMetadata> = {
   bubble: {
@@ -255,6 +256,21 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'O(1)',
     sortFunction: shakerSort,
+  },
+  custom: {
+    id: 'custom',
+    name: 'Custom Algorithm',
+    description: 'User-defined sorting algorithm implemented in JavaScript',
+    pseudocode: `function customSort(arr):
+  // User-defined implementation
+  // Write your own sorting logic here`,
+    timeComplexity: {
+      best: 'Unknown',
+      average: 'Unknown',
+      worst: 'Unknown',
+    },
+    spaceComplexity: 'Unknown',
+    sortFunction: customSort,
   },
 }
 

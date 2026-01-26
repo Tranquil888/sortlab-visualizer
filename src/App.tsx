@@ -3,6 +3,7 @@ import Header from './components/Header'
 import ControlsPanel from './components/ControlsPanel'
 import VisualizationCanvas from './components/VisualizationCanvas'
 import AlgorithmInfoPanel from './components/AlgorithmInfoPanel'
+import CustomAlgorithmPanel from './components/CustomAlgorithmPanel'
 import { generateArray } from './utils/arrayGeneration'
 import { algorithms, getAllAlgorithmIds } from './algorithms'
 import {
@@ -18,6 +19,7 @@ import type { ArrayType } from './utils/arrayGeneration'
 import type { SortStep } from './algorithms/types'
 import { I18nContext, defaultLanguage, translations } from './i18n'
 import type { Language } from './i18n/types'
+import { validateCustomAlgorithm } from './utils/customAlgorithmValidator'
 
 interface AppState {
   algorithm: AlgorithmId
@@ -35,6 +37,11 @@ interface AppState {
   isDark: boolean
   showBarValues: boolean
   language: Language
+  showCustomAlgorithm: boolean
+  customAlgorithmCode: string
+  customAlgorithmSteps: SortStep[] | null
+  isTestingCustomAlgorithm: boolean
+  testResult: { success: boolean; message: string } | null
 }
 
 type AppAction =
@@ -51,6 +58,11 @@ type AppAction =
   | { type: 'TOGGLE_THEME' }
   | { type: 'TOGGLE_SHOW_VALUES' }
   | { type: 'SET_LANGUAGE'; payload: Language }
+  | { type: 'TOGGLE_CUSTOM_ALGORITHM' }
+  | { type: 'SET_CUSTOM_ALGORITHM_CODE'; payload: string }
+  | { type: 'TEST_CUSTOM_ALGORITHM'; payload: { code: string; testArray: number[] } }
+  | { type: 'SET_CUSTOM_ALGORITHM_RESULT'; payload: { success: boolean; message: string; steps?: SortStep[] } }
+  | { type: 'USE_CUSTOM_ALGORITHM' }
 
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -194,6 +206,50 @@ function appReducer(state: AppState, action: AppAction): AppState {
     case 'SET_LANGUAGE':
       return { ...state, language: action.payload }
 
+    case 'TOGGLE_CUSTOM_ALGORITHM':
+      return { ...state, showCustomAlgorithm: !state.showCustomAlgorithm }
+
+    case 'SET_CUSTOM_ALGORITHM_CODE':
+      return { ...state, customAlgorithmCode: action.payload }
+
+    case 'TEST_CUSTOM_ALGORITHM': {
+      return { ...state, isTestingCustomAlgorithm: true, testResult: null }
+    }
+
+    case 'SET_CUSTOM_ALGORITHM_RESULT': {
+      return {
+        ...state,
+        isTestingCustomAlgorithm: false,
+        testResult: { success: action.payload.success, message: action.payload.message },
+        customAlgorithmSteps: action.payload.steps || null
+      }
+    }
+
+    case 'USE_CUSTOM_ALGORITHM': {
+      if (!state.customAlgorithmSteps) {
+        return state
+      }
+      
+      const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
+      // Re-run the custom algorithm with the new array
+      const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
+      
+      if (result.success && result.steps) {
+        return {
+          ...state,
+          algorithm: 'custom',
+          array: newArray,
+          steps: result.steps,
+          currentStepIndex: 0,
+          isPlaying: false,
+          stats: { comparisons: 0, swaps: 0 },
+          showCustomAlgorithm: false // Hide the custom panel when using the algorithm
+        }
+      }
+      
+      return state
+    }
+
     default:
       return state
   }
@@ -233,6 +289,11 @@ function getInitialState(): AppState {
     isDark,
     showBarValues: false,
     language,
+    showCustomAlgorithm: false,
+    customAlgorithmCode: '',
+    customAlgorithmSteps: null,
+    isTestingCustomAlgorithm: false,
+    testResult: null,
   }
 }
 
@@ -279,6 +340,30 @@ function App() {
     localStorage.setItem('language', language)
   }
 
+  const handleTestCustomAlgorithm = () => {
+    const testArray = generateArray('random', 10, 1, 100)
+    dispatch({ type: 'TEST_CUSTOM_ALGORITHM', payload: { code: state.customAlgorithmCode, testArray } })
+    
+    // Validate the algorithm
+    const result = validateCustomAlgorithm(state.customAlgorithmCode, testArray)
+    dispatch({ 
+      type: 'SET_CUSTOM_ALGORITHM_RESULT', 
+      payload: { 
+        success: result.success, 
+        message: result.message,
+        steps: result.steps
+      } 
+    })
+  }
+
+  const handleCustomAlgorithmCodeChange = (code: string) => {
+    dispatch({ type: 'SET_CUSTOM_ALGORITHM_CODE', payload: code })
+  }
+
+  const handleUseCustomAlgorithm = () => {
+    dispatch({ type: 'USE_CUSTOM_ALGORITHM' })
+  }
+
   return (
     <I18nContext.Provider value={{ language: state.language, t: translations[state.language], setLanguage: handleLanguageChange }}>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -307,6 +392,8 @@ function App() {
               onReset={() => dispatch({ type: 'RESET' })}
               onShowBarValuesChange={() => dispatch({ type: 'TOGGLE_SHOW_VALUES' })}
               algorithmOptions={algorithmOptions}
+              onToggleCustomAlgorithm={() => dispatch({ type: 'TOGGLE_CUSTOM_ALGORITHM' })}
+              showCustomAlgorithm={state.showCustomAlgorithm}
             />
           </div>
 
@@ -319,12 +406,23 @@ function App() {
               showBarValues={state.showBarValues}
             />
 
-            {/* Algorithm Info Panel - Horizontal Layout */}
-            <AlgorithmInfoPanel
-              algorithm={algorithm}
-              comparisons={state.stats.comparisons}
-              swaps={state.stats.swaps}
-            />
+            {/* Algorithm Info Panel or Custom Algorithm Panel */}
+            {state.showCustomAlgorithm ? (
+              <CustomAlgorithmPanel
+                isVisible={true}
+                onCodeChange={handleCustomAlgorithmCodeChange}
+                onTestAlgorithm={handleTestCustomAlgorithm}
+                isTesting={state.isTestingCustomAlgorithm}
+                testResult={state.testResult}
+                onUseCustomAlgorithm={handleUseCustomAlgorithm}
+              />
+            ) : (
+              <AlgorithmInfoPanel
+                algorithm={algorithm}
+                comparisons={state.stats.comparisons}
+                swaps={state.stats.swaps}
+              />
+            )}
           </div>
         </div>
         </div>

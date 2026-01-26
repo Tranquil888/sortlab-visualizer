@@ -59,4 +59,17 @@ export interface Translation {
       description: string
     }
   }
+  customAlgorithm: {
+    title: string
+    description: string
+    placeholder: string
+    test: string
+    testing: string
+    visualize: string
+    instructions: string
+    instruction1: string
+    instruction2: string
+    instruction3: string
+    instruction4: string
+  }
 }

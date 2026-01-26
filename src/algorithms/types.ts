@@ -26,6 +26,7 @@ export type AlgorithmId =
   | 'shell'
   | 'radix'
   | 'shaker'
+  | 'custom'
 
 export interface AlgorithmMetadata {
   id: AlgorithmId

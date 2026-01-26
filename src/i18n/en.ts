@@ -95,4 +95,17 @@ export const en: Translation = {
       description: 'Also known as Cocktail Sort, this is a bidirectional bubble sort that sorts in both directions - left to right, then right to left.',
     },
   },
+  customAlgorithm: {
+    title: 'Custom Algorithm',
+    description: 'Write your own sorting algorithm in JavaScript',
+    placeholder: 'Write your JavaScript code here...',
+    test: 'Test Algorithm',
+    testing: 'Testing...',
+    visualize: 'Visualize Algorithm',
+    instructions: 'Instructions:',
+    instruction1: 'Function name should be "customSort"',
+    instruction2: 'Return an array of sorting steps',
+    instruction3: 'Each step should include: array, action, indices',
+    instruction4: 'Supported actions: compare, swap, move',
+  },
 }
