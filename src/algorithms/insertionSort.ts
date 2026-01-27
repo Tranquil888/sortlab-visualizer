@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Insertion Sort: Builds the sorted array one item at a time by inserting
@@ -43,6 +44,8 @@ export function insertionSort(array: number[]): SortStep[] {
     }
   }
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

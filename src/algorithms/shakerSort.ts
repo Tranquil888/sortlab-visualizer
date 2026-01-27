@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Shaker Sort (Cocktail Sort): Bidirectional bubble sort that sorts in both
@@ -65,6 +66,8 @@ export function shakerSort(array: number[]): SortStep[] {
     start++
   }
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

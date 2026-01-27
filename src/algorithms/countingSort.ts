@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Counting Sort: Non-comparison sorting algorithm that counts occurrences
@@ -60,6 +61,8 @@ export function countingSort(array: number[]): SortStep[] {
     description: 'Counting sort complete',
   })
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

@@ -6,8 +6,8 @@ import type { SoundConfig } from '../utils/audioManager'
  */
 
 export const DEFAULT_SOUND_CONFIG: SoundConfig = {
-  enabled: true,
-  volume: 0.3,
+  enabled: false, // Changed to false - sound is OFF by default
+  volume: 0.15, // Decreased from 0.3 to 0.15 (50% reduction)
   minFrequency: 120, // Hz - lowest audible frequency
   maxFrequency: 1212, // Hz - high but not annoying
   duration: 150, // milliseconds - short enough for rapid animations
@@ -25,19 +25,19 @@ export const SOUND_PRESETS = {
   
   quiet: {
     ...DEFAULT_SOUND_CONFIG,
-    volume: 0.15,
+    volume: 0.08, // Very quiet
     duration: 100,
   },
   
   loud: {
     ...DEFAULT_SOUND_CONFIG,
-    volume: 0.5,
+    volume: 0.25, // Still reasonable, not too loud
     duration: 200,
   },
   
   minimal: {
     ...DEFAULT_SOUND_CONFIG,
-    volume: 0.2,
+    volume: 0.1, // Minimal but audible
     duration: 80,
     attack: 5,
     decay: 20,
@@ -46,7 +46,7 @@ export const SOUND_PRESETS = {
   
   cinematic: {
     ...DEFAULT_SOUND_CONFIG,
-    volume: 0.4,
+    volume: 0.2, // Reduced from 0.4
     duration: 300,
     attack: 20,
     decay: 100,

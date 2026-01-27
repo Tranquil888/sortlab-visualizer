@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Radix Sort: Non-comparison sorting algorithm that sorts numbers by processing
@@ -58,6 +59,8 @@ export function radixSort(array: number[]): SortStep[] {
     }
   }
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

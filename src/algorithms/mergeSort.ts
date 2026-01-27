@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Merge Sort: Divide and conquer algorithm that splits the array in half,
@@ -114,6 +115,9 @@ export function mergeSort(array: number[]): SortStep[] {
   }
 
   sort(0, arr.length - 1)
-  return steps
+  
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

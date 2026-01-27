@@ -146,7 +146,10 @@ export default function ControlsPanel({
               onChange={(e) => onSoundConfigChange({ enabled: e.target.checked })}
               className="mr-2"
             />
-            <span className="text-sm text-gray-700 dark:text-gray-300">Enable Sound</span>
+            <span className="text-sm text-gray-700 dark:text-gray-300">
+              Enable Sound 
+              <span className="ml-1 text-xs text-blue-500 dark:text-blue-400 font-medium">(Beta)</span>
+            </span>
           </label>
         </div>
 

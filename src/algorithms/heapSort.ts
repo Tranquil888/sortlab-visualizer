@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Heap Sort: Builds a max heap from the array, then repeatedly extracts
@@ -82,6 +83,8 @@ export function heapSort(array: number[]): SortStep[] {
     heapify(i, 0)
   }
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 
