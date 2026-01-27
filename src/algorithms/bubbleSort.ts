@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Bubble Sort: Repeatedly steps through the list, compares adjacent elements
@@ -31,6 +32,8 @@ export function bubbleSort(array: number[]): SortStep[] {
     }
   }
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

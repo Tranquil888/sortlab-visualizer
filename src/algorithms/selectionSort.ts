@@ -1,4 +1,5 @@
 import type { SortStep } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Selection Sort: Finds the minimum element and places it at the beginning.
@@ -37,6 +38,8 @@ export function selectionSort(array: number[]): SortStep[] {
     }
   }
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

@@ -1,6 +1,7 @@
 import { MIN_ARRAY_SIZE, MAX_ARRAY_SIZE, MIN_SPEED, MAX_SPEED } from '@/config/defaults'
 import type { AlgorithmId } from '@/algorithms/types'
 import type { ArrayType } from '@/utils/arrayGeneration'
+import type { SoundConfig } from '@/utils/audioManager'
 import { useI18n } from '../i18n'
 
 interface ControlsPanelProps {
@@ -10,6 +11,7 @@ interface ControlsPanelProps {
   speed: number
   isPlaying: boolean
   showBarValues: boolean
+  soundConfig: SoundConfig
   onAlgorithmChange: (algorithm: AlgorithmId) => void
   onArraySizeChange: (size: number) => void
   onArrayTypeChange: (type: ArrayType) => void
@@ -19,6 +21,7 @@ interface ControlsPanelProps {
   onStep: () => void
   onReset: () => void
   onShowBarValuesChange: () => void
+  onSoundConfigChange: (config: Partial<SoundConfig>) => void
   algorithmOptions: { id: AlgorithmId; name: string }[]
   onToggleCustomAlgorithm: () => void
   showCustomAlgorithm: boolean
@@ -31,6 +34,7 @@ export default function ControlsPanel({
   speed,
   isPlaying,
   showBarValues,
+  soundConfig,
   onAlgorithmChange,
   onArraySizeChange,
   onArrayTypeChange,
@@ -40,6 +44,7 @@ export default function ControlsPanel({
   onStep,
   onReset,
   onShowBarValuesChange,
+  onSoundConfigChange,
   algorithmOptions,
   onToggleCustomAlgorithm,
   showCustomAlgorithm,
@@ -126,6 +131,41 @@ export default function ControlsPanel({
           onChange={(e) => onSpeedChange(parseInt(e.target.value))}
           className="w-full"
         />
+      </div>
+
+      {/* Sound Controls */}
+      <div className="space-y-4">
+        <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100">Sound Settings</h3>
+        
+        {/* Sound Toggle */}
+        <div>
+          <label className="flex items-center">
+            <input
+              type="checkbox"
+              checked={soundConfig.enabled}
+              onChange={(e) => onSoundConfigChange({ enabled: e.target.checked })}
+              className="mr-2"
+            />
+            <span className="text-sm text-gray-700 dark:text-gray-300">Enable Sound</span>
+          </label>
+        </div>
+
+        {/* Volume Control */}
+        {soundConfig.enabled && (
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Volume: {Math.round(soundConfig.volume * 100)}%
+            </label>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={soundConfig.volume * 100}
+              onChange={(e) => onSoundConfigChange({ volume: parseInt(e.target.value) / 100 })}
+              className="w-full"
+            />
+          </div>
+        )}
       </div>
 
       {/* Show Bar Values Toggle */}

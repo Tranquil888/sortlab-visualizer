@@ -14,9 +14,12 @@ import {
   DEFAULT_ARRAY_MIN,
   DEFAULT_ARRAY_MAX,
 } from './config/defaults'
+import { DEFAULT_SOUND_CONFIG } from './config/soundConfig'
+import { audioManager } from './utils/audioManager'
 import type { AlgorithmId } from './algorithms/types'
 import type { ArrayType } from './utils/arrayGeneration'
 import type { SortStep } from './algorithms/types'
+import type { SoundConfig } from './utils/audioManager'
 import { I18nContext, defaultLanguage, translations } from './i18n'
 import type { Language } from './i18n/types'
 import { validateCustomAlgorithm } from './utils/customAlgorithmValidator'
@@ -42,6 +45,7 @@ interface AppState {
   customAlgorithmSteps: SortStep[] | null
   isTestingCustomAlgorithm: boolean
   testResult: { success: boolean; message: string } | null
+  soundConfig: SoundConfig
 }
 
 type AppAction =
@@ -63,6 +67,48 @@ type AppAction =
   | { type: 'TEST_CUSTOM_ALGORITHM'; payload: { code: string; testArray: number[] } }
   | { type: 'SET_CUSTOM_ALGORITHM_RESULT'; payload: { success: boolean; message: string; steps?: SortStep[] } }
   | { type: 'USE_CUSTOM_ALGORITHM' }
+  | { type: 'SET_SOUND_CONFIG'; payload: Partial<SoundConfig> }
+
+// Sound generation function (moved outside component for reducer access)
+const playStepSound = (step: SortStep, soundConfig: SoundConfig) => {
+  if (!soundConfig.enabled || !audioManager.isReady() || !step.soundData) {
+    return
+  }
+
+  const { frequencies, soundType, maxValue } = step.soundData
+
+  switch (soundType) {
+    case 'comparison':
+      if (frequencies.length >= 2) {
+        audioManager.playComparison(
+          Math.round(frequencies[0]),
+          Math.round(frequencies[1]),
+          maxValue
+        )
+      }
+      break
+    
+    case 'slide':
+      if (frequencies.length >= 2) {
+        audioManager.playSwap(
+          Math.round(frequencies[0]),
+          Math.round(frequencies[1]),
+          maxValue
+        )
+      }
+      break
+    
+    case 'tone':
+      if (frequencies.length >= 1) {
+        audioManager.playTone(
+          Math.round(frequencies[0]),
+          maxValue,
+          step.action
+        )
+      }
+      break
+  }
+}
 
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -185,6 +231,10 @@ function appReducer(state: AppState, action: AppAction): AppState {
         if (step.action === 'swap' || step.action === 'move') {
           newStats.swaps++
         }
+        
+        // Play sound for this step
+        setTimeout(() => playStepSound(step, state.soundConfig), 0)
+        
         return {
           ...state,
           currentStepIndex: nextIndex,
@@ -230,6 +280,10 @@ function appReducer(state: AppState, action: AppAction): AppState {
         if (step.action === 'swap' || step.action === 'move') {
           newStats.swaps++
         }
+        
+        // Play sound for this step
+        setTimeout(() => playStepSound(step, state.soundConfig), 0)
+        
         return {
           ...state,
           currentStepIndex: nextIndex,
@@ -298,6 +352,18 @@ function appReducer(state: AppState, action: AppAction): AppState {
       }
       
       return state
+    }
+
+    case 'SET_SOUND_CONFIG': {
+      const newSoundConfig = { ...state.soundConfig, ...action.payload }
+      
+      // Update audio manager configuration
+      audioManager.updateConfig(newSoundConfig)
+      
+      return {
+        ...state,
+        soundConfig: newSoundConfig
+      }
     }
 
     default:
@@ -385,12 +451,43 @@ function customSort(arr) {
     customAlgorithmSteps: null,
     isTestingCustomAlgorithm: false,
     testResult: null,
+    soundConfig: DEFAULT_SOUND_CONFIG,
   }
 }
 
 function App() {
   const [state, dispatch] = useReducer(appReducer, undefined, getInitialState)
   const intervalRef = useRef<number | null>(null)
+
+  // Initialize audio manager on first user interaction
+  useEffect(() => {
+    const handleUserInteraction = async () => {
+      if (!audioManager.isReady()) {
+        try {
+          await audioManager.initialize()
+          await audioManager.resumeContext()
+        } catch (error) {
+          console.warn('Failed to initialize audio:', error)
+        }
+      }
+    }
+
+    // Add event listeners for user interaction
+    document.addEventListener('click', handleUserInteraction, { once: true })
+    document.addEventListener('keydown', handleUserInteraction, { once: true })
+
+    return () => {
+      document.removeEventListener('click', handleUserInteraction)
+      document.removeEventListener('keydown', handleUserInteraction)
+    }
+  }, [])
+
+  // Initialize audio manager with current config
+  useEffect(() => {
+    if (audioManager.isReady()) {
+      audioManager.updateConfig(state.soundConfig)
+    }
+  }, [state.soundConfig])
 
   // Animation loop
   useEffect(() => {
@@ -470,6 +567,7 @@ function App() {
               speed={state.speed}
               isPlaying={state.isPlaying}
               showBarValues={state.showBarValues}
+              soundConfig={state.soundConfig}
               onAlgorithmChange={(alg) => dispatch({ type: 'SET_ALGORITHM', payload: alg })}
               onArraySizeChange={(size) => {
                 const clampedSize = Math.max(MIN_ARRAY_SIZE, Math.min(MAX_ARRAY_SIZE, size))
@@ -482,6 +580,7 @@ function App() {
               onStep={() => dispatch({ type: 'STEP' })}
               onReset={() => dispatch({ type: 'RESET' })}
               onShowBarValuesChange={() => dispatch({ type: 'TOGGLE_SHOW_VALUES' })}
+              onSoundConfigChange={(config) => dispatch({ type: 'SET_SOUND_CONFIG', payload: config })}
               algorithmOptions={algorithmOptions}
               onToggleCustomAlgorithm={() => dispatch({ type: 'TOGGLE_CUSTOM_ALGORITHM' })}
               showCustomAlgorithm={state.showCustomAlgorithm}
