@@ -23,6 +23,7 @@ export default function VisualizationCanvas({ array, currentStep, showBarValues 
         isSorted: false,
         isPartition: false,
         isHeap: false,
+        isMoving: false,
       }
     }
 
@@ -33,6 +34,7 @@ export default function VisualizationCanvas({ array, currentStep, showBarValues 
     return {
       isComparing: action === 'compare' && isInIndices,
       isSwapping: action === 'swap' && isInIndices,
+      isMoving: action === 'move' && isInIndices,
       isSorted: false, // Could be enhanced to track sorted portion
       isPartition:
         action === 'partition' &&

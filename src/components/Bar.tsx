@@ -6,6 +6,7 @@ interface BarProps {
   isSorted?: boolean
   isPartition?: boolean
   isHeap?: boolean
+  isMoving?: boolean
   width: number
   showValue?: boolean
 }
@@ -18,6 +19,7 @@ export default function Bar({
   isSorted = false,
   isPartition = false,
   isHeap = false,
+  isMoving = false,
   width,
   showValue = false,
 }: BarProps) {
@@ -28,6 +30,8 @@ export default function Bar({
     bgColor = 'bg-green-500 dark:bg-green-600'
   } else if (isSwapping) {
     bgColor = 'bg-red-500 dark:bg-red-600'
+  } else if (isMoving) {
+    bgColor = 'bg-orange-400 dark:bg-orange-500'
   } else if (isComparing) {
     bgColor = 'bg-yellow-400 dark:bg-yellow-500'
   } else if (isPartition) {
