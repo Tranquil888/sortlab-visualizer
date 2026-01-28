@@ -19,7 +19,7 @@ interface ControlsPanelProps {
   onGenerateArray: () => void
   onStartPause: () => void
   onStep: () => void
-  onReset: () => void
+  onJumpToStart: () => void
   onShowBarValuesChange: () => void
   onSoundConfigChange: (config: Partial<SoundConfig>) => void
   algorithmOptions: { id: AlgorithmId; name: string }[]
@@ -42,7 +42,7 @@ export default function ControlsPanel({
   onGenerateArray,
   onStartPause,
   onStep,
-  onReset,
+  onJumpToStart,
   onShowBarValuesChange,
   onSoundConfigChange,
   algorithmOptions,
@@ -222,7 +222,7 @@ export default function ControlsPanel({
           {t.controls.step}
         </button>
         <button
-          onClick={onReset}
+          onClick={onJumpToStart}
           disabled={isPlaying}
           className="w-full px-4 py-2 bg-red-500 hover:bg-red-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
         >

@@ -61,6 +61,7 @@ type AppAction =
   | { type: 'STEP_BACKWARD' }
   | { type: 'SEEK_TO_STEP'; payload: number }
   | { type: 'RESET' }
+  | { type: 'JUMP_TO_START' }
   | { type: 'TICK' }
   | { type: 'TOGGLE_THEME' }
   | { type: 'TOGGLE_SHOW_VALUES' }
@@ -326,6 +327,20 @@ function appReducer(state: AppState, action: AppAction): AppState {
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
       }
+    }
+
+    case 'JUMP_TO_START': {
+      if (state.steps.length > 0) {
+        const firstStep = state.steps[0]
+        return {
+          ...state,
+          currentStepIndex: 0,
+          array: firstStep.array,
+          isPlaying: false,
+          stats: { comparisons: 0, swaps: 0 },
+        }
+      }
+      return state
     }
 
     case 'TICK': {
@@ -634,7 +649,7 @@ function App() {
           break
         case 'Home':
           e.preventDefault()
-          dispatch({ type: 'SEEK_TO_STEP', payload: 0 })
+          dispatch({ type: 'JUMP_TO_START' })
           break
         case 'End':
           e.preventDefault()
@@ -678,7 +693,7 @@ function App() {
               onGenerateArray={() => dispatch({ type: 'GENERATE_ARRAY' })}
               onStartPause={() => dispatch({ type: state.isPlaying ? 'PAUSE' : 'START' })}
               onStep={() => dispatch({ type: 'STEP' })}
-              onReset={() => dispatch({ type: 'RESET' })}
+              onJumpToStart={() => dispatch({ type: 'JUMP_TO_START' })}
               onShowBarValuesChange={() => dispatch({ type: 'TOGGLE_SHOW_VALUES' })}
               onSoundConfigChange={(config) => dispatch({ type: 'SET_SOUND_CONFIG', payload: config })}
               algorithmOptions={algorithmOptions}

@@ -33,7 +33,7 @@ export default function ControlBar({
         Keyboard shortcuts: <kbd className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">Space</kbd> Play/Pause • 
         <kbd className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded mx-1">←/→</kbd> Step • 
         <kbd className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded mx-1">Home/End</kbd> Jump • 
-        <kbd className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded mx-1">R</kbd> Reset
+        <kbd className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded mx-1">R</kbd> New Array
       </div>
 
       <div className="flex items-center space-x-4">
