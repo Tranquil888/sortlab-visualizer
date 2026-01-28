@@ -2,6 +2,7 @@ import { useReducer, useEffect, useRef } from 'react'
 import Header from './components/Header'
 import ControlsPanel from './components/ControlsPanel'
 import VisualizationCanvas from './components/VisualizationCanvas'
+import ControlBar from './components/ControlBar'
 import AlgorithmInfoPanel from './components/AlgorithmInfoPanel'
 import CustomAlgorithmPanel from './components/CustomAlgorithmPanel'
 import { generateArray } from './utils/arrayGeneration'
@@ -57,6 +58,8 @@ type AppAction =
   | { type: 'START' }
   | { type: 'PAUSE' }
   | { type: 'STEP' }
+  | { type: 'STEP_BACKWARD' }
+  | { type: 'SEEK_TO_STEP'; payload: number }
   | { type: 'RESET' }
   | { type: 'TICK' }
   | { type: 'TOGGLE_THEME' }
@@ -243,6 +246,62 @@ function appReducer(state: AppState, action: AppAction): AppState {
         }
       }
       return { ...state, isPlaying: false }
+    }
+
+    case 'STEP_BACKWARD': {
+      if (state.currentStepIndex > 0) {
+        const prevIndex = state.currentStepIndex - 1
+        const step = state.steps[prevIndex]
+        
+        // Recalculate stats up to the previous step
+        const newStats = { comparisons: 0, swaps: 0 }
+        for (let i = 0; i <= prevIndex; i++) {
+          const currentStep = state.steps[i]
+          if (currentStep.action === 'compare') {
+            newStats.comparisons++
+          }
+          if (currentStep.action === 'swap' || currentStep.action === 'move') {
+            newStats.swaps++
+          }
+        }
+        
+        return {
+          ...state,
+          currentStepIndex: prevIndex,
+          array: step.array,
+          stats: newStats,
+          isPlaying: false,
+        }
+      }
+      return state
+    }
+
+    case 'SEEK_TO_STEP': {
+      const targetIndex = Math.max(0, Math.min(action.payload, state.steps.length - 1))
+      if (targetIndex !== state.currentStepIndex) {
+        const step = state.steps[targetIndex]
+        
+        // Recalculate stats up to the target step
+        const newStats = { comparisons: 0, swaps: 0 }
+        for (let i = 0; i <= targetIndex; i++) {
+          const currentStep = state.steps[i]
+          if (currentStep.action === 'compare') {
+            newStats.comparisons++
+          }
+          if (currentStep.action === 'swap' || currentStep.action === 'move') {
+            newStats.swaps++
+          }
+        }
+        
+        return {
+          ...state,
+          currentStepIndex: targetIndex,
+          array: step.array,
+          stats: newStats,
+          isPlaying: false,
+        }
+      }
+      return state
     }
 
     case 'RESET': {
@@ -552,6 +611,47 @@ function App() {
     dispatch({ type: 'USE_CUSTOM_ALGORITHM' })
   }
 
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ignore if user is typing in input fields
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+        return
+      }
+
+      switch (e.key) {
+        case ' ':
+          e.preventDefault()
+          dispatch({ type: state.isPlaying ? 'PAUSE' : 'START' })
+          break
+        case 'ArrowLeft':
+          e.preventDefault()
+          dispatch({ type: 'STEP_BACKWARD' })
+          break
+        case 'ArrowRight':
+          e.preventDefault()
+          dispatch({ type: 'STEP' })
+          break
+        case 'Home':
+          e.preventDefault()
+          dispatch({ type: 'SEEK_TO_STEP', payload: 0 })
+          break
+        case 'End':
+          e.preventDefault()
+          dispatch({ type: 'SEEK_TO_STEP', payload: state.steps.length - 1 })
+          break
+        case 'r':
+        case 'R':
+          e.preventDefault()
+          dispatch({ type: 'RESET' })
+          break
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [state.isPlaying, state.steps.length])
+
   return (
     <I18nContext.Provider value={{ language: state.language, t: translations[state.language], setLanguage: handleLanguageChange }}>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -594,6 +694,17 @@ function App() {
               array={currentArray}
               currentStep={currentStep}
               showBarValues={state.showBarValues}
+            />
+
+            {/* Control Bar */}
+            <ControlBar
+              currentStepIndex={state.currentStepIndex}
+              totalSteps={state.steps.length}
+              isPlaying={state.isPlaying}
+              onStepBackward={() => dispatch({ type: 'STEP_BACKWARD' })}
+              onPlayPause={() => dispatch({ type: state.isPlaying ? 'PAUSE' : 'START' })}
+              onStepForward={() => dispatch({ type: 'STEP' })}
+              onSeek={(stepIndex) => dispatch({ type: 'SEEK_TO_STEP', payload: stepIndex })}
             />
 
             {/* Algorithm Info Panel or Custom Algorithm Panel */}
