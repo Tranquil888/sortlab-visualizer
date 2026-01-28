@@ -5,6 +5,7 @@ import VisualizationCanvas from './components/VisualizationCanvas'
 import ControlBar from './components/ControlBar'
 import AlgorithmInfoPanel from './components/AlgorithmInfoPanel'
 import CustomAlgorithmPanel from './components/CustomAlgorithmPanel'
+import AdvancedSettingsPanel from './components/AdvancedSettingsPanel'
 import { generateArray } from './utils/arrayGeneration'
 import { algorithms, getAllAlgorithmIds } from './algorithms'
 import {
@@ -17,13 +18,14 @@ import {
 } from './config/defaults'
 import { DEFAULT_SOUND_CONFIG } from './config/soundConfig'
 import { audioManager } from './utils/audioManager'
-import type { AlgorithmId } from './algorithms/types'
+import type { AlgorithmId, AlgorithmConfig } from './algorithms/types'
 import type { ArrayType } from './utils/arrayGeneration'
 import type { SortStep } from './algorithms/types'
 import type { SoundConfig } from './utils/audioManager'
 import { I18nContext, defaultLanguage, translations } from './i18n'
 import type { Language } from './i18n/types'
 import { validateCustomAlgorithm } from './utils/customAlgorithmValidator'
+import { defaultConfigs } from './algorithms/types'
 
 interface AppState {
   algorithm: AlgorithmId
@@ -47,6 +49,8 @@ interface AppState {
   isTestingCustomAlgorithm: boolean
   testResult: { success: boolean; message: string } | null
   soundConfig: SoundConfig
+  algorithmConfig: AlgorithmConfig
+  showAdvancedSettings: boolean
 }
 
 type AppAction =
@@ -72,6 +76,8 @@ type AppAction =
   | { type: 'SET_CUSTOM_ALGORITHM_RESULT'; payload: { success: boolean; message: string; steps?: SortStep[] } }
   | { type: 'USE_CUSTOM_ALGORITHM' }
   | { type: 'SET_SOUND_CONFIG'; payload: Partial<SoundConfig> }
+  | { type: 'SET_ALGORITHM_CONFIG'; payload: AlgorithmConfig }
+  | { type: 'TOGGLE_ADVANCED_SETTINGS' }
 
 // Sound generation function (moved outside component for reducer access)
 const playStepSound = (step: SortStep, soundConfig: SoundConfig) => {
@@ -125,9 +131,12 @@ function appReducer(state: AppState, action: AppAction): AppState {
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm
+        // Use built-in algorithm with configuration
         const algorithm = algorithms[action.payload]
-        steps = algorithm.sortFunction(newArray)
+        const config = algorithm.hasConfigurableOptions 
+          ? defaultConfigs[action.payload as keyof typeof defaultConfigs] as AlgorithmConfig
+          : undefined
+        steps = algorithm.sortFunction(newArray, config)
       }
       
       return {
@@ -138,6 +147,9 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
+        algorithmConfig: algorithms[action.payload].hasConfigurableOptions 
+          ? defaultConfigs[action.payload as keyof typeof defaultConfigs] as AlgorithmConfig
+          : state.algorithmConfig,
       }
     }
 
@@ -150,9 +162,10 @@ function appReducer(state: AppState, action: AppAction): AppState {
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm
+        // Use built-in algorithm with configuration
         const algorithm = algorithms[state.algorithm]
-        steps = algorithm.sortFunction(newArray)
+        const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
+        steps = algorithm.sortFunction(newArray, config)
       }
       
       return {
@@ -174,9 +187,10 @@ function appReducer(state: AppState, action: AppAction): AppState {
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm
+        // Use built-in algorithm with configuration
         const algorithm = algorithms[state.algorithm]
-        steps = algorithm.sortFunction(newArray)
+        const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
+        steps = algorithm.sortFunction(newArray, config)
       }
       
       return {
@@ -199,9 +213,10 @@ function appReducer(state: AppState, action: AppAction): AppState {
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm
+        // Use built-in algorithm with configuration
         const algorithm = algorithms[state.algorithm]
-        steps = algorithm.sortFunction(newArray)
+        const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
+        steps = algorithm.sortFunction(newArray, config)
       }
       
       return {
@@ -440,6 +455,27 @@ function appReducer(state: AppState, action: AppAction): AppState {
       }
     }
 
+    case 'SET_ALGORITHM_CONFIG': {
+      const algorithm = algorithms[state.algorithm]
+      const steps = algorithm.sortFunction(state.array, action.payload)
+      
+      return {
+        ...state,
+        algorithmConfig: action.payload,
+        steps,
+        currentStepIndex: 0,
+        isPlaying: false,
+        stats: { comparisons: 0, swaps: 0 },
+      }
+    }
+
+    case 'TOGGLE_ADVANCED_SETTINGS': {
+      return {
+        ...state,
+        showAdvancedSettings: !state.showAdvancedSettings
+      }
+    }
+
     default:
       return state
   }
@@ -526,6 +562,8 @@ function customSort(arr) {
     isTestingCustomAlgorithm: false,
     testResult: null,
     soundConfig: DEFAULT_SOUND_CONFIG,
+    algorithmConfig: defaultConfigs.bubble as AlgorithmConfig,
+    showAdvancedSettings: false,
   }
 }
 
@@ -626,6 +664,14 @@ function App() {
     dispatch({ type: 'USE_CUSTOM_ALGORITHM' })
   }
 
+  const handleAlgorithmConfigChange = (config: AlgorithmConfig) => {
+    dispatch({ type: 'SET_ALGORITHM_CONFIG', payload: config })
+  }
+
+  const handleToggleAdvancedSettings = () => {
+    dispatch({ type: 'TOGGLE_ADVANCED_SETTINGS' })
+  }
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -699,6 +745,9 @@ function App() {
               algorithmOptions={algorithmOptions}
               onToggleCustomAlgorithm={() => dispatch({ type: 'TOGGLE_CUSTOM_ALGORITHM' })}
               showCustomAlgorithm={state.showCustomAlgorithm}
+              onToggleAdvancedSettings={handleToggleAdvancedSettings}
+              showAdvancedSettings={state.showAdvancedSettings}
+              hasConfigurableOptions={algorithms[state.algorithm].hasConfigurableOptions}
             />
           </div>
 
@@ -740,6 +789,16 @@ function App() {
                 swaps={state.stats.swaps}
                 isCustomAlgorithm={state.algorithm === 'custom'}
                 hasValidCustomCode={state.customAlgorithmSteps !== null}
+              />
+            )}
+
+            {/* Advanced Settings Panel */}
+            {state.showAdvancedSettings && algorithms[state.algorithm].hasConfigurableOptions && (
+              <AdvancedSettingsPanel
+                algorithm={state.algorithm}
+                config={state.algorithmConfig}
+                onConfigChange={handleAlgorithmConfigChange}
+                isVisible={state.showAdvancedSettings}
               />
             )}
           </div>

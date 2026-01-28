@@ -29,6 +29,7 @@ export const algorithms: Record<string, AlgorithmMetadata> = {
     },
     spaceComplexity: 'O(1)',
     sortFunction: bubbleSort,
+    hasConfigurableOptions: true,
   },
   selection: {
     id: 'selection',
@@ -49,6 +50,7 @@ export const algorithms: Record<string, AlgorithmMetadata> = {
     },
     spaceComplexity: 'O(1)',
     sortFunction: selectionSort,
+    hasConfigurableOptions: true,
   },
   insertion: {
     id: 'insertion',
@@ -70,6 +72,7 @@ export const algorithms: Record<string, AlgorithmMetadata> = {
     },
     spaceComplexity: 'O(1)',
     sortFunction: insertionSort,
+    hasConfigurableOptions: true,
   },
   merge: {
     id: 'merge',
@@ -92,6 +95,7 @@ function merge(arr, left, mid, right):
     },
     spaceComplexity: 'O(n)',
     sortFunction: mergeSort,
+    hasConfigurableOptions: true,
   },
   quick: {
     id: 'quick',
@@ -120,6 +124,7 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'O(log n)',
     sortFunction: quickSort,
+    hasConfigurableOptions: true,
   },
   heap: {
     id: 'heap',
@@ -142,6 +147,7 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'O(1)',
     sortFunction: heapSort,
+    hasConfigurableOptions: true,
   },
   counting: {
     id: 'counting',
@@ -174,6 +180,7 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'O(k)',
     sortFunction: countingSort,
+    hasConfigurableOptions: false,
   },
   shell: {
     id: 'shell',
@@ -198,6 +205,7 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'O(1)',
     sortFunction: shellSort,
+    hasConfigurableOptions: true,
   },
   radix: {
     id: 'radix',
@@ -222,6 +230,7 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'O(n + k)',
     sortFunction: radixSort,
+    hasConfigurableOptions: true,
   },
   shaker: {
     id: 'shaker',
@@ -256,6 +265,7 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'O(1)',
     sortFunction: shakerSort,
+    hasConfigurableOptions: true,
   },
   custom: {
     id: 'custom',
@@ -271,6 +281,7 @@ function partition(arr, low, high):
     },
     spaceComplexity: 'Unknown',
     sortFunction: customSort,
+    hasConfigurableOptions: false,
   },
 }
 

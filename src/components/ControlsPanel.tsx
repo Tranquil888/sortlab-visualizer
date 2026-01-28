@@ -25,6 +25,9 @@ interface ControlsPanelProps {
   algorithmOptions: { id: AlgorithmId; name: string }[]
   onToggleCustomAlgorithm: () => void
   showCustomAlgorithm: boolean
+  onToggleAdvancedSettings: () => void
+  showAdvancedSettings: boolean
+  hasConfigurableOptions: boolean
 }
 
 export default function ControlsPanel({
@@ -48,6 +51,9 @@ export default function ControlsPanel({
   algorithmOptions,
   onToggleCustomAlgorithm,
   showCustomAlgorithm,
+  onToggleAdvancedSettings,
+  showAdvancedSettings,
+  hasConfigurableOptions,
 }: ControlsPanelProps) {
   const { t } = useI18n()
 
@@ -198,6 +204,23 @@ export default function ControlsPanel({
           {showCustomAlgorithm ? (t.customAlgorithm?.title || 'Custom Algorithm') : (t.customAlgorithm?.title || 'Custom Algorithm')}
         </button>
       </div>
+
+      {/* Advanced Settings Toggle */}
+      {hasConfigurableOptions && (
+        <div>
+          <button
+            onClick={onToggleAdvancedSettings}
+            disabled={isPlaying}
+            className={`w-full px-4 py-2 rounded-md transition-colors ${
+              showAdvancedSettings
+                ? 'bg-indigo-500 hover:bg-indigo-600 text-white'
+                : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200'
+            } disabled:bg-gray-400 disabled:cursor-not-allowed`}
+          >
+            {showAdvancedSettings ? 'Hide Advanced Settings' : 'Show Advanced Settings'}
+          </button>
+        </div>
+      )}
 
       {/* Control Buttons */}
       <div className="space-y-2">
