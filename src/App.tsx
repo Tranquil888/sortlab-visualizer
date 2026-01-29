@@ -771,6 +771,16 @@ function App() {
               onSeek={(stepIndex) => dispatch({ type: 'SEEK_TO_STEP', payload: stepIndex })}
             />
 
+            {/* Advanced Settings Panel */}
+            {state.showAdvancedSettings && algorithms[state.algorithm].hasConfigurableOptions && (
+              <AdvancedSettingsPanel
+                algorithm={state.algorithm}
+                config={state.algorithmConfig}
+                onConfigChange={handleAlgorithmConfigChange}
+                isVisible={state.showAdvancedSettings}
+              />
+            )}
+
             {/* Algorithm Info Panel or Custom Algorithm Panel */}
             {state.showCustomAlgorithm ? (
               <CustomAlgorithmPanel
@@ -789,16 +799,6 @@ function App() {
                 swaps={state.stats.swaps}
                 isCustomAlgorithm={state.algorithm === 'custom'}
                 hasValidCustomCode={state.customAlgorithmSteps !== null}
-              />
-            )}
-
-            {/* Advanced Settings Panel */}
-            {state.showAdvancedSettings && algorithms[state.algorithm].hasConfigurableOptions && (
-              <AdvancedSettingsPanel
-                algorithm={state.algorithm}
-                config={state.algorithmConfig}
-                onConfigChange={handleAlgorithmConfigChange}
-                isVisible={state.showAdvancedSettings}
               />
             )}
           </div>
