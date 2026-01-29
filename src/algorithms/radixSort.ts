@@ -31,10 +31,12 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
       const digit = getDigit(arr[i], place)
       count[digit]++
       
+      // For digit processing, use the current index and next index (or wrap around)
+      const compareIndex = i < arr.length - 1 ? i + 1 : 0
       steps.push({
         array: [...arr],
         action: 'compare',
-        indices: [i],
+        indices: [i, compareIndex],
         description: `Processing digit ${digit} at place ${place} (base ${base}) for ${arr[i]}`,
       })
     }
@@ -67,8 +69,8 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
     // Add a step to show the array after this digit pass
     steps.push({
       array: [...arr],
-      action: 'compare',
-      indices: [],
+      action: 'move',
+      indices: [0, arr.length - 1],
       description: `Completed LSD pass for digit place ${place} - array now sorted by digit ${place}`,
     })
   }
@@ -91,8 +93,8 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
   // Add debugging step to show maxDigits calculation
   steps.push({
     array: [...arr],
-    action: 'compare',
-    indices: [],
+    action: 'move',
+    indices: [0, arr.length - 1],
     description: `Max value: ${max}, Base: ${base}, Max digits to process: ${maxDigits}`,
   })
 
@@ -101,8 +103,8 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
     for (let place = 0; place < maxDigits; place++) {
       steps.push({
         array: [...arr],
-        action: 'compare',
-        indices: [],
+        action: 'move',
+        indices: [0, arr.length - 1],
         description: `Starting LSD pass for digit place ${place} (base ${base})`,
       })
       
@@ -117,8 +119,8 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
     if (negatives.length > 0 && positives.length > 0) {
       steps.push({
         array: [...arr],
-        action: 'compare',
-        indices: [],
+        action: 'move',
+        indices: [0, arr.length - 1],
         description: `Separating negative and positive numbers for final ordering`,
       })
 
@@ -133,8 +135,8 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
 
       steps.push({
         array: [...arr],
-        action: 'compare',
-        indices: [],
+        action: 'move',
+        indices: [0, arr.length - 1],
         description: `Final array sorted: negatives first, then positives`,
       })
     }
@@ -145,8 +147,8 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
 
       steps.push({
         array: [...arr],
-        action: 'compare',
-        indices: [],
+        action: 'move',
+        indices: [start, end],
         description: `Starting MSD pass for digit place ${place} (indices ${start}-${end})`,
       })
 
@@ -161,7 +163,7 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
         steps.push({
           array: [...arr],
           action: 'move',
-          indices: [i],
+          indices: [i, i < arr.length - 1 ? i + 1 : 0],
           description: `Placing ${arr[i]} in bucket ${digit} for digit place ${place}`,
         })
       }
@@ -174,7 +176,7 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
           steps.push({
             array: [...arr],
             action: 'move',
-            indices: [index],
+            indices: [index, index < arr.length - 1 ? index + 1 : 0],
             description: `Moving ${value} from bucket ${bucket} to position ${index}`,
           })
           index++
