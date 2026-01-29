@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { AlgorithmId, AlgorithmConfig } from '@/algorithms/types'
 import { defaultConfigs } from '@/algorithms/types'
+import { useI18n } from '../i18n'
 import type { 
   BubbleSortConfig, 
   ShakerSortConfig, 
@@ -27,6 +28,7 @@ export default function AdvancedSettingsPanel({
   isVisible 
 }: AdvancedSettingsPanelProps) {
   const [isExpanded, setIsExpanded] = useState(false)
+  const { t } = useI18n()
 
   if (!isVisible) return null
 
@@ -41,15 +43,15 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Direction
+          {t.advancedSettings.direction}
         </label>
         <select
           value={cfg.direction}
           onChange={(e) => onConfigChange({ ...cfg, direction: e.target.value as 'ascending' | 'descending' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="ascending">Ascending</option>
-          <option value="descending">Descending</option>
+          <option value="ascending">{t.advancedSettings.ascending}</option>
+          <option value="descending">{t.advancedSettings.descending}</option>
         </select>
       </div>
 
@@ -62,7 +64,7 @@ export default function AdvancedSettingsPanel({
             className="mr-2"
           />
           <span className="text-sm text-gray-700 dark:text-gray-300">
-            Early Exit (stop if no swaps in pass)
+            {t.advancedSettings.earlyExit}
           </span>
         </label>
       </div>
@@ -73,16 +75,16 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Mode
+          {t.advancedSettings.mode}
         </label>
         <select
           value={cfg.mode}
           onChange={(e) => onConfigChange({ ...cfg, mode: e.target.value as 'min' | 'max' | 'double' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="min">Min Selection (standard)</option>
-          <option value="max">Max Selection (reverse)</option>
-          <option value="double">Double-ended (min & max)</option>
+          <option value="min">{t.advancedSettings.minSelection}</option>
+          <option value="max">{t.advancedSettings.maxSelection}</option>
+          <option value="double">{t.advancedSettings.doubleEnded}</option>
         </select>
       </div>
     </div>
@@ -92,29 +94,29 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Search Strategy
+          {t.advancedSettings.searchStrategy}
         </label>
         <select
           value={cfg.search}
           onChange={(e) => onConfigChange({ ...cfg, search: e.target.value as 'linear' | 'binary' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="linear">Linear Search</option>
-          <option value="binary">Binary Search</option>
+          <option value="linear">{t.advancedSettings.linearSearch}</option>
+          <option value="binary">{t.advancedSettings.binarySearch}</option>
         </select>
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Write Strategy
+          {t.advancedSettings.writeStrategy}
         </label>
         <select
           value={cfg.writeStrategy}
           onChange={(e) => onConfigChange({ ...cfg, writeStrategy: e.target.value as 'swap' | 'shift' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="swap">Swap (standard visualization)</option>
-          <option value="shift">Shift (fewer writes)</option>
+          <option value="swap">{t.advancedSettings.swap}</option>
+          <option value="shift">{t.advancedSettings.shift}</option>
         </select>
       </div>
     </div>
@@ -124,21 +126,21 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Execution Mode
+          {t.advancedSettings.executionMode}
         </label>
         <select
           value={cfg.execution}
           onChange={(e) => onConfigChange({ ...cfg, execution: e.target.value as 'recursive' | 'iterative' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="recursive">Recursive (top-down)</option>
-          <option value="iterative">Iterative (bottom-up)</option>
+          <option value="recursive">{t.advancedSettings.recursive}</option>
+          <option value="iterative">{t.advancedSettings.iterative}</option>
         </select>
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Insertion Sort Threshold: {cfg.threshold}
+          {t.advancedSettings.insertionSortThreshold}: {cfg.threshold}
         </label>
         <input
           type="range"
@@ -161,28 +163,28 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Pivot Strategy
+          {t.advancedSettings.pivotStrategy}
         </label>
         <select
           value={cfg.pivotStrategy}
           onChange={(e) => onConfigChange({ ...cfg, pivotStrategy: e.target.value as 'first' | 'last' | 'random' | 'median3' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="first">First Element</option>
-          <option value="last" disabled={cfg.partitionScheme === 'hoare'}>Last Element {cfg.partitionScheme === 'hoare' && '(incompatible with Hoare)'}</option>
-          <option value="random">Random Element</option>
-          <option value="median3">Median of Three</option>
+          <option value="first">{t.advancedSettings.firstElement}</option>
+          <option value="last" disabled={cfg.partitionScheme === 'hoare'}>{t.advancedSettings.lastElement} {cfg.partitionScheme === 'hoare' && '(incompatible with Hoare)'}</option>
+          <option value="random">{t.advancedSettings.randomElement}</option>
+          <option value="median3">{t.advancedSettings.medianOfThree}</option>
         </select>
         {cfg.partitionScheme === 'hoare' && cfg.pivotStrategy === 'last' && (
           <p className="mt-2 text-sm text-red-600 dark:text-red-400">
-            ⚠️ Last Element pivot is not compatible with Hoare partition scheme. Please select a different pivot strategy.
+            {t.advancedSettings.incompatibleWarning}
           </p>
         )}
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Partition Scheme
+          {t.advancedSettings.partitionScheme}
         </label>
         <select
           value={cfg.partitionScheme}
@@ -194,8 +196,8 @@ export default function AdvancedSettingsPanel({
           }}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="lomuto">Lomuto (single-pointer)</option>
-          <option value="hoare">Hoare (two-pointer)</option>
+          <option value="lomuto">{t.advancedSettings.lomuto}</option>
+          <option value="hoare">{t.advancedSettings.hoare}</option>
         </select>
       </div>
     </div>
@@ -205,29 +207,29 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Heap Type
+          {t.advancedSettings.heapType}
         </label>
         <select
           value={cfg.type}
           onChange={(e) => onConfigChange({ ...cfg, type: e.target.value as 'max' | 'min' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="max">Max Heap (ascending sort)</option>
-          <option value="min">Min Heap (descending sort)</option>
+          <option value="max">{t.advancedSettings.maxHeap}</option>
+          <option value="min">{t.advancedSettings.minHeap}</option>
         </select>
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Heapify Method
+          {t.advancedSettings.heapifyMethod}
         </label>
         <select
           value={cfg.heapifyMethod}
           onChange={(e) => onConfigChange({ ...cfg, heapifyMethod: e.target.value as 'floyd' | 'siftUp' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="floyd">Floyd (bottom-up, O(n))</option>
-          <option value="siftUp">Sift-up (top-down, O(n log n))</option>
+          <option value="floyd">{t.advancedSettings.floyd}</option>
+          <option value="siftUp">{t.advancedSettings.siftUp}</option>
         </select>
       </div>
     </div>
@@ -237,16 +239,16 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Gap Sequence
+          {t.advancedSettings.gapSequence}
         </label>
         <select
           value={cfg.gapSequence}
           onChange={(e) => onConfigChange({ ...cfg, gapSequence: e.target.value as 'shell' | 'knuth' | 'ciura' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="shell">Shell (n/2, n/4, ...)</option>
-          <option value="knuth">Knuth (3^k - 1)/2</option>
-          <option value="ciura">Ciura (empirically optimal)</option>
+          <option value="shell">{t.advancedSettings.shell}</option>
+          <option value="knuth">{t.advancedSettings.knuth}</option>
+          <option value="ciura">{t.advancedSettings.ciura}</option>
         </select>
       </div>
     </div>
@@ -256,30 +258,30 @@ export default function AdvancedSettingsPanel({
     <div className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Base
+          {t.advancedSettings.base}
         </label>
         <select
           value={cfg.base}
           onChange={(e) => onConfigChange({ ...cfg, base: parseInt(e.target.value) as 2 | 4 | 10 })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="2">Binary (base 2)</option>
-          <option value="4">Quaternary (base 4)</option>
-          <option value="10">Decimal (base 10)</option>
+          <option value="2">{t.advancedSettings.binary}</option>
+          <option value="4">{t.advancedSettings.quaternary}</option>
+          <option value="10">{t.advancedSettings.decimal}</option>
         </select>
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Direction
+          {t.advancedSettings.direction}
         </label>
         <select
           value={cfg.direction}
           onChange={(e) => onConfigChange({ ...cfg, direction: e.target.value as 'LSD' | 'MSD' })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
-          <option value="LSD">LSD (Least Significant Digit)</option>
-          <option value="MSD">MSD (Most Significant Digit)</option>
+          <option value="LSD">{t.advancedSettings.lsd}</option>
+          <option value="MSD">{t.advancedSettings.msd}</option>
         </select>
       </div>
     </div>
@@ -314,20 +316,20 @@ export default function AdvancedSettingsPanel({
     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-          Advanced Settings
+          {t.advancedSettings.title}
         </h3>
         <div className="flex space-x-2">
           <button
             onClick={handleResetToDefaults}
             className="px-3 py-1 text-sm bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-md transition-colors"
           >
-            Reset to Defaults
+            {t.advancedSettings.resetToDefaults}
           </button>
           <button
             onClick={() => setIsExpanded(!isExpanded)}
             className="px-3 py-1 text-sm bg-blue-500 hover:bg-blue-600 text-white rounded-md transition-colors"
           >
-            {isExpanded ? 'Collapse' : 'Expand'}
+            {isExpanded ? t.advancedSettings.collapse : t.advancedSettings.expand}
           </button>
         </div>
       </div>

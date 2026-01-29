@@ -75,4 +75,67 @@ export interface Translation {
     writeAndTest: string
     clickToggle: string
   }
+  sound: {
+    title: string
+    enableSound: string
+    beta: string
+    volume: string
+  }
+  advancedSettings: {
+    title: string
+    resetToDefaults: string
+    expand: string
+    collapse: string
+    show: string
+    hide: string
+    direction: string
+    ascending: string
+    descending: string
+    earlyExit: string
+    mode: string
+    minSelection: string
+    maxSelection: string
+    doubleEnded: string
+    searchStrategy: string
+    linearSearch: string
+    binarySearch: string
+    writeStrategy: string
+    swap: string
+    shift: string
+    executionMode: string
+    recursive: string
+    iterative: string
+    insertionSortThreshold: string
+    pivotStrategy: string
+    firstElement: string
+    lastElement: string
+    randomElement: string
+    medianOfThree: string
+    partitionScheme: string
+    lomuto: string
+    hoare: string
+    heapType: string
+    maxHeap: string
+    minHeap: string
+    heapifyMethod: string
+    floyd: string
+    siftUp: string
+    gapSequence: string
+    shell: string
+    knuth: string
+    ciura: string
+    base: string
+    binary: string
+    quaternary: string
+    decimal: string
+    lsd: string
+    msd: string
+    incompatibleWarning: string
+  }
+  notifications: {
+    arrayAlreadySorted: string
+    arrayAlreadySortedDescription: string
+    generateNewArray: string
+    dismiss: string
+  }
 }

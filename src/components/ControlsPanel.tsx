@@ -141,7 +141,7 @@ export default function ControlsPanel({
 
       {/* Sound Controls */}
       <div className="space-y-4">
-        <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100">Sound Settings</h3>
+        <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100">{t.sound.title}</h3>
         
         {/* Sound Toggle */}
         <div>
@@ -153,8 +153,8 @@ export default function ControlsPanel({
               className="mr-2"
             />
             <span className="text-sm text-gray-700 dark:text-gray-300">
-              Enable Sound 
-              <span className="ml-1 text-xs text-blue-500 dark:text-blue-400 font-medium">(Beta)</span>
+              {t.sound.enableSound}
+              <span className="ml-1 text-xs text-blue-500 dark:text-blue-400 font-medium">{t.sound.beta}</span>
             </span>
           </label>
         </div>
@@ -163,7 +163,7 @@ export default function ControlsPanel({
         {soundConfig.enabled && (
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Volume: {Math.round(soundConfig.volume * 100)}%
+              {t.sound.volume}: {Math.round(soundConfig.volume * 100)}%
             </label>
             <input
               type="range"
@@ -217,7 +217,7 @@ export default function ControlsPanel({
                 : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200'
             } disabled:bg-gray-400 disabled:cursor-not-allowed`}
           >
-            {showAdvancedSettings ? 'Hide Advanced Settings' : 'Show Advanced Settings'}
+            {showAdvancedSettings ? `${t.advancedSettings.hide} ${t.advancedSettings.title}` : `${t.advancedSettings.show} ${t.advancedSettings.title}`}
           </button>
         </div>
       )}
