@@ -6,6 +6,7 @@ import ControlBar from './components/ControlBar'
 import AlgorithmInfoPanel from './components/AlgorithmInfoPanel'
 import CustomAlgorithmPanel from './components/CustomAlgorithmPanel'
 import AdvancedSettingsPanel from './components/AdvancedSettingsPanel'
+import { ChangeDetectionNotification } from './components/ChangeDetectionNotification'
 import { generateArray } from './utils/arrayGeneration'
 import { algorithms, getAllAlgorithmIds } from './algorithms'
 import {
@@ -26,6 +27,7 @@ import { I18nContext, defaultLanguage, translations } from './i18n'
 import type { Language } from './i18n/types'
 import { validateCustomAlgorithm } from './utils/customAlgorithmValidator'
 import { defaultConfigs } from './algorithms/types'
+import { detectAlgorithmChanges, type ChangeDetectionResult } from './utils/arrayChangeDetector'
 
 interface AppState {
   algorithm: AlgorithmId
@@ -51,6 +53,7 @@ interface AppState {
   soundConfig: SoundConfig
   algorithmConfig: AlgorithmConfig
   showAdvancedSettings: boolean
+  changeDetection: ChangeDetectionResult | null
 }
 
 type AppAction =
@@ -78,6 +81,7 @@ type AppAction =
   | { type: 'SET_SOUND_CONFIG'; payload: Partial<SoundConfig> }
   | { type: 'SET_ALGORITHM_CONFIG'; payload: AlgorithmConfig }
   | { type: 'TOGGLE_ADVANCED_SETTINGS' }
+  | { type: 'DETECT_NO_CHANGES'; payload: ChangeDetectionResult | null }
 
 // Sound generation function (moved outside component for reducer access)
 const playStepSound = (step: SortStep, soundConfig: SoundConfig) => {
@@ -150,6 +154,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
         algorithmConfig: algorithms[action.payload].hasConfigurableOptions 
           ? defaultConfigs[action.payload as keyof typeof defaultConfigs] as AlgorithmConfig
           : state.algorithmConfig,
+        changeDetection: null,
       }
     }
 
@@ -175,6 +180,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
+        changeDetection: null,
       }
     }
 
@@ -233,8 +239,20 @@ function appReducer(state: AppState, action: AppAction): AppState {
     case 'SET_SPEED':
       return { ...state, speed: action.payload }
 
-    case 'START':
-      return { ...state, isPlaying: true }
+    case 'START': {
+      // Perform change detection before starting
+      const changeDetection = detectAlgorithmChanges(
+        state.array, 
+        state.algorithm, 
+        algorithms[state.algorithm].hasConfigurableOptions ? state.algorithmConfig : undefined
+      )
+      
+      return { 
+        ...state, 
+        isPlaying: true,
+        changeDetection
+      }
+    }
 
     case 'PAUSE':
       return { ...state, isPlaying: false }
@@ -466,6 +484,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
+        changeDetection: null,
       }
     }
 
@@ -473,6 +492,13 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         showAdvancedSettings: !state.showAdvancedSettings
+      }
+    }
+
+    case 'DETECT_NO_CHANGES': {
+      return {
+        ...state,
+        changeDetection: action.payload
       }
     }
 
@@ -564,6 +590,7 @@ function customSort(arr) {
     soundConfig: DEFAULT_SOUND_CONFIG,
     algorithmConfig: defaultConfigs.bubble as AlgorithmConfig,
     showAdvancedSettings: false,
+    changeDetection: null,
   }
 }
 
@@ -670,6 +697,15 @@ function App() {
 
   const handleToggleAdvancedSettings = () => {
     dispatch({ type: 'TOGGLE_ADVANCED_SETTINGS' })
+  }
+
+  const handleChangeDetectionDismiss = () => {
+    dispatch({ type: 'DETECT_NO_CHANGES', payload: null })
+  }
+
+  const handleGenerateNewArray = () => {
+    dispatch({ type: 'GENERATE_ARRAY' })
+    dispatch({ type: 'DETECT_NO_CHANGES', payload: null })
   }
 
   // Keyboard shortcuts
@@ -805,6 +841,15 @@ function App() {
         </div>
         </div>
       </div>
+
+      {/* Change Detection Notification */}
+      {state.changeDetection && (
+        <ChangeDetectionNotification
+          detection={state.changeDetection}
+          onGenerateNewArray={handleGenerateNewArray}
+          onDismiss={handleChangeDetectionDismiss}
+        />
+      )}
     </I18nContext.Provider>
   )
 }
