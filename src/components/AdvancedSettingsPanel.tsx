@@ -169,10 +169,15 @@ export default function AdvancedSettingsPanel({
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
           <option value="first">First Element</option>
-          <option value="last">Last Element</option>
+          <option value="last" disabled={cfg.partitionScheme === 'hoare'}>Last Element {cfg.partitionScheme === 'hoare' && '(incompatible with Hoare)'}</option>
           <option value="random">Random Element</option>
           <option value="median3">Median of Three</option>
         </select>
+        {cfg.partitionScheme === 'hoare' && cfg.pivotStrategy === 'last' && (
+          <p className="mt-2 text-sm text-red-600 dark:text-red-400">
+            ⚠️ Last Element pivot is not compatible with Hoare partition scheme. Please select a different pivot strategy.
+          </p>
+        )}
       </div>
 
       <div>
@@ -181,7 +186,12 @@ export default function AdvancedSettingsPanel({
         </label>
         <select
           value={cfg.partitionScheme}
-          onChange={(e) => onConfigChange({ ...cfg, partitionScheme: e.target.value as 'lomuto' | 'hoare' })}
+          onChange={(e) => {
+            const newPartitionScheme = e.target.value as 'lomuto' | 'hoare'
+            // If switching to Hoare and current pivot is 'last', change it to 'first'
+            const newPivotStrategy = newPartitionScheme === 'hoare' && cfg.pivotStrategy === 'last' ? 'first' : cfg.pivotStrategy
+            onConfigChange({ ...cfg, partitionScheme: newPartitionScheme, pivotStrategy: newPivotStrategy })
+          }}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
         >
           <option value="lomuto">Lomuto (single-pointer)</option>

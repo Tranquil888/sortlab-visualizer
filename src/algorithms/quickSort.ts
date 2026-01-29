@@ -48,7 +48,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
         array: [...arr],
         action: 'swap',
         indices: [pivotIndex, high],
-        description: `Moving pivot ${pivot} to end`,
+        description: `Moving pivot ${pivot} from position ${pivotIndex} to end (required for Lomuto partition)`,
         metadata: {
           subarrayStart: low,
           subarrayEnd: high,
@@ -63,7 +63,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
       array: [...arr],
       action: 'partition',
       indices: [high],
-      description: `Partitioning with pivot ${pivot}`,
+      description: `Partitioning with pivot ${pivot} at position ${high}`,
       metadata: {
         subarrayStart: low,
         subarrayEnd: high,
@@ -110,7 +110,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
         array: [...arr],
         action: 'swap',
         indices: [i + 1, high],
-        description: `Placing pivot ${pivot} at position ${i + 1}`,
+        description: `Placing pivot ${pivot} at final position ${i + 1}`,
         metadata: {
           subarrayStart: low,
           subarrayEnd: high,
@@ -146,6 +146,10 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
       // Find element on left that should be on right
       do {
         i++
+        // Safety check to prevent out-of-bounds access
+        if (i > high) {
+          return high - 1
+        }
         steps.push({
           array: [...arr],
           action: 'compare',
@@ -162,6 +166,10 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
       // Find element on right that should be on left
       do {
         j--
+        // Safety check to prevent out-of-bounds access
+        if (j < low) {
+          return low
+        }
         steps.push({
           array: [...arr],
           action: 'compare',
@@ -207,6 +215,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
         sort(low, pivotIndex - 1)
         sort(pivotIndex + 1, high)
       } else {
+        // Hoare partition returns the partition point, need to handle differently
         sort(low, pivotIndex)
         sort(pivotIndex + 1, high)
       }

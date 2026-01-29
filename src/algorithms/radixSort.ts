@@ -17,7 +17,8 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
 
   // Helper function to get digit at position for given base
   const getDigit = (num: number, place: number) => {
-    return Math.floor(Math.abs(num) / Math.pow(base, place)) % base
+    const absNum = Math.abs(num)
+    return Math.floor(absNum / Math.pow(base, place)) % base
   }
 
   // Counting sort for specific digit place
@@ -34,7 +35,7 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
         array: [...arr],
         action: 'compare',
         indices: [i],
-        description: `Processing digit ${digit} at place ${place} (base ${base})`,
+        description: `Processing digit ${digit} at place ${place} (base ${base}) for ${arr[i]}`,
       })
     }
 
@@ -43,17 +44,18 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
       count[i] += count[i - 1]
     }
 
-    // Build output array
+    // Build output array (stable sort - process from right to left)
     for (let i = arr.length - 1; i >= 0; i--) {
       const digit = getDigit(arr[i], place)
-      output[count[digit] - 1] = arr[i]
+      const position = count[digit] - 1
+      output[position] = arr[i]
       count[digit]--
       
       steps.push({
         array: [...arr],
         action: 'move',
-        indices: [i],
-        description: `Placing ${arr[i]} with digit ${digit} at position ${count[digit]}`,
+        indices: [i, position],
+        description: `Placing ${arr[i]} with digit ${digit} at position ${position}`,
       })
     }
 
@@ -61,11 +63,38 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
     for (let i = 0; i < arr.length; i++) {
       arr[i] = output[i]
     }
+
+    // Add a step to show the array after this digit pass
+    steps.push({
+      array: [...arr],
+      action: 'compare',
+      indices: [],
+      description: `Completed LSD pass for digit place ${place} - array now sorted by digit ${place}`,
+    })
   }
 
   // Find maximum number to determine number of digits
   const max = Math.max(...arr)
-  const maxDigits = Math.floor(Math.log(Math.abs(max)) / Math.log(base)) + 1
+  let maxDigits = 0
+  let temp = Math.abs(max)
+  
+  // Calculate number of digits in the specified base
+  if (temp === 0) {
+    maxDigits = 1
+  } else {
+    while (temp > 0) {
+      temp = Math.floor(temp / base)
+      maxDigits++
+    }
+  }
+
+  // Add debugging step to show maxDigits calculation
+  steps.push({
+    array: [...arr],
+    action: 'compare',
+    indices: [],
+    description: `Max value: ${max}, Base: ${base}, Max digits to process: ${maxDigits}`,
+  })
 
   if (direction === 'LSD') {
     // Least Significant Digit first (standard approach)
@@ -74,10 +103,40 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
         array: [...arr],
         action: 'compare',
         indices: [],
-        description: `Starting LSD pass for digit place ${place}`,
+        description: `Starting LSD pass for digit place ${place} (base ${base})`,
       })
       
       countingSortByDigit(place)
+    }
+
+    // After sorting by all digits, handle negative numbers
+    // All negative numbers should come before positive numbers
+    const negatives = arr.filter(num => num < 0)
+    const positives = arr.filter(num => num >= 0)
+    
+    if (negatives.length > 0 && positives.length > 0) {
+      steps.push({
+        array: [...arr],
+        action: 'compare',
+        indices: [],
+        description: `Separating negative and positive numbers for final ordering`,
+      })
+
+      // Reverse the negatives (since they were sorted by absolute value)
+      const sortedNegatives = negatives.reverse()
+      const finalArray = [...sortedNegatives, ...positives]
+      
+      // Copy final sorted array back
+      for (let i = 0; i < finalArray.length; i++) {
+        arr[i] = finalArray[i]
+      }
+
+      steps.push({
+        array: [...arr],
+        action: 'compare',
+        indices: [],
+        description: `Final array sorted: negatives first, then positives`,
+      })
     }
   } else {
     // Most Significant Digit first (recursive approach)
@@ -135,7 +194,10 @@ export function radixSort(array: number[], config?: RadixSortConfig): SortStep[]
       }
     }
 
-    msdRadixSort(0, arr.length - 1, maxDigits - 1)
+    // Only start MSD if we have digits to process
+    if (maxDigits > 0) {
+      msdRadixSort(0, arr.length - 1, maxDigits - 1)
+    }
   }
 
   // Add sound data to all steps

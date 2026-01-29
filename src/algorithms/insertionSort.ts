@@ -47,6 +47,19 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
     if (search === 'binary') {
       // Use binary search to find insertion position
       insertPos = binarySearch(key, 0, i - 1)
+    } else {
+      // Linear search: find position by scanning backwards
+      let j = i - 1
+      while (j >= 0 && arr[j] > key) {
+        steps.push({
+          array: [...arr],
+          action: 'compare',
+          indices: [j, i],
+          description: `Linear search: comparing ${arr[j]} with key ${key}`,
+        })
+        j--
+      }
+      insertPos = j + 1
     }
 
     if (writeStrategy === 'shift') {
@@ -58,10 +71,10 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
         steps.push({
           array: [...arr],
           action: 'compare',
-          indices: [j, i],
-          description: `Comparing ${arr[j]} and key ${key}`,
+          indices: [j, j + 1],
+          description: `Preparing to shift ${arr[j]} to position ${j + 1}`,
         })
-
+        
         arr[j + 1] = arr[j]
         steps.push({
           array: [...arr],
@@ -72,7 +85,7 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
         j--
       }
 
-      // Insert key at correct position
+      // Insert the key at the correct position
       if (insertPos !== i) {
         arr[insertPos] = key
         steps.push({
@@ -83,24 +96,22 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
         })
       }
     } else {
-      // Swap strategy: repeatedly swap backward (standard visualization)
-      let j = i - 1
-
-      while (j >= 0 && arr[j] > key) {
+      // Swap strategy: swap elements until key is in correct position
+      let j = i
+      while (j > insertPos) {
         steps.push({
           array: [...arr],
           action: 'compare',
-          indices: [j, i],
-          description: `Comparing ${arr[j]} and ${key}`,
+          indices: [j - 1, j],
+          description: `Comparing ${arr[j - 1]} and ${arr[j]}`,
         })
-
-        // Swap backward
-        ;[arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
+        
+        ;[arr[j], arr[j - 1]] = [arr[j - 1], arr[j]]
         steps.push({
           array: [...arr],
           action: 'swap',
-          indices: [j, j + 1],
-          description: `Swapping ${arr[j + 1]} and ${arr[j]}`,
+          indices: [j - 1, j],
+          description: `Swapping ${arr[j]} and ${arr[j - 1]}`,
         })
         j--
       }

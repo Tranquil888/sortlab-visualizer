@@ -45,7 +45,7 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
     }
 
     if (!swapped && earlyExit) break
-
+    
     swapped = false
     end--
 
@@ -69,6 +69,9 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
         })
       }
     }
+
+    // Early exit if no swaps occurred in this full pass (forward + backward)
+    if (!swapped && earlyExit) break
 
     start++
   }
