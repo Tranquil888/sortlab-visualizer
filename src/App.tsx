@@ -7,7 +7,7 @@ import AlgorithmInfoPanel from './components/AlgorithmInfoPanel'
 import CustomAlgorithmPanel from './components/CustomAlgorithmPanel'
 import AdvancedSettingsPanel from './components/AdvancedSettingsPanel'
 import { ChangeDetectionNotification } from './components/ChangeDetectionNotification'
-import { generateArray } from './utils/arrayGeneration'
+import { generateArray, validateAndParseCustomArray } from './utils/arrayGeneration'
 import { algorithms, getAllAlgorithmIds } from './algorithms'
 import {
   DEFAULT_ARRAY_SIZE,
@@ -54,6 +54,11 @@ interface AppState {
   algorithmConfig: AlgorithmConfig
   showAdvancedSettings: boolean
   changeDetection: ChangeDetectionResult | null
+  // Custom array state
+  showCustomArray: boolean
+  customArrayInput: string
+  customArrayData: number[] | null
+  customArrayError: string
 }
 
 type AppAction =
@@ -82,6 +87,12 @@ type AppAction =
   | { type: 'SET_ALGORITHM_CONFIG'; payload: AlgorithmConfig }
   | { type: 'TOGGLE_ADVANCED_SETTINGS' }
   | { type: 'DETECT_NO_CHANGES'; payload: ChangeDetectionResult | null }
+  // Custom array actions
+  | { type: 'TOGGLE_CUSTOM_ARRAY' }
+  | { type: 'SET_CUSTOM_ARRAY_INPUT'; payload: string }
+  | { type: 'APPLY_CUSTOM_ARRAY'; payload: number[] }
+  | { type: 'CLEAR_CUSTOM_ARRAY_ERROR' }
+  | { type: 'SET_CUSTOM_ARRAY_ERROR'; payload: string }
 
 // Sound generation function (moved outside component for reducer access)
 const playStepSound = (step: SortStep, soundConfig: SoundConfig) => {
@@ -127,7 +138,7 @@ const playStepSound = (step: SortStep, soundConfig: SoundConfig) => {
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'SET_ALGORITHM': {
-      const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
+      const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.customArrayData || undefined)
       let steps: SortStep[]
       
       if (action.payload === 'custom' && state.customAlgorithmCode) {
@@ -159,7 +170,9 @@ function appReducer(state: AppState, action: AppAction): AppState {
     }
 
     case 'GENERATE_ARRAY': {
-      const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
+      // Generate new array based on current array type
+      // Always preserve custom array data for later use
+      const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.arrayType === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
@@ -181,11 +194,15 @@ function appReducer(state: AppState, action: AppAction): AppState {
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
         changeDetection: null,
+        // Never clear custom array data - preserve it for the entire session
+        customArrayError: '',
       }
     }
 
     case 'SET_ARRAY_SIZE': {
-      const newArray = generateArray(state.arrayType, action.payload, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
+      // Generate new array with new size
+      // Always preserve custom array data for later use
+      const newArray = generateArray(state.arrayType, action.payload, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.arrayType === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
@@ -207,11 +224,23 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
+        // Never clear custom array data - preserve it for the entire session
       }
     }
 
     case 'SET_ARRAY_TYPE': {
-      const newArray = generateArray(action.payload, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
+      // If switching to custom array type but no custom array data exists, show error message
+      if (action.payload === 'custom' && !state.customArrayData) {
+        return {
+          ...state,
+          arrayType: action.payload,
+          customArrayError: translations[state.language].controls.customArray.errors.noCustomArray,
+        }
+      }
+      
+      // Generate new array based on selected type
+      // Always preserve custom array data for later use
+      const newArray = generateArray(action.payload, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, action.payload === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
@@ -233,6 +262,8 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
+        changeDetection: null,
+        // Never clear custom array data - preserve it for the entire session
       }
     }
 
@@ -339,7 +370,9 @@ function appReducer(state: AppState, action: AppAction): AppState {
     }
 
     case 'RESET': {
-      const initialArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
+      // Reset to initial array based on current array type
+      // Always preserve custom array data for later use
+      const initialArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.arrayType === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
@@ -359,6 +392,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
+        // Never clear custom array data - preserve it for the entire session
       }
     }
 
@@ -502,6 +536,66 @@ function appReducer(state: AppState, action: AppAction): AppState {
       }
     }
 
+    // Custom array actions
+    case 'TOGGLE_CUSTOM_ARRAY': {
+      return {
+        ...state,
+        showCustomArray: !state.showCustomArray,
+        customArrayError: !state.showCustomArray ? '' : state.customArrayError
+      }
+    }
+
+    case 'SET_CUSTOM_ARRAY_INPUT': {
+      return {
+        ...state,
+        customArrayInput: action.payload,
+        customArrayError: ''
+      }
+    }
+
+    case 'APPLY_CUSTOM_ARRAY': {
+      let steps: SortStep[]
+      
+      if (state.algorithm === 'custom' && state.customAlgorithmCode) {
+        // Use custom algorithm if available
+        const result = validateCustomAlgorithm(state.customAlgorithmCode, action.payload)
+        steps = result.success && result.steps ? result.steps : []
+      } else {
+        // Use built-in algorithm with configuration
+        const algorithm = algorithms[state.algorithm]
+        const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
+        steps = algorithm.sortFunction(action.payload, config)
+      }
+      
+      return {
+        ...state,
+        arrayType: 'custom',
+        array: action.payload,
+        arraySize: action.payload.length,
+        customArrayData: action.payload,
+        steps,
+        currentStepIndex: 0,
+        isPlaying: false,
+        stats: { comparisons: 0, swaps: 0 },
+        customArrayError: '',
+        changeDetection: null,
+      }
+    }
+
+    case 'CLEAR_CUSTOM_ARRAY_ERROR': {
+      return {
+        ...state,
+        customArrayError: ''
+      }
+    }
+
+    case 'SET_CUSTOM_ARRAY_ERROR': {
+      return {
+        ...state,
+        customArrayError: action.payload
+      }
+    }
+
     default:
       return state
   }
@@ -591,6 +685,11 @@ function customSort(arr) {
     algorithmConfig: defaultConfigs.bubble as AlgorithmConfig,
     showAdvancedSettings: false,
     changeDetection: null,
+    // Custom array state
+    showCustomArray: false,
+    customArrayInput: '',
+    customArrayData: null,
+    customArrayError: '',
   }
 }
 
@@ -708,6 +807,29 @@ function App() {
     dispatch({ type: 'DETECT_NO_CHANGES', payload: null })
   }
 
+  // Custom array handlers
+  const handleToggleCustomArray = () => {
+    dispatch({ type: 'TOGGLE_CUSTOM_ARRAY' })
+  }
+
+  const handleCustomArrayInputChange = (input: string) => {
+    dispatch({ type: 'SET_CUSTOM_ARRAY_INPUT', payload: input })
+  }
+
+  const handleApplyCustomArray = () => {
+    const result = validateAndParseCustomArray(state.customArrayInput)
+    
+    if (result.success) {
+      dispatch({ type: 'APPLY_CUSTOM_ARRAY', payload: result.array })
+    } else {
+      dispatch({ type: 'SET_CUSTOM_ARRAY_ERROR', payload: result.error })
+    }
+  }
+
+  const handleClearCustomArrayError = () => {
+    dispatch({ type: 'CLEAR_CUSTOM_ARRAY_ERROR' })
+  }
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -784,6 +906,14 @@ function App() {
               onToggleAdvancedSettings={handleToggleAdvancedSettings}
               showAdvancedSettings={state.showAdvancedSettings}
               hasConfigurableOptions={algorithms[state.algorithm].hasConfigurableOptions}
+              // Custom array props
+              showCustomArray={state.showCustomArray}
+              customArrayInput={state.customArrayInput}
+              customArrayError={state.customArrayError}
+              onToggleCustomArray={handleToggleCustomArray}
+              onCustomArrayInputChange={handleCustomArrayInputChange}
+              onApplyCustomArray={handleApplyCustomArray}
+              onClearCustomArrayError={handleClearCustomArrayError}
             />
           </div>
 

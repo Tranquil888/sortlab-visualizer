@@ -28,6 +28,25 @@ export interface Translation {
       reversed: string
       fewUnique: string
     }
+    customArray: {
+      title: string
+      showButton: string
+      hideButton: string
+      inputLabel: string
+      inputPlaceholder: string
+      inputInstructions: string
+      applyButton: string
+      errors: {
+        empty: string
+        invalidChars: string
+        emptyValue: string
+        invalidNumber: string
+        outOfRange: string
+        tooSmall: string
+        tooLarge: string
+        noCustomArray: string
+      }
+    }
   }
   algorithmInfo: {
     timeComplexity: string

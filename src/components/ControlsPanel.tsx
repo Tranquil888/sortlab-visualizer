@@ -28,6 +28,14 @@ interface ControlsPanelProps {
   onToggleAdvancedSettings: () => void
   showAdvancedSettings: boolean
   hasConfigurableOptions: boolean
+  // Custom array props
+  showCustomArray: boolean
+  customArrayInput: string
+  customArrayError: string
+  onToggleCustomArray: () => void
+  onCustomArrayInputChange: (input: string) => void
+  onApplyCustomArray: () => void
+  onClearCustomArrayError: () => void
 }
 
 export default function ControlsPanel({
@@ -54,6 +62,14 @@ export default function ControlsPanel({
   onToggleAdvancedSettings,
   showAdvancedSettings,
   hasConfigurableOptions,
+  // Custom array props
+  showCustomArray,
+  customArrayInput,
+  customArrayError,
+  onToggleCustomArray,
+  onCustomArrayInputChange,
+  onApplyCustomArray,
+  onClearCustomArrayError,
 }: ControlsPanelProps) {
   const { t } = useI18n()
 
@@ -102,7 +118,7 @@ export default function ControlsPanel({
           {t.controls.arrayDistribution}
         </label>
         <div className="space-y-2">
-          {(['random', 'nearlySorted', 'reversed', 'fewUnique'] as ArrayType[]).map((type) => (
+          {(['random', 'nearlySorted', 'reversed', 'fewUnique', 'custom'] as ArrayType[]).map((type) => (
             <label key={type} className="flex items-center">
               <input
                 type="radio"
@@ -117,12 +133,68 @@ export default function ControlsPanel({
                 {type === 'nearlySorted' ? t.controls.distributionTypes.nearlySorted : 
                  type === 'fewUnique' ? t.controls.distributionTypes.fewUnique : 
                  type === 'reversed' ? t.controls.distributionTypes.reversed : 
+                 type === 'custom' ? t.controls.customArray.title :
                  t.controls.distributionTypes.random}
               </span>
             </label>
           ))}
         </div>
       </div>
+
+      {/* Custom Array Button */}
+      <div>
+        <button
+          onClick={onToggleCustomArray}
+          disabled={isPlaying}
+          className={`w-full px-4 py-2 rounded-md transition-colors ${
+            showCustomArray
+              ? 'bg-orange-500 hover:bg-orange-600 text-white'
+              : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200'
+          } disabled:bg-gray-400 disabled:cursor-not-allowed`}
+        >
+          {showCustomArray ? t.controls.customArray.hideButton : t.controls.customArray.showButton}
+        </button>
+      </div>
+
+      {/* Custom Array Input */}
+      {(showCustomArray || customArrayError) && (
+        <div className="space-y-3">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              {t.controls.customArray.inputLabel}
+            </label>
+            <textarea
+              value={customArrayInput}
+              onChange={(e) => {
+                onCustomArrayInputChange(e.target.value)
+                if (customArrayError) {
+                  onClearCustomArrayError()
+                }
+              }}
+              placeholder={t.controls.customArray.inputPlaceholder}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 resize-none h-24 text-sm"
+              disabled={isPlaying}
+            />
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              {t.controls.customArray.inputInstructions}
+            </p>
+          </div>
+
+          {customArrayError && (
+            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-3">
+              <p className="text-sm text-red-600 dark:text-red-400">{customArrayError}</p>
+            </div>
+          )}
+
+          <button
+            onClick={onApplyCustomArray}
+            disabled={isPlaying || !customArrayInput.trim()}
+            className="w-full px-4 py-2 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
+          >
+            {t.controls.customArray.applyButton}
+          </button>
+        </div>
+      )}
 
       {/* Speed */}
       <div>
