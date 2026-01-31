@@ -229,11 +229,12 @@ function appReducer(state: AppState, action: AppAction): AppState {
     }
 
     case 'SET_ARRAY_TYPE': {
-      // If switching to custom array type but no custom array data exists, show error message
+      // If switching to custom array type but no custom array data exists, show error message and panel
       if (action.payload === 'custom' && !state.customArrayData) {
         return {
           ...state,
           arrayType: action.payload,
+          showCustomArray: true,
           customArrayError: translations[state.language].controls.customArray.errors.noCustomArray,
         }
       }
@@ -541,7 +542,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         showCustomArray: !state.showCustomArray,
-        customArrayError: !state.showCustomArray ? '' : state.customArrayError
+        customArrayError: state.showCustomArray ? '' : state.customArrayError
       }
     }
 
