@@ -12,6 +12,18 @@ Video - https://disk.360.yandex.ru/i/y6YQ12LGbeEBYw
   - Control animation speed
   - Step through algorithms manually
   - Pause/Resume animations
+- **Advanced Algorithm Configuration**:
+  - Configure algorithm-specific parameters (pivot strategies, gap sequences, etc.)
+  - Choose between different implementation variants
+  - Fine-tune algorithm behavior for educational purposes
+- **Sound Visualization**:
+  - Audio feedback for sorting operations (Beta)
+  - Adjustable volume control
+  - Enhanced multi-sensory learning experience
+- **Internationalization**:
+  - Full English and Russian language support
+  - Complete interface translation
+  - Language toggle functionality
 - **Educational Information**:
   - Algorithm descriptions
   - Pseudocode display
@@ -84,14 +96,25 @@ sortlab-visualizer/
 │   ├── components/         # React components
 │   │   ├── Header.tsx
 │   │   ├── ControlsPanel.tsx
+│   │   ├── AdvancedSettingsPanel.tsx
 │   │   ├── VisualizationCanvas.tsx
 │   │   ├── AlgorithmInfoPanel.tsx
+│   │   ├── ChangeDetectionNotification.tsx
 │   │   └── Bar.tsx
+│   ├── i18n/               # Internationalization
+│   │   ├── types.ts        # Translation type definitions
+│   │   ├── en.ts           # English translations
+│   │   ├── ru.ts           # Russian translations
+│   │   └── index.ts        # i18n setup and exports
 │   ├── utils/              # Utility functions
 │   │   ├── arrayGeneration.ts
+│   │   ├── arrayChangeDetector.ts
+│   │   ├── audioManager.ts
+│   │   ├── soundDataGenerator.ts
 │   │   └── debounce.ts
 │   ├── config/             # Configuration
-│   │   └── defaults.ts
+│   │   ├── defaults.ts
+│   │   └── soundConfig.ts
 │   ├── styles/             # Global styles
 │   │   └── index.css
 │   ├── tests/              # Test utilities
@@ -166,6 +189,46 @@ export function mySort(array: number[]): SortStep[] {
 4. **Write tests** in `src/algorithms/mySort.test.ts`
 
 That's it! Your algorithm will automatically appear in the dropdown menu.
+
+## Advanced Algorithm Configuration
+
+Many algorithms support advanced configuration options that can be accessed via the "Advanced Settings" panel:
+
+- **Bubble/Shaker Sort**: Choose sorting direction (ascending/descending) and enable early exit optimization
+- **Selection Sort**: Select between min selection, max selection, or double-ended selection
+- **Insertion Sort**: Choose between linear or binary search, and swap or shift write strategies
+- **Merge Sort**: Configure recursive/iterative execution and insertion sort threshold for hybrid optimization
+- **Quick Sort**: Select pivot strategy (first, last, random, median-of-three) and partition scheme (Lomuto/Hoare)
+- **Heap Sort**: Choose heap type (max/min) and heapify method (Floyd/sift-up)
+- **Shell Sort**: Select gap sequence (Shell, Knuth, or Ciura)
+- **Radix Sort**: Configure base (2, 4, 10) and processing direction (LSD/MSD)
+
+## Sound Visualization
+
+The application includes beta sound visualization features:
+
+- Audio feedback for compare, swap, and move operations
+- Adjustable volume control
+- Different tones for different operations
+- Enhanced multi-sensory learning experience
+
+## Internationalization
+
+The application supports multiple languages:
+
+- **English**: Full interface translation
+- **Russian**: Complete localization including all algorithm descriptions and UI elements
+- **Language Toggle**: Easy switching between languages via the header
+- **Extensible**: Easy to add new languages by adding translation files
+
+### Adding a New Language
+
+To add a new language:
+
+1. Create a new translation file in `src/i18n/` (e.g., `fr.ts`)
+2. Add the language code to the `Language` type in `types.ts`
+3. Export the translation from `index.ts`
+4. Update the language toggle in `Header.tsx`
 
 ## Algorithm Implementation Details
 

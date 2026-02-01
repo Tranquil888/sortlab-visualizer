@@ -1,12 +1,20 @@
-import type { SortStep } from './types'
+import type { SortStep, ShakerSortConfig } from './types'
+import { addSoundToSteps, getMaxValueFromSteps } from '../utils/soundDataGenerator'
 
 /**
  * Shaker Sort (Cocktail Sort): Bidirectional bubble sort that sorts in both
  * directions - left to right, then right to left.
  */
-export function shakerSort(array: number[]): SortStep[] {
+export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep[] {
   const steps: SortStep[] = []
   const arr = [...array]
+  
+  // Use provided config or defaults
+  const cfg = config || { direction: 'ascending', earlyExit: true }
+  const { direction, earlyExit } = cfg
+
+  const compare = (a: number, b: number) => 
+    direction === 'ascending' ? a > b : a < b
 
   let swapped = true
   let start = 0
@@ -24,7 +32,7 @@ export function shakerSort(array: number[]): SortStep[] {
         description: `Comparing ${arr[i]} and ${arr[i + 1]} (forward pass)`,
       })
 
-      if (arr[i] > arr[i + 1]) {
+      if (compare(arr[i], arr[i + 1])) {
         ;[arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]
         swapped = true
         steps.push({
@@ -36,8 +44,8 @@ export function shakerSort(array: number[]): SortStep[] {
       }
     }
 
-    if (!swapped) break
-
+    if (!swapped && earlyExit) break
+    
     swapped = false
     end--
 
@@ -50,7 +58,7 @@ export function shakerSort(array: number[]): SortStep[] {
         description: `Comparing ${arr[i]} and ${arr[i + 1]} (backward pass)`,
       })
 
-      if (arr[i] > arr[i + 1]) {
+      if (compare(arr[i], arr[i + 1])) {
         ;[arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]
         swapped = true
         steps.push({
@@ -62,9 +70,14 @@ export function shakerSort(array: number[]): SortStep[] {
       }
     }
 
+    // Early exit if no swaps occurred in this full pass (forward + backward)
+    if (!swapped && earlyExit) break
+
     start++
   }
 
-  return steps
+  // Add sound data to all steps
+  const maxValue = getMaxValueFromSteps(steps)
+  return addSoundToSteps(steps, maxValue)
 }
 

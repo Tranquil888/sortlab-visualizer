@@ -6,7 +6,7 @@ import type { SortStep } from '@/algorithms/types'
 describe('VisualizationCanvas', () => {
   it('should render correct number of bars', () => {
     const array = [5, 2, 8, 1, 9]
-    render(<VisualizationCanvas array={array} />)
+    render(<VisualizationCanvas array={array} showBarValues={false} />)
     const container = screen.getByText(/visualization/i).parentElement
     expect(container).toBeDefined()
   })
@@ -19,7 +19,7 @@ describe('VisualizationCanvas', () => {
       indices: [0, 1],
       description: 'Comparing 2 and 5',
     }
-    render(<VisualizationCanvas array={array} currentStep={step} />)
+    render(<VisualizationCanvas array={array} currentStep={step} showBarValues={false} />)
     expect(screen.getByText('Comparing 2 and 5')).toBeDefined()
   })
 })
