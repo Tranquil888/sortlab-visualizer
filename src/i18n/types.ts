@@ -24,9 +24,11 @@ export interface Translation {
     reset: string
     distributionTypes: {
       random: string
+      sorted: string
       nearlySorted: string
       reversed: string
       fewUnique: string
+      custom: string
     }
     customArray: {
       title: string

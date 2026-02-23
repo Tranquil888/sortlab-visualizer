@@ -12,6 +12,20 @@ export function generateRandomArray(
 }
 
 /**
+ * Generates a sorted (ascending) array
+ */
+export function generateSortedArray(
+  size: number,
+  min: number = DEFAULT_ARRAY_MIN,
+  max: number = DEFAULT_ARRAY_MAX
+): number[] {
+  return Array.from(
+    { length: size },
+    (_, i) => min + Math.floor((i * (max - min)) / (size - 1 || 1))
+  )
+}
+
+/**
  * Generates a nearly sorted array by starting with sorted array and making random swaps
  */
 export function generateNearlySortedArray(
@@ -158,7 +172,7 @@ export function validateAndParseCustomArray(input: string): {
   }
 }
 
-export type ArrayType = 'random' | 'nearlySorted' | 'reversed' | 'fewUnique' | 'custom'
+export type ArrayType = 'random' | 'sorted' | 'nearlySorted' | 'reversed' | 'fewUnique' | 'custom'
 
 /**
  * Generates an array based on the specified type
@@ -173,6 +187,8 @@ export function generateArray(
   switch (type) {
     case 'random':
       return generateRandomArray(size, min, max)
+    case 'sorted':
+      return generateSortedArray(size, min, max)
     case 'nearlySorted':
       return generateNearlySortedArray(size, undefined, min, max)
     case 'reversed':

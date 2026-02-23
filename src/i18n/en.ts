@@ -24,9 +24,11 @@ export const en: Translation = {
     reset: 'Reset',
     distributionTypes: {
       random: 'Random',
+      sorted: 'Sorted',
       nearlySorted: 'Nearly Sorted',
       reversed: 'Reversed',
       fewUnique: 'Few Unique',
+      custom: 'Custom',
     },
     customArray: {
       title: 'Custom Array',

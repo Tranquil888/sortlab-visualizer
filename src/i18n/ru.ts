@@ -24,9 +24,11 @@ export const ru: Translation = {
     reset: 'Сброс',
     distributionTypes: {
       random: 'Случайный',
+      sorted: 'Отсортированный',
       nearlySorted: 'Почти отсортированный',
       reversed: 'В обратном порядке',
       fewUnique: 'Мало уникальных',
+      custom: 'Пользовательский',
     },
     customArray: {
       title: 'Пользовательский массив',

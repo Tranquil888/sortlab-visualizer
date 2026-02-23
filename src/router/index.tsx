@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import HubPage from '../pages/HubPage.tsx'
 import SortingPage from '../pages/SortingPage.tsx'
+import SearchingPage from '../pages/SearchingPage.tsx'
 
 export const router = createBrowserRouter([
   {
@@ -10,6 +11,10 @@ export const router = createBrowserRouter([
   {
     path: '/sorting',
     element: <SortingPage />,
+  },
+  {
+    path: '/searching',
+    element: <SearchingPage />,
   },
 ])
 

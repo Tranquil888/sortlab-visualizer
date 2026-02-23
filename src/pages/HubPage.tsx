@@ -77,25 +77,29 @@ const algorithmCategories: AlgorithmCategory[] = [
         id: 'linear-search',
         name: 'Linear Search',
         description: 'Sequential search through a collection',
-        status: 'planned'
+        status: 'available',
+        route: '/searching'
       },
       {
         id: 'binary-search',
         name: 'Binary Search',
         description: 'Efficient search in sorted arrays',
-        status: 'planned'
+        status: 'available',
+        route: '/searching'
       },
       {
         id: 'jump-search',
         name: 'Jump Search',
         description: 'Block-based search algorithm',
-        status: 'planned'
+        status: 'available',
+        route: '/searching'
       },
       {
         id: 'interpolation-search',
         name: 'Interpolation Search',
         description: 'Improved binary search for uniformly distributed data',
-        status: 'planned'
+        status: 'available',
+        route: '/searching'
       }
     ]
   },

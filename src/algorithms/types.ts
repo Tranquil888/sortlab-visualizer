@@ -1,4 +1,5 @@
 export type SortActionType = 'compare' | 'swap' | 'merge' | 'partition' | 'heapify' | 'move'
+export type SearchActionType = 'compare' | 'found' | 'not-found' | 'partition' | 'jump'
 
 // Base configuration interface
 export interface BaseAlgorithmConfig {
@@ -49,6 +50,24 @@ export interface RadixSortConfig extends BaseAlgorithmConfig {
   direction: 'LSD' | 'MSD'
 }
 
+export interface BinarySearchConfig extends BaseAlgorithmConfig {
+  // Binary search doesn't need additional config currently
+}
+
+export interface JumpSearchConfig extends BaseAlgorithmConfig {
+  jumpSize?: number // Optional custom jump size
+}
+
+export interface InterpolationSearchConfig extends BaseAlgorithmConfig {
+  // Interpolation search doesn't need additional config currently
+}
+
+// Union type for all search algorithm configurations
+export type SearchAlgorithmConfig = 
+  | BinarySearchConfig
+  | JumpSearchConfig
+  | InterpolationSearchConfig
+
 // Union type for all algorithm configurations
 export type AlgorithmConfig = 
   | BubbleSortConfig
@@ -80,6 +99,24 @@ export interface SoundData {
   soundType: 'tone' | 'comparison' | 'slide' // Type of sound to play
 }
 
+export interface SearchStep {
+  array: number[]
+  target: number
+  action: SearchActionType
+  indices: number[] // Indices being compared/searched
+  description?: string // Human-readable description
+  metadata?: {
+    // Search-specific information
+    searchRange?: { start: number; end: number }
+    midIndex?: number
+    jumpIndex?: number
+    probeIndex?: number
+    foundIndex?: number
+    comparisons: number
+    [key: string]: any
+  }
+}
+
 export interface SortStep {
   array: number[]
   action: SortActionType
@@ -109,6 +146,12 @@ export type AlgorithmId =
   | 'shaker'
   | 'custom'
 
+export type SearchAlgorithmId =
+  | 'linear'
+  | 'binary'
+  | 'jump'
+  | 'interpolation'
+
 export interface AlgorithmMetadata {
   id: AlgorithmId
   name: string
@@ -122,5 +165,21 @@ export interface AlgorithmMetadata {
   spaceComplexity: string
   sortFunction: (array: number[], config?: any) => SortStep[]
   hasConfigurableOptions: boolean
+}
+
+export interface SearchAlgorithmMetadata {
+  id: SearchAlgorithmId
+  name: string
+  description: string
+  pseudocode: string
+  timeComplexity: {
+    best: string
+    average: string
+    worst: string
+  }
+  spaceComplexity: string
+  searchFunction: (array: number[], target: number, config?: any) => SearchStep[]
+  hasConfigurableOptions: boolean
+  requiresSortedArray: boolean
 }
 
