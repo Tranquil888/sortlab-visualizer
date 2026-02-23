@@ -54,7 +54,7 @@ export function heapSort(array: number[], config?: HeapSortConfig): SortStep[] {
     }
 
     if (target !== i) {
-      ;[arr[i], arr[target]] = [arr[target], arr[i]]
+      [arr[i], arr[target]] = [arr[target], arr[i]]
       steps.push({
         array: [...arr],
         action: 'heapify',
@@ -116,7 +116,7 @@ export function heapSort(array: number[], config?: HeapSortConfig): SortStep[] {
 
   // Extract elements from heap one by one
   for (let i = arr.length - 1; i > 0; i--) {
-    ;[arr[0], arr[i]] = [arr[i], arr[0]]
+    [arr[0], arr[i]] = [arr[i], arr[0]]
     steps.push({
       array: [...arr],
       action: 'swap',

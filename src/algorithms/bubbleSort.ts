@@ -30,7 +30,7 @@ export function bubbleSort(array: number[], config?: BubbleSortConfig): SortStep
 
       if (compare(arr[j], arr[j + 1])) {
         // Swap step
-        ;[arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
+        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
         swapped = true
         steps.push({
           array: [...arr],

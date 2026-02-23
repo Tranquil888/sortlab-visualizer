@@ -51,7 +51,7 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
 
       // Swap minimum to the beginning
       if (minIndex !== left) {
-        ;[arr[left], arr[minIndex]] = [arr[minIndex], arr[left]]
+        [arr[left], arr[minIndex]] = [arr[minIndex], arr[left]]
         steps.push({
           array: [...arr],
           action: 'swap',
@@ -67,7 +67,7 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
 
       // Swap maximum to the end
       if (maxIndex !== right) {
-        ;[arr[right], arr[maxIndex]] = [arr[maxIndex], arr[right]]
+        [arr[right], arr[maxIndex]] = [arr[maxIndex], arr[right]]
         steps.push({
           array: [...arr],
           action: 'swap',
@@ -102,7 +102,7 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
 
       // Swap if target is not at current position
       if (targetIndex !== i) {
-        ;[arr[i], arr[targetIndex]] = [arr[targetIndex], arr[i]]
+        [arr[i], arr[targetIndex]] = [arr[targetIndex], arr[i]]
         steps.push({
           array: [...arr],
           action: 'swap',

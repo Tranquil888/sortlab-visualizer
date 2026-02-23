@@ -33,7 +33,7 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
       })
 
       if (compare(arr[i], arr[i + 1])) {
-        ;[arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]
+        [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]
         swapped = true
         steps.push({
           array: [...arr],
@@ -59,7 +59,7 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
       })
 
       if (compare(arr[i], arr[i + 1])) {
-        ;[arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]
+        [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]
         swapped = true
         steps.push({
           array: [...arr],

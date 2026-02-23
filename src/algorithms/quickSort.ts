@@ -43,7 +43,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
     
     // Move pivot to end if not already there
     if (pivotIndex !== high) {
-      ;[arr[pivotIndex], arr[high]] = [arr[high], arr[pivotIndex]]
+      [arr[pivotIndex], arr[high]] = [arr[high], arr[pivotIndex]]
       steps.push({
         array: [...arr],
         action: 'swap',
@@ -87,7 +87,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
       if (arr[j] <= pivot) {
         i++
         if (i !== j) {
-          ;[arr[i], arr[j]] = [arr[j], arr[i]]
+          [arr[i], arr[j]] = [arr[j], arr[i]]
           steps.push({
             array: [...arr],
             action: 'swap',
@@ -105,7 +105,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
 
     // Place pivot in correct position
     if (i + 1 !== high) {
-      ;[arr[i + 1], arr[high]] = [arr[high], arr[i + 1]]
+      [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]]
       steps.push({
         array: [...arr],
         action: 'swap',
@@ -189,7 +189,7 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
 
       // Swap elements
       if (i !== j) {
-        ;[arr[i], arr[j]] = [arr[j], arr[i]]
+        [arr[i], arr[j]] = [arr[j], arr[i]]
         steps.push({
           array: [...arr],
           action: 'swap',

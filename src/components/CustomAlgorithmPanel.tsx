@@ -59,7 +59,7 @@ export default function CustomAlgorithmPanel({
         {testResult?.success && (
           <button
             onClick={onUseCustomAlgorithm}
-            className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md transition-colors"
+            className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-md transition-colors"
           >
             {t.customAlgorithm?.visualize || 'Visualize Algorithm'}
           </button>

@@ -17,8 +17,6 @@ interface ControlsPanelProps {
   onArrayTypeChange: (type: ArrayType) => void
   onSpeedChange: (speed: number) => void
   onGenerateArray: () => void
-  onStartPause: () => void
-  onStep: () => void
   onJumpToStart: () => void
   onShowBarValuesChange: () => void
   onSoundConfigChange: (config: Partial<SoundConfig>) => void
@@ -51,8 +49,6 @@ export default function ControlsPanel({
   onArrayTypeChange,
   onSpeedChange,
   onGenerateArray,
-  onStartPause,
-  onStep,
   onJumpToStart,
   onShowBarValuesChange,
   onSoundConfigChange,
@@ -302,19 +298,6 @@ export default function ControlsPanel({
           className="w-full px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
         >
           {t.controls.generateArray}
-        </button>
-        <button
-          onClick={onStartPause}
-          className="w-full px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md transition-colors"
-        >
-          {isPlaying ? t.controls.pause : t.controls.start}
-        </button>
-        <button
-          onClick={onStep}
-          disabled={isPlaying}
-          className="w-full px-4 py-2 bg-yellow-500 hover:bg-yellow-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
-        >
-          {t.controls.step}
         </button>
         <button
           onClick={onJumpToStart}

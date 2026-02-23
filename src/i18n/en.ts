@@ -2,12 +2,12 @@ import type { Translation } from './types'
 
 export const en: Translation = {
   header: {
-    title: 'Sorting Algorithm Visualizer',
+    title: 'AlgoSmith',
     themeToggle: {
-      light: '☀️ Light',
-      dark: '🌙 Dark',
+      light: '☀️',
+      dark: '🌙',
     },
-    languageToggle: '🌐 Language',
+    languageToggle: '🌐',
   },
   controls: {
     title: 'Controls',
