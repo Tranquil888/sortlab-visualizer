@@ -1,6 +1,18 @@
 import type { SearchStep } from './types'
 
 export function jumpSearch(array: number[], target: number): SearchStep[] {
+  // Edge case validation
+  if (!array || array.length === 0) {
+    return [{
+      array: [],
+      target,
+      action: 'not-found',
+      indices: [],
+      description: 'Array is empty - cannot search',
+      metadata: { comparisons: 0, foundIndex: -1 }
+    }]
+  }
+
   const steps: SearchStep[] = []
   const arr = [...array] // Create a copy to avoid mutation
   let comparisons = 0
@@ -24,9 +36,12 @@ export function jumpSearch(array: number[], target: number): SearchStep[] {
   })
 
   // Jump phase - find the block where target might be
-  while (prev < n && arr[Math.min(current - 1, n - 1)] < target) {
-    comparisons++
+  let lastJumpIndex = -1
+  while (prev < n) {
     const jumpIndex = Math.min(current - 1, n - 1)
+    
+    // Add comparison step for the jump
+    comparisons++
     
     steps.push({
       array: [...arr],
@@ -42,16 +57,21 @@ export function jumpSearch(array: number[], target: number): SearchStep[] {
       }
     })
 
-    prev = current
-    current += jumpSize
-    if (prev >= n) {
+    // If we found element >= target or reached end, stop jumping
+    if (arr[jumpIndex] >= target || jumpIndex >= n - 1) {
+      lastJumpIndex = jumpIndex
       break
     }
+
+    // Move to next jump
+    prev = current
+    current += jumpSize
   }
 
   // Linear search within the identified block
-  const blockStart = prev - jumpSize
-  const blockEnd = Math.min(prev, n - 1)
+  // The block starts from the position after the last jump and ends at the jump index where we stopped
+  const blockStart = prev
+  const blockEnd = lastJumpIndex >= 0 ? lastJumpIndex : Math.min(current - 1, n - 1)
   
   steps.push({
     array: [...arr],

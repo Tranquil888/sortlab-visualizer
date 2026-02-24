@@ -7,8 +7,8 @@ import { interpolationSearch } from './interpolationSearch'
 export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   linear: {
     id: 'linear',
-    name: 'Linear Search',
-    description: 'Sequentially checks each element of the list until a match is found or the whole list has been searched.',
+    name: 'Линейный Поиск',
+    description: 'Последовательно проверяет каждый элемент списка до тех пор, пока не будет найдено совпадение или весь список не будет просмотрен.',
     pseudocode: `function linearSearch(arr, target):
   for i = 0 to arr.length - 1:
     if arr[i] == target:
@@ -26,8 +26,8 @@ export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   },
   binary: {
     id: 'binary',
-    name: 'Binary Search',
-    description: 'Efficiently searches a sorted array by repeatedly dividing the search interval in half.',
+    name: 'Бинарный Поиск',
+    description: 'Эффективно ищет в отсортированном массиве, многократно деля интервал поиска пополам.',
     pseudocode: `function binarySearch(arr, target):
   low = 0
   high = arr.length - 1
@@ -53,8 +53,8 @@ export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   },
   jump: {
     id: 'jump',
-    name: 'Jump Search',
-    description: 'Searches by jumping ahead by fixed steps and then performing linear search in the identified block.',
+    name: 'Поиск Перескакиванием',
+    description: 'Ищет путем перескакивания вперед с фиксированными шагами, а затем выполняет линейный поиск в определенном блоке.',
     pseudocode: `function jumpSearch(arr, target):
   n = arr.length
   step = sqrt(n)
@@ -86,8 +86,8 @@ export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   },
   interpolation: {
     id: 'interpolation',
-    name: 'Interpolation Search',
-    description: 'Improved binary search that estimates the position of the target based on its value relative to the endpoints.',
+    name: 'Интерполяционный Поиск',
+    description: 'Улучшенный бинарный поиск, который оценивает позицию цели на основе ее значения относительно конечных точек.',
     pseudocode: `function interpolationSearch(arr, target):
   low = 0
   high = arr.length - 1

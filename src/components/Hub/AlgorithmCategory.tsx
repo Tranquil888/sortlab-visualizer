@@ -48,14 +48,15 @@ export default function AlgorithmCategory({ category, onToggle }: AlgorithmCateg
     }
   }
 
-  // Special handling for sorting algorithms - make the whole header a link
+  // Special handling for sorting and searching algorithms - make whole header a link
   const isSortingCategory = category.id === 'sorting'
-  const sortingRoute = category.algorithms[0]?.route
+  const isSearchingCategory = category.id === 'searching'
+  const route = category.algorithms[0]?.route
 
-  if (isSortingCategory && sortingRoute) {
+  if ((isSortingCategory || isSearchingCategory) && route) {
     return (
       <Link
-        to={sortingRoute}
+        to={route}
         className="block bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-inset"
       >
         <div className="px-6 py-4">
@@ -67,9 +68,6 @@ export default function AlgorithmCategory({ category, onToggle }: AlgorithmCateg
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                 {category.description}
               </p>
-              <div className="mt-2 text-sm text-green-600 dark:text-green-400">
-                Click to explore sorting algorithms →
-              </div>
             </div>
             <div className="ml-4 flex-shrink-0">
               <svg

@@ -1,6 +1,18 @@
 import type { SearchStep } from './types'
 
 export function interpolationSearch(array: number[], target: number): SearchStep[] {
+  // Edge case validation
+  if (!array || array.length === 0) {
+    return [{
+      array: [],
+      target,
+      action: 'not-found',
+      indices: [],
+      description: 'Array is empty - cannot search',
+      metadata: { comparisons: 0, foundIndex: -1 }
+    }]
+  }
+
   const steps: SearchStep[] = []
   const arr = [...array] // Create a copy to avoid mutation
   let comparisons = 0

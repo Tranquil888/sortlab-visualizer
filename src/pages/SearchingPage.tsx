@@ -86,8 +86,15 @@ type AppAction =
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'SET_ALGORITHM': {
-      const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.customArrayData || undefined)
       const algorithm = searchAlgorithms[action.payload]
+      
+      // Auto-select sorted array for non-linear algorithms
+      let arrayType = state.arrayType
+      if (algorithm.requiresSortedArray && state.arrayType !== 'sorted') {
+        arrayType = 'sorted'
+      }
+      
+      const newArray = generateArray(arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.customArrayData || undefined)
       const config = algorithm.hasConfigurableOptions 
         ? defaultSearchConfigs[action.payload as keyof typeof defaultSearchConfigs] as SearchAlgorithmConfig
         : undefined
@@ -96,6 +103,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         algorithm: action.payload,
+        arrayType,
         array: newArray,
         steps,
         currentStepIndex: 0,
@@ -648,7 +656,6 @@ export default function SearchingPage() {
                 arrayType={state.arrayType}
                 target={state.target}
                 speed={state.speed}
-                showBarValues={state.showBarValues}
                 onAlgorithmChange={(alg: SearchAlgorithmId) => dispatch({ type: 'SET_ALGORITHM', payload: alg })}
                 onArraySizeChange={(size: number) => {
                   const clampedSize = Math.max(MIN_ARRAY_SIZE, Math.min(MAX_ARRAY_SIZE, size))
@@ -659,7 +666,6 @@ export default function SearchingPage() {
                 onSpeedChange={(speed: number) => dispatch({ type: 'SET_SPEED', payload: speed })}
                 onGenerateArray={handleGenerateNewArray}
                 onJumpToStart={() => dispatch({ type: 'JUMP_TO_START' })}
-                onShowBarValuesChange={() => dispatch({ type: 'TOGGLE_SHOW_VALUES' })}
                 algorithmOptions={algorithmOptions}
                 // Custom array props
                 showCustomArray={state.showCustomArray}
@@ -668,6 +674,7 @@ export default function SearchingPage() {
                 onToggleCustomArray={handleToggleCustomArray}
                 onCustomArrayInputChange={handleCustomArrayInputChange}
                 onApplyCustomArray={handleApplyCustomArray}
+                requiresSortedArray={algorithm.requiresSortedArray}
               />
             </div>
 

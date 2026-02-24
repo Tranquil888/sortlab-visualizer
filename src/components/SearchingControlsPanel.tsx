@@ -9,7 +9,6 @@ interface SearchingControlsPanelProps {
   arrayType: ArrayType
   target: number
   speed: number
-  showBarValues: boolean
   onAlgorithmChange: (algorithm: SearchAlgorithmId) => void
   onArraySizeChange: (size: number) => void
   onArrayTypeChange: (type: ArrayType) => void
@@ -17,7 +16,6 @@ interface SearchingControlsPanelProps {
   onSpeedChange: (speed: number) => void
   onGenerateArray: () => void
   onJumpToStart: () => void
-  onShowBarValuesChange: () => void
   algorithmOptions: { id: SearchAlgorithmId; name: string }[]
   // Custom array props
   showCustomArray: boolean
@@ -26,6 +24,8 @@ interface SearchingControlsPanelProps {
   onToggleCustomArray: () => void
   onCustomArrayInputChange: (input: string) => void
   onApplyCustomArray: () => void
+  // Algorithm metadata
+  requiresSortedArray: boolean
 }
 
 export default function SearchingControlsPanel({
@@ -34,7 +34,6 @@ export default function SearchingControlsPanel({
   arrayType,
   target,
   speed,
-  showBarValues,
   onAlgorithmChange,
   onArraySizeChange,
   onArrayTypeChange,
@@ -42,7 +41,6 @@ export default function SearchingControlsPanel({
   onSpeedChange,
   onGenerateArray,
   onJumpToStart,
-  onShowBarValuesChange,
   algorithmOptions,
   // Custom array props
   showCustomArray,
@@ -51,6 +49,8 @@ export default function SearchingControlsPanel({
   onToggleCustomArray,
   onCustomArrayInputChange,
   onApplyCustomArray,
+  // Algorithm metadata
+  requiresSortedArray,
 }: SearchingControlsPanelProps) {
   const { t } = useI18n()
 
@@ -86,16 +86,17 @@ export default function SearchingControlsPanel({
           </label>
           <input
             type="number"
-            value={target}
+            value={target === 0 ? '' : target}
             onChange={(e) => {
               const value = e.target.value
               if (value === '') {
-                onTargetChange(0)
+                onTargetChange(0)  // Allow clearing by setting to 0
               } else {
                 const parsed = parseInt(value)
                 if (!isNaN(parsed)) {
-                  onTargetChange(parsed)
+                  onTargetChange(parsed)  // Handle valid numbers
                 }
+                // If NaN, do nothing (keep previous valid value)
               }
             }}
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100"
@@ -123,11 +124,21 @@ export default function SearchingControlsPanel({
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
             {t.controls.arrayDistribution}
+            {requiresSortedArray && (
+              <span className="ml-2 text-xs text-yellow-600 dark:text-yellow-400">
+                (Sorted required for this algorithm)
+              </span>
+            )}
           </label>
           <select
             value={arrayType}
             onChange={(e) => onArrayTypeChange(e.target.value as ArrayType)}
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100"
+            disabled={requiresSortedArray}
+            className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100 ${
+              requiresSortedArray 
+                ? 'border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 cursor-not-allowed opacity-60' 
+                : 'border-gray-300 dark:border-gray-600 hover:border-blue-500'
+            }`}
           >
             <option value="random">{t.controls.distributionTypes.random}</option>
             <option value="sorted">Sorted</option>
@@ -150,20 +161,6 @@ export default function SearchingControlsPanel({
             onChange={(e) => onSpeedChange(parseInt(e.target.value))}
             className="w-full"
           />
-        </div>
-
-        {/* Show Bar Values */}
-        <div className="flex items-center">
-          <input
-            type="checkbox"
-            id="showBarValues"
-            checked={showBarValues}
-            onChange={onShowBarValuesChange}
-            className="mr-2"
-          />
-          <label htmlFor="showBarValues" className="text-sm text-gray-700 dark:text-gray-300">
-            {t.controls.showBarValues}
-          </label>
         </div>
 
         {/* Action Buttons */}

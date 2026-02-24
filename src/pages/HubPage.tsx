@@ -70,34 +70,34 @@ const algorithmCategories: AlgorithmCategory[] = [
   },
   {
     id: 'searching',
-    title: 'Searching Algorithms',
-    description: 'Explore different search techniques and their efficiency',
+    title: 'Алгоритмы Поиска',
+    description: 'Исследуйте различные методы поиска и их эффективность',
     algorithms: [
       {
         id: 'linear-search',
-        name: 'Linear Search',
-        description: 'Sequential search through a collection',
+        name: 'Линейный Поиск',
+        description: 'Последовательный поиск по коллекции',
         status: 'available',
         route: '/searching'
       },
       {
         id: 'binary-search',
-        name: 'Binary Search',
-        description: 'Efficient search in sorted arrays',
+        name: 'Бинарный Поиск',
+        description: 'Эффективный поиск в отсортированных массивах',
         status: 'available',
         route: '/searching'
       },
       {
         id: 'jump-search',
-        name: 'Jump Search',
-        description: 'Block-based search algorithm',
+        name: 'Поиск Перескакиванием',
+        description: 'Блочный алгоритм поиска',
         status: 'available',
         route: '/searching'
       },
       {
         id: 'interpolation-search',
-        name: 'Interpolation Search',
-        description: 'Improved binary search for uniformly distributed data',
+        name: 'Интерполяционный Поиск',
+        description: 'Улучшенный бинарный поиск для равномерно распределенных данных',
         status: 'available',
         route: '/searching'
       }
@@ -105,142 +105,142 @@ const algorithmCategories: AlgorithmCategory[] = [
   },
   {
     id: 'data-structures',
-    title: 'Data Structures',
-    description: 'Fundamental data structures and their operations',
+    title: 'Структуры Данных',
+    description: 'Фундаментальные структуры данных и их операции',
     algorithms: [
       {
         id: 'array',
-        name: 'Array',
-        description: 'Static and dynamic array operations',
+        name: 'Массив',
+        description: 'Операции со статическими и динамическими массивами',
         status: 'planned'
       },
       {
         id: 'linked-list',
-        name: 'Linked List',
-        description: 'Singly, doubly, and circular linked lists',
+        name: 'Связный Список',
+        description: 'Динамическая структура данных с узлами',
         status: 'planned'
       },
       {
         id: 'stack',
-        name: 'Stack',
-        description: 'LIFO data structure operations',
+        name: 'Стек',
+        description: 'LIFO структура данных',
         status: 'planned'
       },
       {
         id: 'queue',
-        name: 'Queue',
-        description: 'FIFO data structure operations',
+        name: 'Очередь',
+        description: 'FIFO структура данных',
         status: 'planned'
       },
       {
         id: 'hash-table',
-        name: 'Hash Table',
-        description: 'Key-value pair storage with collision handling',
+        name: 'Хэш-Таблица',
+        description: 'Хранилище пар ключ-значение с обработкой коллизий',
         status: 'planned'
       }
     ]
   },
   {
     id: 'trees',
-    title: 'Tree Structures',
-    description: 'Hierarchical data structures and tree algorithms',
+    title: 'Древовидные Структуры',
+    description: 'Иерархические структуры данных и алгоритмы деревьев',
     algorithms: [
       {
         id: 'binary-tree',
-        name: 'Binary Tree',
-        description: 'Basic binary tree structure and traversals',
+        name: 'Двоичное Дерево',
+        description: 'Базовая структура двоичного дерева и обходы',
         status: 'planned'
       },
       {
         id: 'bst',
-        name: 'Binary Search Tree',
-        description: 'Ordered binary tree with search operations',
+        name: 'Двоичное Дерево Поиска',
+        description: 'Упорядоченное двоичное дерево с операциями поиска',
         status: 'planned'
       },
       {
         id: 'avl-tree',
-        name: 'AVL Tree',
-        description: 'Self-balancing binary search tree',
+        name: 'AVL-Дерево',
+        description: 'Самобалансирующееся двоичное дерево поиска',
         status: 'planned'
       },
       {
         id: 'red-black-tree',
-        name: 'Red-Black Tree',
-        description: 'Balanced binary search tree with color properties',
+        name: 'Красно-Чёрное Дерево',
+        description: 'Сбалансированное двоичное дерево поиска с цветовыми свойствами',
         status: 'planned'
       },
       {
         id: 'heap',
-        name: 'Heap',
-        description: 'Priority queue implementation using binary heap',
+        name: 'Куча',
+        description: 'Реализация очереди с приоритетом с использованием двоичной кучи',
         status: 'planned'
       }
     ]
   },
   {
     id: 'graphs',
-    title: 'Graph Algorithms',
-    description: 'Graph traversal and pathfinding algorithms',
+    title: 'Графовые Алгоритмы',
+    description: 'Обход графов и алгоритмы поиска путей',
     algorithms: [
       {
         id: 'bfs',
-        name: 'Breadth-First Search',
-        description: 'Level-by-level graph traversal',
+        name: 'Поиск в Ширину',
+        description: 'Обход графа по уровням',
         status: 'planned'
       },
       {
         id: 'dfs',
-        name: 'Depth-First Search',
-        description: 'Deep graph traversal algorithm',
+        name: 'Поиск в Глубину',
+        description: 'Рекурсивный обход графа',
         status: 'planned'
       },
       {
         id: 'dijkstra',
-        name: 'Dijkstra\'s Algorithm',
-        description: 'Shortest path algorithm for weighted graphs',
+        name: 'Алгоритм Дейкстры',
+        description: 'Алгоритм поиска кратчайшего пути для взвешенных графов',
         status: 'planned'
       },
       {
         id: 'kruskal',
-        name: 'Kruskal\'s Algorithm',
-        description: 'Minimum spanning tree algorithm',
+        name: 'Алгоритм Краскала',
+        description: 'Алгоритм построения минимального остовного дерева',
         status: 'planned'
       },
       {
         id: 'prim',
-        name: 'Prim\'s Algorithm',
-        description: 'Minimum spanning tree algorithm',
+        name: 'Алгоритм Прима',
+        description: 'Алгоритм построения минимального остовного дерева',
         status: 'planned'
       }
     ]
   },
   {
     id: 'dynamic-programming',
-    title: 'Dynamic Programming',
-    description: 'Optimization problems solved using dynamic programming',
+    title: 'Динамическое Программирование',
+    description: 'Задачи оптимизации, решаемые с помощью динамического программирования',
     algorithms: [
       {
         id: 'fibonacci',
-        name: 'Fibonacci Sequence',
-        description: 'Computing Fibonacci numbers efficiently',
+        name: 'Последовательность Фибоначчи',
+        description: 'Эффективное вычисление чисел Фибоначчи',
         status: 'planned'
       },
       {
         id: 'knapsack',
-        name: 'Knapsack Problem',
-        description: '0/1 and fractional knapsack problems',
+        name: 'Задача о Рюкзаке',
+        description: 'Оптимизация загрузки рюкзака с ограниченным весом',
         status: 'planned'
       },
       {
         id: 'lcs',
-        name: 'Longest Common Subsequence',
-        description: 'Finding longest common subsequence between strings',
+        name: 'Наибольшая Общая Подпоследовательность',
+        description: 'Поиск самой длинной общей подпоследовательности',
         status: 'planned'
       },
       {
         id: 'coin-change',
-        name: 'Coin Change Problem',
-        description: 'Minimum number of coins for a given amount',
+        name: 'Задача о Размене Монет',
+        description: 'Минимальное количество монет для данной суммы',
         status: 'planned'
       }
     ]
