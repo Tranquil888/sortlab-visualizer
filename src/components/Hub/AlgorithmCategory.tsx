@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useI18n } from '../../i18n'
 
 interface Algorithm {
   id: string
@@ -22,6 +23,7 @@ interface AlgorithmCategoryProps {
 }
 
 export default function AlgorithmCategory({ category, onToggle }: AlgorithmCategoryProps) {
+  const { t } = useI18n()
   const getStatusColor = (status: Algorithm['status']) => {
     switch (status) {
       case 'available':
@@ -38,13 +40,13 @@ export default function AlgorithmCategory({ category, onToggle }: AlgorithmCateg
   const getStatusText = (status: Algorithm['status']) => {
     switch (status) {
       case 'available':
-        return 'Available'
+        return t.status.available
       case 'coming-soon':
-        return 'Coming Soon'
+        return t.status.comingSoon
       case 'planned':
-        return 'Planned'
+        return t.status.planned
       default:
-        return 'Planned'
+        return t.status.planned
     }
   }
 
@@ -145,7 +147,7 @@ export default function AlgorithmCategory({ category, onToggle }: AlgorithmCateg
                       to={algorithm.route}
                       className="inline-flex items-center px-3 py-1.5 text-xs font-medium text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-md hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors"
                     >
-                      Visualize
+                      {t.status.visualize}
                       <svg className="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
@@ -155,7 +157,7 @@ export default function AlgorithmCategory({ category, onToggle }: AlgorithmCateg
                       disabled
                       className="inline-flex items-center px-3 py-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md cursor-not-allowed"
                     >
-                      {algorithm.status === 'coming-soon' ? 'Coming Soon' : 'Planned'}
+                      {algorithm.status === 'coming-soon' ? t.status.comingSoon : t.status.planned}
                     </button>
                   )}
                 </div>

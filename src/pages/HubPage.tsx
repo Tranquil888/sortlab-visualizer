@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import Header from '../components/Header'
 import AlgorithmCategory from '../components/Hub/AlgorithmCategory'
+import { useI18n } from '../i18n'
 
 interface Algorithm {
   id: string
@@ -18,51 +19,51 @@ interface AlgorithmCategory {
   isExpanded?: boolean
 }
 
-const algorithmCategories: AlgorithmCategory[] = [
+const getAlgorithmCategories = (t: any): AlgorithmCategory[] => [
   {
     id: 'sorting',
-    title: 'Sorting Algorithms',
-    description: 'Visualize different sorting algorithms and their performance characteristics',
+    title: t.categories.sorting.title,
+    description: t.categories.sorting.description,
     algorithms: [
       {
         id: 'bubble-sort',
-        name: 'Bubble Sort',
-        description: 'Simple comparison-based sorting algorithm',
+        name: t.algorithms.bubble.name,
+        description: t.algorithms.bubble.description,
         status: 'available',
         route: '/sorting'
       },
       {
         id: 'selection-sort',
-        name: 'Selection Sort',
-        description: 'In-place comparison sorting algorithm',
+        name: t.algorithms.selection.name,
+        description: t.algorithms.selection.description,
         status: 'available',
         route: '/sorting'
       },
       {
         id: 'insertion-sort',
-        name: 'Insertion Sort',
-        description: 'Builds final sorted array one item at a time',
+        name: t.algorithms.insertion.name,
+        description: t.algorithms.insertion.description,
         status: 'available',
         route: '/sorting'
       },
       {
         id: 'merge-sort',
-        name: 'Merge Sort',
-        description: 'Divide and conquer sorting algorithm',
+        name: t.algorithms.merge.name,
+        description: t.algorithms.merge.description,
         status: 'available',
         route: '/sorting'
       },
       {
         id: 'quick-sort',
-        name: 'Quick Sort',
-        description: 'Efficient divide and conquer sorting algorithm',
+        name: t.algorithms.quick.name,
+        description: t.algorithms.quick.description,
         status: 'available',
         route: '/sorting'
       },
       {
         id: 'heap-sort',
-        name: 'Heap Sort',
-        description: 'Comparison-based sorting using binary heap',
+        name: t.algorithms.heap.name,
+        description: t.algorithms.heap.description,
         status: 'available',
         route: '/sorting'
       }
@@ -70,34 +71,34 @@ const algorithmCategories: AlgorithmCategory[] = [
   },
   {
     id: 'searching',
-    title: 'Алгоритмы Поиска',
-    description: 'Исследуйте различные методы поиска и их эффективность',
+    title: t.categories.searching.title,
+    description: t.categories.searching.description,
     algorithms: [
       {
         id: 'linear-search',
-        name: 'Линейный Поиск',
-        description: 'Последовательный поиск по коллекции',
+        name: 'Linear Search',
+        description: 'Sequential search through collection',
         status: 'available',
         route: '/searching'
       },
       {
         id: 'binary-search',
-        name: 'Бинарный Поиск',
-        description: 'Эффективный поиск в отсортированных массивах',
+        name: 'Binary Search',
+        description: 'Efficient search in sorted arrays',
         status: 'available',
         route: '/searching'
       },
       {
         id: 'jump-search',
-        name: 'Поиск Перескакиванием',
-        description: 'Блочный алгоритм поиска',
+        name: 'Jump Search',
+        description: 'Block search algorithm',
         status: 'available',
         route: '/searching'
       },
       {
         id: 'interpolation-search',
-        name: 'Интерполяционный Поиск',
-        description: 'Улучшенный бинарный поиск для равномерно распределенных данных',
+        name: 'Interpolation Search',
+        description: 'Improved binary search for uniformly distributed data',
         status: 'available',
         route: '/searching'
       }
@@ -105,142 +106,142 @@ const algorithmCategories: AlgorithmCategory[] = [
   },
   {
     id: 'data-structures',
-    title: 'Структуры Данных',
-    description: 'Фундаментальные структуры данных и их операции',
+    title: t.categories.dataStructures.title,
+    description: t.categories.dataStructures.description,
     algorithms: [
       {
         id: 'array',
-        name: 'Массив',
-        description: 'Операции со статическими и динамическими массивами',
+        name: 'Array',
+        description: 'Static and dynamic array operations',
         status: 'planned'
       },
       {
         id: 'linked-list',
-        name: 'Связный Список',
-        description: 'Динамическая структура данных с узлами',
+        name: 'Linked List',
+        description: 'Dynamic data structure with nodes',
         status: 'planned'
       },
       {
         id: 'stack',
-        name: 'Стек',
-        description: 'LIFO структура данных',
+        name: 'Stack',
+        description: 'LIFO data structure',
         status: 'planned'
       },
       {
         id: 'queue',
-        name: 'Очередь',
-        description: 'FIFO структура данных',
+        name: 'Queue',
+        description: 'FIFO data structure',
         status: 'planned'
       },
       {
         id: 'hash-table',
-        name: 'Хэш-Таблица',
-        description: 'Хранилище пар ключ-значение с обработкой коллизий',
+        name: 'Hash Table',
+        description: 'Key-value storage with collision handling',
         status: 'planned'
       }
     ]
   },
   {
     id: 'trees',
-    title: 'Древовидные Структуры',
-    description: 'Иерархические структуры данных и алгоритмы деревьев',
+    title: t.categories.trees.title,
+    description: t.categories.trees.description,
     algorithms: [
       {
         id: 'binary-tree',
-        name: 'Двоичное Дерево',
-        description: 'Базовая структура двоичного дерева и обходы',
+        name: 'Binary Tree',
+        description: 'Basic binary tree structure and traversals',
         status: 'planned'
       },
       {
         id: 'bst',
-        name: 'Двоичное Дерево Поиска',
-        description: 'Упорядоченное двоичное дерево с операциями поиска',
+        name: 'Binary Search Tree',
+        description: 'Ordered binary tree with search operations',
         status: 'planned'
       },
       {
         id: 'avl-tree',
-        name: 'AVL-Дерево',
-        description: 'Самобалансирующееся двоичное дерево поиска',
+        name: 'AVL Tree',
+        description: 'Self-balancing binary search tree',
         status: 'planned'
       },
       {
         id: 'red-black-tree',
-        name: 'Красно-Чёрное Дерево',
-        description: 'Сбалансированное двоичное дерево поиска с цветовыми свойствами',
+        name: 'Red-Black Tree',
+        description: 'Balanced binary search tree with color properties',
         status: 'planned'
       },
       {
         id: 'heap',
-        name: 'Куча',
-        description: 'Реализация очереди с приоритетом с использованием двоичной кучи',
+        name: 'Heap',
+        description: 'Priority queue implementation using binary heap',
         status: 'planned'
       }
     ]
   },
   {
     id: 'graphs',
-    title: 'Графовые Алгоритмы',
-    description: 'Обход графов и алгоритмы поиска путей',
+    title: t.categories.graphs.title,
+    description: t.categories.graphs.description,
     algorithms: [
       {
         id: 'bfs',
-        name: 'Поиск в Ширину',
-        description: 'Обход графа по уровням',
+        name: 'Breadth-First Search',
+        description: 'Level-by-level graph traversal',
         status: 'planned'
       },
       {
         id: 'dfs',
-        name: 'Поиск в Глубину',
-        description: 'Рекурсивный обход графа',
+        name: 'Depth-First Search',
+        description: 'Recursive graph traversal',
         status: 'planned'
       },
       {
         id: 'dijkstra',
-        name: 'Алгоритм Дейкстры',
-        description: 'Алгоритм поиска кратчайшего пути для взвешенных графов',
+        name: 'Dijkstra\'s Algorithm',
+        description: 'Shortest path algorithm for weighted graphs',
         status: 'planned'
       },
       {
         id: 'kruskal',
-        name: 'Алгоритм Краскала',
-        description: 'Алгоритм построения минимального остовного дерева',
+        name: 'Kruskal\'s Algorithm',
+        description: 'Minimum spanning tree algorithm',
         status: 'planned'
       },
       {
         id: 'prim',
-        name: 'Алгоритм Прима',
-        description: 'Алгоритм построения минимального остовного дерева',
+        name: 'Prim\'s Algorithm',
+        description: 'Minimum spanning tree algorithm',
         status: 'planned'
       }
     ]
   },
   {
     id: 'dynamic-programming',
-    title: 'Динамическое Программирование',
-    description: 'Задачи оптимизации, решаемые с помощью динамического программирования',
+    title: t.categories.dynamicProgramming.title,
+    description: t.categories.dynamicProgramming.description,
     algorithms: [
       {
         id: 'fibonacci',
-        name: 'Последовательность Фибоначчи',
-        description: 'Эффективное вычисление чисел Фибоначчи',
+        name: 'Fibonacci Sequence',
+        description: 'Efficient computation of Fibonacci numbers',
         status: 'planned'
       },
       {
         id: 'knapsack',
-        name: 'Задача о Рюкзаке',
-        description: 'Оптимизация загрузки рюкзака с ограниченным весом',
+        name: 'Knapsack Problem',
+        description: 'Optimization of knapsack loading with weight constraint',
         status: 'planned'
       },
       {
         id: 'lcs',
-        name: 'Наибольшая Общая Подпоследовательность',
-        description: 'Поиск самой длинной общей подпоследовательности',
+        name: 'Longest Common Subsequence',
+        description: 'Finding the longest common subsequence',
         status: 'planned'
       },
       {
         id: 'coin-change',
-        name: 'Задача о Размене Монет',
-        description: 'Минимальное количество монет для данной суммы',
+        name: 'Coin Change Problem',
+        description: 'Minimum number of coins for a given amount',
         status: 'planned'
       }
     ]
@@ -248,7 +249,8 @@ const algorithmCategories: AlgorithmCategory[] = [
 ]
 
 export default function HubPage() {
-  const [categories, setCategories] = useState(algorithmCategories)
+  const { t } = useI18n()
+  const [categories, setCategories] = useState(() => getAlgorithmCategories(t))
   const [isDark, setIsDark] = useState(() => {
     // Check if dark mode is preferred
     return localStorage.getItem('theme') === 'dark' || 
@@ -263,6 +265,10 @@ export default function HubPage() {
       document.documentElement.classList.remove('dark')
     }
   }, [isDark])
+
+  useEffect(() => {
+    setCategories(getAlgorithmCategories(t))
+  }, [t])
 
   const handleThemeToggle = () => {
     const newIsDark = !isDark
@@ -288,10 +294,10 @@ export default function HubPage() {
         {/* Header Section */}
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-            AlgoSmith
+            {t.hub.title}
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Interactive visualizations of algorithms and data structures to help you understand computer science concepts
+            {t.hub.subtitle}
           </p>
         </div>
 
@@ -309,10 +315,10 @@ export default function HubPage() {
         {/* Footer */}
         <div className="mt-16 text-center text-gray-500 dark:text-gray-400">
           <p className="text-sm">
-            Built with React, TypeScript, and Tailwind CSS
+            {t.hub.footer.builtWith}
           </p>
           <p className="text-xs mt-2">
-            Explore algorithms through interactive visualizations
+            {t.hub.footer.exploreAlgorithms}
           </p>
         </div>
       </div>

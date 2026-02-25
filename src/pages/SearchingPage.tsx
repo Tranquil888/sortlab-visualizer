@@ -22,7 +22,7 @@ import type { SearchAlgorithmId, SearchAlgorithmConfig } from '../algorithms/typ
 import type { ArrayType } from '../utils/arrayGeneration'
 import type { SearchStep } from '../algorithms/types'
 import type { SoundConfig } from '../utils/audioManager'
-import { I18nContext, defaultLanguage, translations } from '../i18n'
+import { useI18n } from '../i18n'
 import type { Language } from '../i18n/types'
 import { defaultSearchConfigs } from '../algorithms/searching/types'
 
@@ -170,7 +170,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
           ...state,
           arrayType: action.payload,
           showCustomArray: true,
-          customArrayError: translations[state.language].controls.customArray.errors.noCustomArray,
+          customArrayError: 'No custom array provided',
         }
       }
       
@@ -443,7 +443,7 @@ function getInitialState(): AppState {
     (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
   
   const savedLanguage = localStorage.getItem('language') as Language
-  const language = savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ru') ? savedLanguage : defaultLanguage
+  const language = savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ru') ? savedLanguage : 'en'
   
   if (isDark) {
     document.documentElement.classList.add('dark')
@@ -479,6 +479,7 @@ function getInitialState(): AppState {
 }
 
 export default function SearchingPage() {
+  const { t } = useI18n()
   const [state, dispatch] = useReducer(appReducer, undefined, getInitialState)
   const intervalRef = useRef<number | null>(null)
 
@@ -545,7 +546,7 @@ export default function SearchingPage() {
   const algorithm = searchAlgorithms[state.algorithm]
   const algorithmOptions = getAllSearchAlgorithmIds().map((id) => ({
     id: id as SearchAlgorithmId,
-    name: searchAlgorithms[id].name,
+    name: t.searchingAlgorithms[id as keyof typeof t.searchingAlgorithms].name,
   }))
 
   const handleThemeToggle = () => {
@@ -554,10 +555,6 @@ export default function SearchingPage() {
     localStorage.setItem('theme', newIsDark ? 'dark' : 'light')
   }
 
-  const handleLanguageChange = (language: Language) => {
-    dispatch({ type: 'SET_LANGUAGE', payload: language })
-    localStorage.setItem('language', language)
-  }
 
   const handleTargetChange = (target: number) => {
     dispatch({ type: 'SET_TARGET', payload: target })
@@ -630,104 +627,102 @@ export default function SearchingPage() {
   }, [state.isPlaying, state.steps.length])
 
   return (
-    <I18nContext.Provider value={{ language: state.language, t: translations[state.language], setLanguage: handleLanguageChange }}>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-        <Header isDark={state.isDark} onThemeToggle={handleThemeToggle} />
-        <div className="container mx-auto px-4 py-6 max-w-7xl">
-          {/* Back to Hub Link */}
-          <div className="mb-4">
-            <Link 
-              to="/" 
-              className="inline-flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors"
-            >
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to Algorithms
-            </Link>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <Header isDark={state.isDark} onThemeToggle={handleThemeToggle} />
+      <div className="container mx-auto px-4 py-6 max-w-7xl">
+        {/* Back to Hub Link */}
+        <div className="mb-4">
+          <Link 
+            to="/" 
+            className="inline-flex items-center text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors"
+          >
+            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            {t.navigation.backToAlgorithms}
+          </Link>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Left Column - Controls */}
+          <div className="lg:col-span-1">
+            <SearchingControlsPanel
+              algorithm={state.algorithm}
+              arraySize={state.arraySize}
+              arrayType={state.arrayType}
+              target={state.target}
+              speed={state.speed}
+              onAlgorithmChange={(alg: SearchAlgorithmId) => dispatch({ type: 'SET_ALGORITHM', payload: alg })}
+              onArraySizeChange={(size: number) => {
+                const clampedSize = Math.max(MIN_ARRAY_SIZE, Math.min(MAX_ARRAY_SIZE, size))
+                dispatch({ type: 'SET_ARRAY_SIZE', payload: clampedSize })
+              }}
+              onArrayTypeChange={(type: ArrayType) => dispatch({ type: 'SET_ARRAY_TYPE', payload: type })}
+              onTargetChange={handleTargetChange}
+              onSpeedChange={(speed: number) => dispatch({ type: 'SET_SPEED', payload: speed })}
+              onGenerateArray={handleGenerateNewArray}
+              onJumpToStart={() => dispatch({ type: 'JUMP_TO_START' })}
+              algorithmOptions={algorithmOptions}
+              // Custom array props
+              showCustomArray={state.showCustomArray}
+              customArrayInput={state.customArrayInput}
+              customArrayError={state.customArrayError}
+              onToggleCustomArray={handleToggleCustomArray}
+              onCustomArrayInputChange={handleCustomArrayInputChange}
+              onApplyCustomArray={handleApplyCustomArray}
+              requiresSortedArray={algorithm.requiresSortedArray}
+            />
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Left Column - Controls */}
-            <div className="lg:col-span-1">
-              <SearchingControlsPanel
-                algorithm={state.algorithm}
-                arraySize={state.arraySize}
-                arrayType={state.arrayType}
-                target={state.target}
-                speed={state.speed}
-                onAlgorithmChange={(alg: SearchAlgorithmId) => dispatch({ type: 'SET_ALGORITHM', payload: alg })}
-                onArraySizeChange={(size: number) => {
-                  const clampedSize = Math.max(MIN_ARRAY_SIZE, Math.min(MAX_ARRAY_SIZE, size))
-                  dispatch({ type: 'SET_ARRAY_SIZE', payload: clampedSize })
-                }}
-                onArrayTypeChange={(type: ArrayType) => dispatch({ type: 'SET_ARRAY_TYPE', payload: type })}
-                onTargetChange={handleTargetChange}
-                onSpeedChange={(speed: number) => dispatch({ type: 'SET_SPEED', payload: speed })}
-                onGenerateArray={handleGenerateNewArray}
-                onJumpToStart={() => dispatch({ type: 'JUMP_TO_START' })}
-                algorithmOptions={algorithmOptions}
-                // Custom array props
-                showCustomArray={state.showCustomArray}
-                customArrayInput={state.customArrayInput}
-                customArrayError={state.customArrayError}
-                onToggleCustomArray={handleToggleCustomArray}
-                onCustomArrayInputChange={handleCustomArrayInputChange}
-                onApplyCustomArray={handleApplyCustomArray}
-                requiresSortedArray={algorithm.requiresSortedArray}
-              />
-            </div>
 
-            {/* Right Column - Visualization and Algorithm Info */}
-            <div className="lg:col-span-3 space-y-6">
-              {/* Target Display */}
-              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
-                  Search Target
-                </h3>
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                  {state.target}
-                </div>
-                {state.stats.foundIndex >= 0 && (
-                  <div className="mt-2 text-green-600 dark:text-green-400">
-                    Found at index {state.stats.foundIndex}
-                  </div>
-                )}
+          {/* Right Column - Visualization and Algorithm Info */}
+          <div className="lg:col-span-3 space-y-6">
+            {/* Target Display */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                {t.searching.searchTarget}
+              </h3>
+              <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                {state.target}
               </div>
-
-              {/* Visualization Canvas */}
-              <SearchingVisualizationCanvas
-                array={currentArray}
-                currentStep={currentStep}
-                showBarValues={state.showBarValues}
-                target={state.target}
-              />
-
-              {/* Control Bar */}
-              <ControlBar
-                isPlaying={state.isPlaying}
-                currentStepIndex={state.currentStepIndex}
-                totalSteps={state.steps.length}
-                onPlayPause={() => dispatch({ type: state.isPlaying ? 'PAUSE' : 'START' })}
-                onStepForward={() => dispatch({ type: 'STEP' })}
-                onStepBackward={() => dispatch({ type: 'STEP_BACKWARD' })}
-                onSeek={(stepIndex) => dispatch({ type: 'SEEK_TO_STEP', payload: stepIndex })}
-              />
-
-              {/* Sorted Array Notification */}
-              {state.showSortedArrayNotification && algorithm.requiresSortedArray && (
-                <SortedArrayNotification onDismiss={handleHideSortedArrayNotification} />
+              {state.stats.foundIndex >= 0 && (
+                <div className="mt-2 text-green-600 dark:text-green-400">
+                  {t.searching.foundAtIndex} {state.stats.foundIndex}
+                </div>
               )}
-
-              {/* Algorithm Info Panel */}
-              <SearchingAlgorithmInfoPanel
-                algorithm={algorithm}
-                stats={state.stats}
-              />
             </div>
+
+            {/* Visualization Canvas */}
+            <SearchingVisualizationCanvas
+              array={currentArray}
+              currentStep={currentStep}
+              showBarValues={state.showBarValues}
+              target={state.target}
+            />
+
+            {/* Control Bar */}
+            <ControlBar
+              isPlaying={state.isPlaying}
+              currentStepIndex={state.currentStepIndex}
+              totalSteps={state.steps.length}
+              onPlayPause={() => dispatch({ type: state.isPlaying ? 'PAUSE' : 'START' })}
+              onStepForward={() => dispatch({ type: 'STEP' })}
+              onStepBackward={() => dispatch({ type: 'STEP_BACKWARD' })}
+              onSeek={(stepIndex) => dispatch({ type: 'SEEK_TO_STEP', payload: stepIndex })}
+            />
+
+            {/* Sorted Array Notification */}
+            {state.showSortedArrayNotification && algorithm.requiresSortedArray && (
+              <SortedArrayNotification onDismiss={handleHideSortedArrayNotification} />
+            )}
+
+            {/* Algorithm Info Panel */}
+            <SearchingAlgorithmInfoPanel
+              algorithm={algorithm}
+              stats={state.stats}
+            />
           </div>
         </div>
       </div>
-    </I18nContext.Provider>
+    </div>
   )
 }

@@ -82,7 +82,7 @@ export default function SearchingControlsPanel({
         {/* Target Value */}
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-            Search Target
+            {t.searching.searchTarget}
           </label>
           <input
             type="number"

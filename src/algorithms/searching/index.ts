@@ -7,8 +7,8 @@ import { interpolationSearch } from './interpolationSearch'
 export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   linear: {
     id: 'linear',
-    name: 'Линейный Поиск',
-    description: 'Последовательно проверяет каждый элемент списка до тех пор, пока не будет найдено совпадение или весь список не будет просмотрен.',
+    name: 'LINEAR_SEARCH',
+    description: 'LINEAR_SEARCH_DESCRIPTION',
     pseudocode: `function linearSearch(arr, target):
   for i = 0 to arr.length - 1:
     if arr[i] == target:
@@ -26,8 +26,8 @@ export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   },
   binary: {
     id: 'binary',
-    name: 'Бинарный Поиск',
-    description: 'Эффективно ищет в отсортированном массиве, многократно деля интервал поиска пополам.',
+    name: 'BINARY_SEARCH',
+    description: 'BINARY_SEARCH_DESCRIPTION',
     pseudocode: `function binarySearch(arr, target):
   low = 0
   high = arr.length - 1
@@ -53,8 +53,8 @@ export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   },
   jump: {
     id: 'jump',
-    name: 'Поиск Перескакиванием',
-    description: 'Ищет путем перескакивания вперед с фиксированными шагами, а затем выполняет линейный поиск в определенном блоке.',
+    name: 'JUMP_SEARCH',
+    description: 'JUMP_SEARCH_DESCRIPTION',
     pseudocode: `function jumpSearch(arr, target):
   n = arr.length
   step = sqrt(n)
@@ -86,8 +86,8 @@ export const searchAlgorithms: Record<string, SearchAlgorithmMetadata> = {
   },
   interpolation: {
     id: 'interpolation',
-    name: 'Интерполяционный Поиск',
-    description: 'Улучшенный бинарный поиск, который оценивает позицию цели на основе ее значения относительно конечных точек.',
+    name: 'INTERPOLATION_SEARCH',
+    description: 'INTERPOLATION_SEARCH_DESCRIPTION',
     pseudocode: `function interpolationSearch(arr, target):
   low = 0
   high = arr.length - 1

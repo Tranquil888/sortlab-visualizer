@@ -72,6 +72,10 @@ export const en: Translation = {
       insert: 'Inserting',
       partition: 'Partitioning',
       heapify: 'Heapifying',
+      found: 'Found',
+      notFound: 'Not Found',
+      default: 'Default',
+      searchRange: 'Search Range',
     },
   },
   algorithms: {
@@ -198,5 +202,70 @@ export const en: Translation = {
     arrayAlreadySortedDescription: 'The current array is already in the target sorted state.',
     generateNewArray: 'Generate New Array',
     dismiss: 'Dismiss',
+  },
+  hub: {
+    title: 'AlgoSmith',
+    subtitle: 'Interactive visualizations of algorithms and data structures to help you understand computer science concepts',
+    footer: {
+      builtWith: 'Built with React, TypeScript, and Tailwind CSS',
+      exploreAlgorithms: 'Explore algorithms through interactive visualizations',
+    },
+  },
+  categories: {
+    sorting: {
+      title: 'Sorting Algorithms',
+      description: 'Visualize different sorting algorithms and their performance characteristics',
+    },
+    searching: {
+      title: 'Searching Algorithms',
+      description: 'Explore different search methods and their efficiency',
+    },
+    dataStructures: {
+      title: 'Data Structures',
+      description: 'Fundamental data structures and their operations',
+    },
+    trees: {
+      title: 'Tree Structures',
+      description: 'Hierarchical data structures and tree algorithms',
+    },
+    graphs: {
+      title: 'Graph Algorithms',
+      description: 'Graph traversal and pathfinding algorithms',
+    },
+    dynamicProgramming: {
+      title: 'Dynamic Programming',
+      description: 'Optimization problems solved using dynamic programming',
+    },
+  },
+  searchingAlgorithms: {
+    linear: {
+      name: 'Linear Search',
+      description: 'Sequentially checks each element of the list until a match is found or the whole list has been searched.',
+    },
+    binary: {
+      name: 'Binary Search',
+      description: 'Efficiently searches in a sorted array by repeatedly dividing the search interval in half.',
+    },
+    jump: {
+      name: 'Jump Search',
+      description: 'Searches by jumping forward with fixed steps, then performs a linear search in a specific block.',
+    },
+    interpolation: {
+      name: 'Interpolation Search',
+      description: 'Improved binary search that estimates the position of the target based on its value relative to the endpoints.',
+    },
+  },
+  status: {
+    available: 'Available',
+    comingSoon: 'Coming Soon',
+    planned: 'Planned',
+    visualize: 'Visualize',
+  },
+  navigation: {
+    backToAlgorithms: 'Back to Algorithms',
+  },
+  searching: {
+    searchTarget: 'Search Target',
+    foundAtIndex: 'Found at index',
   },
 }

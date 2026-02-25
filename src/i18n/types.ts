@@ -72,10 +72,32 @@ export interface Translation {
       insert: string
       partition: string
       heapify: string
+      found: string
+      notFound: string
+      default: string
+      searchRange: string
     }
   }
   algorithms: {
     [key: string]: {
+      name: string
+      description: string
+    }
+  }
+  searchingAlgorithms: {
+    linear: {
+      name: string
+      description: string
+    }
+    binary: {
+      name: string
+      description: string
+    }
+    jump: {
+      name: string
+      description: string
+    }
+    interpolation: {
       name: string
       description: string
     }
@@ -158,5 +180,52 @@ export interface Translation {
     arrayAlreadySortedDescription: string
     generateNewArray: string
     dismiss: string
+  }
+  hub: {
+    title: string
+    subtitle: string
+    footer: {
+      builtWith: string
+      exploreAlgorithms: string
+    }
+  }
+  categories: {
+    sorting: {
+      title: string
+      description: string
+    }
+    searching: {
+      title: string
+      description: string
+    }
+    dataStructures: {
+      title: string
+      description: string
+    }
+    trees: {
+      title: string
+      description: string
+    }
+    graphs: {
+      title: string
+      description: string
+    }
+    dynamicProgramming: {
+      title: string
+      description: string
+    }
+  }
+  status: {
+    available: string
+    comingSoon: string
+    planned: string
+    visualize: string
+  }
+  navigation: {
+    backToAlgorithms: string
+  }
+  searching: {
+    searchTarget: string
+    foundAtIndex: string
   }
 }

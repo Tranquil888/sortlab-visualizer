@@ -14,6 +14,11 @@ export default function SearchingAlgorithmInfoPanel({
   stats,
 }: SearchingAlgorithmInfoPanelProps) {
   const { t } = useI18n()
+  
+  // Get translated algorithm name and description
+  const algorithmKey = algorithm.id as keyof typeof t.searchingAlgorithms
+  const algorithmName = t.searchingAlgorithms[algorithmKey]?.name || algorithm.name
+  const algorithmDescription = t.searchingAlgorithms[algorithmKey]?.description || algorithm.description
 
   return (
     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
@@ -21,10 +26,10 @@ export default function SearchingAlgorithmInfoPanel({
         {/* Algorithm Name and Description */}
         <div className="md:col-span-2">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
-            {algorithm.name}
+            {algorithmName}
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-sm">
-            {algorithm.description}
+            {algorithmDescription}
           </p>
         </div>
 
@@ -68,7 +73,7 @@ export default function SearchingAlgorithmInfoPanel({
               <span className="font-mono font-semibold">{stats.comparisons}</span>
             </div>
             <div className="flex justify-between">
-              <span>Found Index:</span>
+              <span>{t.searching.foundAtIndex}:</span>
               <span className="font-mono font-semibold">{stats.foundIndex >= 0 ? stats.foundIndex : 'Not Found'}</span>
             </div>
           </div>
