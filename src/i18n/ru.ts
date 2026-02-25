@@ -76,6 +76,7 @@ export const ru: Translation = {
       notFound: 'Не найдено',
       default: 'По умолчанию',
       searchRange: 'Диапазон поиска',
+      jump: 'Перескок',
     },
   },
   algorithms: {
@@ -267,5 +268,7 @@ export const ru: Translation = {
   searching: {
     searchTarget: 'Цель Поиска',
     foundAtIndex: 'Найден по индексу',
+    startingSearch: 'Начало поиска {algorithm} для {target} в массиве',
+    comparisons: 'Сравнения',
   },
 }

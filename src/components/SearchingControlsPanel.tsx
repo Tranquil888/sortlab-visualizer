@@ -141,10 +141,10 @@ export default function SearchingControlsPanel({
             }`}
           >
             <option value="random">{t.controls.distributionTypes.random}</option>
-            <option value="sorted">Sorted</option>
+            <option value="sorted">{t.controls.distributionTypes.sorted}</option>
             <option value="nearlySorted">{t.controls.distributionTypes.nearlySorted}</option>
             <option value="reversed">{t.controls.distributionTypes.reversed}</option>
-            <option value="custom">{t.controls.distributionTypes.custom || 'Custom'}</option>
+            <option value="custom">{t.controls.distributionTypes.custom}</option>
           </select>
         </div>
 

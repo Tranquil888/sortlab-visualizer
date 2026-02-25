@@ -48,6 +48,15 @@ export default function SearchingVisualizationCanvas({
   const getTranslatedDescription = (step: SearchStep) => {
     // Try to translate the action, fallback to original description
     if (step.description) {
+      // Handle starting search messages
+      if (step.description.includes('Starting') && step.description.includes('search for')) {
+        const match = step.description.match(/Starting (\w+) search for (\d+)/)
+        if (match) {
+          const algorithm = match[1]
+          const target = match[2]
+          return t.searching.startingSearch.replace('{algorithm}', algorithm).replace('{target}', target)
+        }
+      }
       return step.description
     }
     
@@ -55,13 +64,13 @@ export default function SearchingVisualizationCanvas({
       case 'compare':
         return t.visualization?.actions?.compare || 'Comparing'
       case 'found':
-        return 'Found!'
+        return t.visualization?.actions?.found || 'Found!'
       case 'not-found':
-        return 'Not found'
+        return t.visualization?.actions?.notFound || 'Not found'
       case 'partition':
-        return 'Partitioning'
+        return t.visualization?.actions?.partition || 'Partitioning'
       case 'jump':
-        return 'Jumping'
+        return t.visualization?.actions?.jump || 'Jumping'
       default:
         return ''
     }
@@ -105,7 +114,7 @@ export default function SearchingVisualizationCanvas({
           </p>
           {currentStep.metadata?.comparisons !== undefined && (
             <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-              Comparisons: {currentStep.metadata.comparisons}
+              {t.searching.comparisons}: {currentStep.metadata.comparisons}
             </p>
           )}
         </div>
@@ -170,7 +179,7 @@ export default function SearchingVisualizationCanvas({
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-purple-500 dark:bg-purple-400 border-2 border-purple-600 dark:border-purple-500 rounded"></div>
-          <span className="text-gray-700 dark:text-gray-300">Jump</span>
+          <span className="text-gray-700 dark:text-gray-300">{t.visualization?.actions?.jump || 'Jump'}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-blue-300 dark:bg-blue-600 border-2 border-blue-400 dark:border-blue-500 rounded"></div>

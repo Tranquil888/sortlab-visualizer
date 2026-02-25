@@ -76,6 +76,7 @@ export interface Translation {
       notFound: string
       default: string
       searchRange: string
+      jump: string
     }
   }
   algorithms: {
@@ -227,5 +228,7 @@ export interface Translation {
   searching: {
     searchTarget: string
     foundAtIndex: string
+    startingSearch: string
+    comparisons: string
   }
 }

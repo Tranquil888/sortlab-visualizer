@@ -76,6 +76,7 @@ export const en: Translation = {
       notFound: 'Not Found',
       default: 'Default',
       searchRange: 'Search Range',
+      jump: 'Jump',
     },
   },
   algorithms: {
@@ -267,5 +268,7 @@ export const en: Translation = {
   searching: {
     searchTarget: 'Search Target',
     foundAtIndex: 'Found at index',
+    startingSearch: 'Starting {algorithm} search for {target} in the array',
+    comparisons: 'Comparisons',
   },
 }
