@@ -1,99 +1,97 @@
-# Sorting Algorithm Visualizer
+# Визуализатор алгоритмов сортировки
 
-An interactive educational web application that visualizes classic sorting algorithms step-by-step. This tool helps learners understand how each algorithm works internally through animated visualizations.
-Video - https://disk.360.yandex.ru/i/y6YQ12LGbeEBYw
-## Features
+- Интерактивное обучающее веб-приложение для пошаговой визуализации классических алгоритмов сортировки
+- Помогает понять внутреннюю работу каждого алгоритма через анимацию
+- Видео: https://disk.360.yandex.ru/i/y6YQ12LGbeEBYw
 
-- **10 Sorting Algorithms**: Visualize Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Counting Sort, Shell Sort, Radix Sort, and Shaker Sort
-- **Interactive Controls**:
-  - Choose from multiple sorting algorithms
-  - Adjust array size (5-200 elements)
-  - Select array distribution type (Random, Nearly Sorted, Reversed, Few Unique)
-  - Control animation speed
-  - Step through algorithms manually
-  - Pause/Resume animations
-- **Advanced Algorithm Configuration**:
-  - Configure algorithm-specific parameters (pivot strategies, gap sequences, etc.)
-  - Choose between different implementation variants
-  - Fine-tune algorithm behavior for educational purposes
-- **Sound Visualization**:
-  - Audio feedback for sorting operations (Beta)
-  - Adjustable volume control
-  - Enhanced multi-sensory learning experience
-- **Internationalization**:
-  - Full English and Russian language support
-  - Complete interface translation
-  - Language toggle functionality
-- **Educational Information**:
-  - Algorithm descriptions
-  - Pseudocode display
-  - Time and space complexity information
-  - Live statistics (comparisons and swaps/moves)
-- **Visual Highlights**:
-  - Elements being compared (yellow)
-  - Elements being swapped (red)
-  - Partition boundaries (blue)
-  - Heap operations (purple)
-- **Dark Mode**: Toggle between light and dark themes
+## Возможности
 
-## Tech Stack
+- **10 алгоритмов сортировки**: пузырьковая, выбором, вставками, слиянием, быстрая, пирамидальная, подсчётом, Шелла, поразрядная, перемешиванием (shaker)
+- **Управление**:
+  - выбор алгоритма
+  - размер массива (5–200 элементов)
+  - тип распределения (случайный, почти отсортированный, обратный, мало уникальных, пользовательский)
+  - скорость анимации
+  - пошаговый режим
+  - пауза и продолжение
+- **Расширенные настройки алгоритмов**:
+  - параметры, зависящие от алгоритма (стратегия опорного элемента, последовательность интервалов и т.д.)
+  - варианты реализации
+  - тонкая настройка для обучения
+- **Звуковая визуализация** (бета):
+  - звук при сравнении, обмене и перемещении
+  - регулировка громкости
+- **Локализация**:
+  - русский и английский интерфейс
+  - переключение языка в шапке
+- **Справочная информация**:
+  - описание алгоритма
+  - псевдокод
+  - временная и пространственная сложность
+  - статистика в реальном времени (сравнения, обмены/перемещения)
+- **Подсветка на диаграмме**:
+  - сравнение — жёлтый
+  - обмен — красный
+  - разделение — синий
+  - операции с кучей — фиолетовый
+  - отсортированные элементы — зелёный
+- **Тёмная тема**: переключение светлой и тёмной темы
 
-- **React 18** with TypeScript
-- **Vite** for fast development and building
-- **Tailwind CSS** for styling
-- **Vitest** + React Testing Library for testing
+## Стек технологий
 
-## Getting Started
+- **React 18** и **TypeScript**
+- **Vite** — сборка и разработка
+- **Tailwind CSS** — стили
+- **Vitest** и **React Testing Library** — тесты
 
-### Prerequisites
+## Быстрый старт
 
-- Node.js (v18 or higher recommended)
-- npm or yarn
+### Требования
 
-### Installation
+- Node.js 18+
+- npm или yarn
 
-1. Clone the repository:
+### Установка
+
+- Клонировать репозиторий:
 ```bash
 git clone <repository-url>
 cd sortlab-visualizer
 ```
-
-2. Install dependencies:
+- Установить зависимости:
 ```bash
 npm install
 ```
-
-3. Start the development server:
+- Запустить сервер разработки:
 ```bash
 npm run dev
 ```
+- Открыть в браузере: `http://localhost:5173`
 
-4. Open your browser and navigate to `http://localhost:5173`
-
-### Building for Production
+### Сборка для production
 
 ```bash
 npm run build
 ```
 
-The production build will be in the `dist` directory.
+- Результат сборки — в каталоге `dist`
 
-### Running Tests
+### Запуск тестов
 
 ```bash
 npm test
 ```
 
-## Project Structure
+## Структура проекта
 
 ```
 sortlab-visualizer/
 ├── src/
-│   ├── algorithms/          # Sorting algorithm implementations
-│   │   ├── types.ts        # Type definitions
-│   │   ├── *.ts            # Individual algorithm implementations
-│   │   └── index.ts        # Algorithm registry
-│   ├── components/         # React components
+│   ├── algorithms/          # Реализации алгоритмов
+│   │   ├── types.ts
+│   │   ├── *.ts
+│   │   └── index.ts         # Реестр алгоритмов
+│   ├── components/
 │   │   ├── Header.tsx
 │   │   ├── ControlsPanel.tsx
 │   │   ├── AdvancedSettingsPanel.tsx
@@ -101,168 +99,143 @@ sortlab-visualizer/
 │   │   ├── AlgorithmInfoPanel.tsx
 │   │   ├── ChangeDetectionNotification.tsx
 │   │   └── Bar.tsx
-│   ├── i18n/               # Internationalization
-│   │   ├── types.ts        # Translation type definitions
-│   │   ├── en.ts           # English translations
-│   │   ├── ru.ts           # Russian translations
-│   │   └── index.ts        # i18n setup and exports
-│   ├── utils/              # Utility functions
+│   ├── i18n/
+│   │   ├── types.ts
+│   │   ├── en.ts
+│   │   ├── ru.ts
+│   │   └── index.ts
+│   ├── utils/
 │   │   ├── arrayGeneration.ts
 │   │   ├── arrayChangeDetector.ts
 │   │   ├── audioManager.ts
 │   │   ├── soundDataGenerator.ts
 │   │   └── debounce.ts
-│   ├── config/             # Configuration
+│   ├── config/
 │   │   ├── defaults.ts
 │   │   └── soundConfig.ts
-│   ├── styles/             # Global styles
+│   ├── styles/
 │   │   └── index.css
-│   ├── tests/              # Test utilities
+│   ├── tests/
 │   │   └── setup.ts
-│   ├── App.tsx             # Main application component
-│   └── main.tsx            # Entry point
-├── public/                 # Static assets
+│   ├── App.tsx
+│   └── main.tsx
+├── public/
 ├── index.html
 └── package.json
 ```
 
-## How to Add a New Sorting Algorithm
+## Как добавить новый алгоритм
 
-To add a new sorting algorithm to the visualizer:
+- **Создать файл** в `src/algorithms/`, например `mySort.ts`
+- **Экспортировать функцию** `(array: number[]) => SortStep[]`
+- **Каждый шаг** должен содержать:
+  - `array` — текущее состояние массива
+  - `action` — тип операции (`compare`, `swap`, `move` и т.д.)
+  - `indices` — задействованные индексы
+  - `description` — текст для UI (необязательно)
+  - `metadata` — дополнительные данные (необязательно)
 
-1. **Create the algorithm file** in `src/algorithms/`:
-   - Create a new file, e.g., `mySort.ts`
-   - Export a function that takes `array: number[]` and returns `SortStep[]`
-   - Each step should include:
-     - `array`: The current state of the array
-     - `action`: The type of operation ('compare', 'swap', 'move', etc.)
-     - `indices`: The indices involved in the operation
-     - `description`: Human-readable description (optional)
-     - `metadata`: Algorithm-specific information (optional)
+Пример:
 
-Example:
 ```typescript
 import type { SortStep } from './types'
 
 export function mySort(array: number[]): SortStep[] {
   const steps: SortStep[] = []
-  const arr = [...array] // Clone to avoid mutation
-  
-  // Your sorting logic here
-  // Add steps as the algorithm progresses
+  const arr = [...array]
+
   steps.push({
     array: [...arr],
     action: 'compare',
     indices: [i, j],
     description: `Comparing ${arr[i]} and ${arr[j]}`,
   })
-  
+
   return steps
 }
 ```
 
-2. **Add the algorithm to the registry** in `src/algorithms/index.ts`:
-   - Import your algorithm function
-   - Add metadata entry to the `algorithms` object:
-     ```typescript
-     mySort: {
-       id: 'mySort',
-       name: 'My Sort',
-       description: 'Description of the algorithm',
-       pseudocode: `function mySort(arr):\n  // pseudocode here`,
-       timeComplexity: {
-         best: 'O(n)',
-         average: 'O(n log n)',
-         worst: 'O(n²)',
-       },
-       spaceComplexity: 'O(1)',
-       sortFunction: mySort,
-     }
-     ```
+- **Добавить в реестр** `src/algorithms/index.ts`:
+```typescript
+mySort: {
+  id: 'mySort',
+  name: 'My Sort',
+  description: 'Описание алгоритма',
+  pseudocode: `function mySort(arr):\n  // псевдокод`,
+  timeComplexity: {
+    best: 'O(n)',
+    average: 'O(n log n)',
+    worst: 'O(n²)',
+  },
+  spaceComplexity: 'O(1)',
+  sortFunction: mySort,
+}
+```
 
-3. **Update the type** in `src/algorithms/types.ts`:
-   - Add your algorithm ID to the `AlgorithmId` type:
-     ```typescript
-     type AlgorithmId = ... | 'mySort'
-     ```
+- **Расширить тип** `AlgorithmId` в `src/algorithms/types.ts`
+- **Написать тесты** в `src/algorithms/mySort.test.ts`
+- Алгоритм появится в выпадающем списке автоматически
 
-4. **Write tests** in `src/algorithms/mySort.test.ts`
+## Расширенные настройки алгоритмов
 
-That's it! Your algorithm will automatically appear in the dropdown menu.
+- **Пузырьковая / перемешиванием**: направление, ранний выход
+- **Выбором**: минимум, максимум, двусторонний режим
+- **Вставками**: линейный/бинарный поиск, обмен или сдвиг
+- **Слиянием**: рекурсия/итерация, порог для гибрида с сортировкой вставками
+- **Быстрая**: опорный элемент (первый, последний, случайный, медиана трёх), схема разделения (Ломуто/Хоара)
+- **Пирамидальная**: тип кучи, метод построения (Флойд / просеивание вверх)
+- **Шелла**: последовательность интервалов (Шелл, Кнут, Циура)
+- **Поразрядная**: основание (2, 4, 10), LSD/MSD
 
-## Advanced Algorithm Configuration
+## Звуковая визуализация
 
-Many algorithms support advanced configuration options that can be accessed via the "Advanced Settings" panel:
+- Звук при сравнении, обмене и перемещении
+- Регулировка громкости
+- Разные тона для разных операций
+- Режим бета
 
-- **Bubble/Shaker Sort**: Choose sorting direction (ascending/descending) and enable early exit optimization
-- **Selection Sort**: Select between min selection, max selection, or double-ended selection
-- **Insertion Sort**: Choose between linear or binary search, and swap or shift write strategies
-- **Merge Sort**: Configure recursive/iterative execution and insertion sort threshold for hybrid optimization
-- **Quick Sort**: Select pivot strategy (first, last, random, median-of-three) and partition scheme (Lomuto/Hoare)
-- **Heap Sort**: Choose heap type (max/min) and heapify method (Floyd/sift-up)
-- **Shell Sort**: Select gap sequence (Shell, Knuth, or Ciura)
-- **Radix Sort**: Configure base (2, 4, 10) and processing direction (LSD/MSD)
+## Локализация
 
-## Sound Visualization
+- **Английский** — полный перевод интерфейса
+- **Русский** — описания алгоритмов и все элементы UI
+- **Переключение** — в шапке приложения
 
-The application includes beta sound visualization features:
+### Добавление нового языка
 
-- Audio feedback for compare, swap, and move operations
-- Adjustable volume control
-- Different tones for different operations
-- Enhanced multi-sensory learning experience
+- Создать файл в `src/i18n/`, например `fr.ts`
+- Добавить код языка в тип `Language` в `types.ts`
+- Подключить перевод в `index.ts`
+- Обновить переключатель в `Header.tsx`
 
-## Internationalization
+## Детали реализации алгоритмов
 
-The application supports multiple languages:
+- На вход — массив, на выход — последовательность шагов
+- Один шаг — одна операция (сравнение, обмен и т.д.)
+- Шаги вычисляются заранее — плавная анимация, мгновенная пауза
+- Чистые функции без побочных эффектов
+- Массивы клонируются, исходные данные не мутируются
 
-- **English**: Full interface translation
-- **Russian**: Complete localization including all algorithm descriptions and UI elements
-- **Language Toggle**: Easy switching between languages via the header
-- **Extensible**: Easy to add new languages by adding translation files
+## Тестирование
 
-### Adding a New Language
+- **Vitest** и **React Testing Library**
+- Проверка корректности сортировки
+- Валидация шагов (индексы, длина массива)
+- Тесты компонентов
 
-To add a new language:
-
-1. Create a new translation file in `src/i18n/` (e.g., `fr.ts`)
-2. Add the language code to the `Language` type in `types.ts`
-3. Export the translation from `index.ts`
-4. Update the language toggle in `Header.tsx`
-
-## Algorithm Implementation Details
-
-Each algorithm implementation:
-- Takes an input array and returns a sequence of steps
-- Each step represents a single operation (comparison, swap, etc.)
-- Steps are pre-computed, enabling smooth animations and instant pause/resume
-- Algorithms are pure functions with no side effects
-- Array mutations are done on clones to maintain immutability
-
-## Testing
-
-Tests are written using Vitest and React Testing Library. The test suite includes:
-- Algorithm correctness tests (ensures all algorithms produce sorted output)
-- Step generation validation (valid indices, preserved array length)
-- Component rendering tests
-
-Run tests with:
 ```bash
 npm test
 ```
 
-## Browser Support
+## Поддержка браузеров
 
-This application works in all modern browsers that support:
-- ES2020 JavaScript features
-- CSS Grid and Flexbox
-- CSS Custom Properties (for theming)
+- ES2020
+- CSS Grid и Flexbox
+- CSS-переменные (темы)
 
-## License
+## Лицензия
 
-MIT
+- MIT
 
-## Contributing
+## Участие в разработке
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-
+- Pull Request приветствуются
