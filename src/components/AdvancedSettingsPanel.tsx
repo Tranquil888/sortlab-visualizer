@@ -42,13 +42,13 @@ export default function AdvancedSettingsPanel({
   const renderBubbleShakerSettings = (cfg: BubbleSortConfig | ShakerSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.direction}
         </label>
         <select
           value={cfg.direction}
           onChange={(e) => onConfigChange({ ...cfg, direction: e.target.value as 'ascending' | 'descending' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="ascending">{t.advancedSettings.ascending}</option>
           <option value="descending">{t.advancedSettings.descending}</option>
@@ -63,7 +63,7 @@ export default function AdvancedSettingsPanel({
             onChange={(e) => onConfigChange({ ...cfg, earlyExit: e.target.checked })}
             className="mr-2"
           />
-          <span className="text-sm text-gray-700 dark:text-gray-300">
+          <span className="text-sm text-neutral-800 dark:text-neutral-300">
             {t.advancedSettings.earlyExit}
           </span>
         </label>
@@ -74,13 +74,13 @@ export default function AdvancedSettingsPanel({
   const renderSelectionSettings = (cfg: SelectionSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.mode}
         </label>
         <select
           value={cfg.mode}
           onChange={(e) => onConfigChange({ ...cfg, mode: e.target.value as 'min' | 'max' | 'double' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="min">{t.advancedSettings.minSelection}</option>
           <option value="max">{t.advancedSettings.maxSelection}</option>
@@ -93,13 +93,13 @@ export default function AdvancedSettingsPanel({
   const renderInsertionSettings = (cfg: InsertionSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.searchStrategy}
         </label>
         <select
           value={cfg.search}
           onChange={(e) => onConfigChange({ ...cfg, search: e.target.value as 'linear' | 'binary' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="linear">{t.advancedSettings.linearSearch}</option>
           <option value="binary">{t.advancedSettings.binarySearch}</option>
@@ -107,13 +107,13 @@ export default function AdvancedSettingsPanel({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.writeStrategy}
         </label>
         <select
           value={cfg.writeStrategy}
           onChange={(e) => onConfigChange({ ...cfg, writeStrategy: e.target.value as 'swap' | 'shift' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="swap">{t.advancedSettings.swap}</option>
           <option value="shift">{t.advancedSettings.shift}</option>
@@ -125,13 +125,13 @@ export default function AdvancedSettingsPanel({
   const renderMergeSettings = (cfg: MergeSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.executionMode}
         </label>
         <select
           value={cfg.execution}
           onChange={(e) => onConfigChange({ ...cfg, execution: e.target.value as 'recursive' | 'iterative' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="recursive">{t.advancedSettings.recursive}</option>
           <option value="iterative">{t.advancedSettings.iterative}</option>
@@ -139,7 +139,7 @@ export default function AdvancedSettingsPanel({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.insertionSortThreshold}: {cfg.threshold}
         </label>
         <input
@@ -150,7 +150,7 @@ export default function AdvancedSettingsPanel({
           onChange={(e) => onConfigChange({ ...cfg, threshold: parseInt(e.target.value) })}
           className="w-full"
         />
-        <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400">
+        <div className="flex justify-between text-xs text-neutral-600 dark:text-neutral-400">
           <span>0 (always)</span>
           <span>25</span>
           <span>50 (never)</span>
@@ -162,13 +162,13 @@ export default function AdvancedSettingsPanel({
   const renderQuickSettings = (cfg: QuickSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.pivotStrategy}
         </label>
         <select
           value={cfg.pivotStrategy}
           onChange={(e) => onConfigChange({ ...cfg, pivotStrategy: e.target.value as 'first' | 'last' | 'random' | 'median3' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="first">{t.advancedSettings.firstElement}</option>
           <option value="last" disabled={cfg.partitionScheme === 'hoare'}>{t.advancedSettings.lastElement} {cfg.partitionScheme === 'hoare' && '(incompatible with Hoare)'}</option>
@@ -176,14 +176,14 @@ export default function AdvancedSettingsPanel({
           <option value="median3">{t.advancedSettings.medianOfThree}</option>
         </select>
         {cfg.partitionScheme === 'hoare' && cfg.pivotStrategy === 'last' && (
-          <p className="mt-2 text-sm text-red-600 dark:text-red-400">
+          <p className="mt-2 text-sm text-neutral-900 dark:text-neutral-200">
             {t.advancedSettings.incompatibleWarning}
           </p>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.partitionScheme}
         </label>
         <select
@@ -194,7 +194,7 @@ export default function AdvancedSettingsPanel({
             const newPivotStrategy = newPartitionScheme === 'hoare' && cfg.pivotStrategy === 'last' ? 'first' : cfg.pivotStrategy
             onConfigChange({ ...cfg, partitionScheme: newPartitionScheme, pivotStrategy: newPivotStrategy })
           }}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="lomuto">{t.advancedSettings.lomuto}</option>
           <option value="hoare">{t.advancedSettings.hoare}</option>
@@ -206,13 +206,13 @@ export default function AdvancedSettingsPanel({
   const renderHeapSettings = (cfg: HeapSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.heapType}
         </label>
         <select
           value={cfg.type}
           onChange={(e) => onConfigChange({ ...cfg, type: e.target.value as 'max' | 'min' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="max">{t.advancedSettings.maxHeap}</option>
           <option value="min">{t.advancedSettings.minHeap}</option>
@@ -220,13 +220,13 @@ export default function AdvancedSettingsPanel({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.heapifyMethod}
         </label>
         <select
           value={cfg.heapifyMethod}
           onChange={(e) => onConfigChange({ ...cfg, heapifyMethod: e.target.value as 'floyd' | 'siftUp' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="floyd">{t.advancedSettings.floyd}</option>
           <option value="siftUp">{t.advancedSettings.siftUp}</option>
@@ -238,13 +238,13 @@ export default function AdvancedSettingsPanel({
   const renderShellSettings = (cfg: ShellSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.gapSequence}
         </label>
         <select
           value={cfg.gapSequence}
           onChange={(e) => onConfigChange({ ...cfg, gapSequence: e.target.value as 'shell' | 'knuth' | 'ciura' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="shell">{t.advancedSettings.shell}</option>
           <option value="knuth">{t.advancedSettings.knuth}</option>
@@ -257,13 +257,13 @@ export default function AdvancedSettingsPanel({
   const renderRadixSettings = (cfg: RadixSortConfig) => (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.base}
         </label>
         <select
           value={cfg.base}
           onChange={(e) => onConfigChange({ ...cfg, base: parseInt(e.target.value) as 2 | 4 | 10 })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="2">{t.advancedSettings.binary}</option>
           <option value="4">{t.advancedSettings.quaternary}</option>
@@ -272,13 +272,13 @@ export default function AdvancedSettingsPanel({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-300 mb-2">
           {t.advancedSettings.direction}
         </label>
         <select
           value={cfg.direction}
           onChange={(e) => onConfigChange({ ...cfg, direction: e.target.value as 'LSD' | 'MSD' })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
         >
           <option value="LSD">{t.advancedSettings.lsd}</option>
           <option value="MSD">{t.advancedSettings.msd}</option>
@@ -313,21 +313,18 @@ export default function AdvancedSettingsPanel({
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
+    <div className="ui-panel">
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
           {t.advancedSettings.title}
         </h3>
-        <div className="flex space-x-2">
-          <button
-            onClick={handleResetToDefaults}
-            className="px-3 py-1 text-sm bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-md transition-colors"
-          >
+        <div className="flex gap-1">
+          <button onClick={handleResetToDefaults} className="ui-btn text-sm">
             {t.advancedSettings.resetToDefaults}
           </button>
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="px-3 py-1 text-sm bg-blue-500 hover:bg-blue-600 text-white rounded-md transition-colors"
+            className={isExpanded ? 'ui-btn-active text-sm' : 'ui-btn text-sm'}
           >
             {isExpanded ? t.advancedSettings.collapse : t.advancedSettings.expand}
           </button>
@@ -335,7 +332,7 @@ export default function AdvancedSettingsPanel({
       </div>
 
       {isExpanded && (
-        <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+        <div className="border-t border-neutral-500 pt-3 dark:border-neutral-600">
           {renderSettings()}
         </div>
       )}

@@ -7,7 +7,7 @@ interface CustomAlgorithmPanelProps {
   isTesting: boolean
   testResult: { success: boolean; message: string } | null
   isVisible: boolean
-  code: string // Add code as a prop
+  code: string
 }
 
 export default function CustomAlgorithmPanel({
@@ -28,56 +28,47 @@ export default function CustomAlgorithmPanel({
   if (!isVisible) return null
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg space-y-4">
-      <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
+    <div className="ui-panel space-y-3">
+      <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
         {t.customAlgorithm?.title || 'Custom Algorithm'}
       </h3>
-      
-      <div className="text-sm text-gray-600 dark:text-gray-400">
+
+      <div className="text-sm text-neutral-700 dark:text-neutral-400">
         {t.customAlgorithm?.description || 'Write your own sorting algorithm in JavaScript'}
       </div>
 
-      <div className="relative">
-        <textarea
-          value={code}
-          onChange={(e) => handleCodeChange(e.target.value)}
-          className="w-full h-96 p-3 font-mono text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder={t.customAlgorithm?.placeholder || 'Write your JavaScript code here...'}
-          spellCheck={false}
-        />
-      </div>
+      <textarea
+        value={code}
+        onChange={(e) => handleCodeChange(e.target.value)}
+        className="ui-textarea h-96 font-mono text-sm"
+        placeholder={t.customAlgorithm?.placeholder || 'Write your JavaScript code here...'}
+        spellCheck={false}
+      />
 
       <div className="flex gap-2">
         <button
           onClick={onTestAlgorithm}
           disabled={isTesting}
-          className="px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
+          className="ui-btn disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isTesting ? (t.customAlgorithm?.testing || 'Testing...') : (t.customAlgorithm?.test || 'Test Algorithm')}
         </button>
-        
+
         {testResult?.success && (
-          <button
-            onClick={onUseCustomAlgorithm}
-            className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md transition-colors"
-          >
+          <button onClick={onUseCustomAlgorithm} className="ui-btn">
             {t.customAlgorithm?.visualize || 'Visualize Algorithm'}
           </button>
         )}
       </div>
 
       {testResult && (
-        <div className={`p-3 rounded-md text-sm ${
-          testResult.success 
-            ? 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200' 
-            : 'bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200'
-        }`}>
+        <div className={`text-sm ${testResult.success ? 'ui-message' : 'ui-message-error'}`}>
           {testResult.message}
         </div>
       )}
 
-      <div className="text-xs text-gray-500 dark:text-gray-400">
-        <p className="font-semibold mb-1">{t.customAlgorithm?.instructions || 'Instructions:'}</p>
+      <div className="text-xs text-neutral-600 dark:text-neutral-400">
+        <p className="font-bold mb-1">{t.customAlgorithm?.instructions || 'Instructions:'}</p>
         <ul className="list-disc list-inside space-y-1">
           <li>{t.customAlgorithm?.instruction1 || 'Function name should be "customSort"'}</li>
           <li>{t.customAlgorithm?.instruction2 || 'Return an array of sorting steps'}</li>

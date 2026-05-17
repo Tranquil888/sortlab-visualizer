@@ -4,10 +4,10 @@ export const en: Translation = {
   header: {
     title: 'Sorting Algorithm Visualizer',
     themeToggle: {
-      light: '☀️ Light',
-      dark: '🌙 Dark',
+      light: 'Light',
+      dark: 'Dark',
     },
-    languageToggle: '🌐 Language',
+    languageToggle: 'Language',
   },
   controls: {
     title: 'Controls',
@@ -189,7 +189,7 @@ export const en: Translation = {
     decimal: 'Decimal (base 10)',
     lsd: 'LSD (Least Significant Digit)',
     msd: 'MSD (Most Significant Digit)',
-    incompatibleWarning: '⚠️ Last Element pivot is not compatible with Hoare partition scheme. Please select a different pivot strategy.',
+    incompatibleWarning: 'Last Element pivot is not compatible with Hoare partition scheme. Please select a different pivot strategy.',
   },
   notifications: {
     arrayAlreadySorted: 'Array Already Sorted',

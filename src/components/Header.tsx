@@ -31,34 +31,34 @@ export default function Header({ isDark, onThemeToggle }: HeaderProps) {
   }, [])
 
   return (
-    <header className="bg-white dark:bg-gray-800 shadow-md px-4 py-4">
+    <header className="ui-header">
       <div className="container mx-auto flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
+        <h1 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
           {t.header.title}
         </h1>
-        <div className="flex gap-2">
+        <div className="flex gap-1">
           <div className="relative" ref={languageMenuRef}>
             <button
               onClick={() => setShowLanguageMenu(!showLanguageMenu)}
-              className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+              className="ui-btn"
               aria-label={t.header.languageToggle}
             >
               {t.header.languageToggle}
             </button>
             {showLanguageMenu && (
-              <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-700 rounded-md shadow-lg z-10">
+              <div className="absolute right-0 mt-0 w-32 border border-neutral-600 bg-neutral-200 z-10 dark:border-neutral-500 dark:bg-neutral-800">
                 <button
                   onClick={() => handleLanguageChange('en')}
-                  className={`w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-600 rounded-t-md ${
-                    language === 'en' ? 'bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200' : 'text-gray-800 dark:text-gray-200'
+                  className={`w-full px-3 py-1 text-left text-sm hover:bg-neutral-300 dark:hover:bg-neutral-700 ${
+                    language === 'en' ? 'ui-btn-active' : 'text-neutral-900 dark:text-neutral-200'
                   }`}
                 >
                   English
                 </button>
                 <button
                   onClick={() => handleLanguageChange('ru')}
-                  className={`w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-600 rounded-b-md ${
-                    language === 'ru' ? 'bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200' : 'text-gray-800 dark:text-gray-200'
+                  className={`w-full px-3 py-1 text-left text-sm hover:bg-neutral-300 dark:hover:bg-neutral-700 ${
+                    language === 'ru' ? 'ui-btn-active' : 'text-neutral-900 dark:text-neutral-200'
                   }`}
                 >
                   Русский
@@ -68,7 +68,7 @@ export default function Header({ isDark, onThemeToggle }: HeaderProps) {
           </div>
           <button
             onClick={onThemeToggle}
-            className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+            className="ui-btn"
             aria-label="Toggle theme"
           >
             {isDark ? t.header.themeToggle.light : t.header.themeToggle.dark}
@@ -78,4 +78,3 @@ export default function Header({ isDark, onThemeToggle }: HeaderProps) {
     </header>
   )
 }
-

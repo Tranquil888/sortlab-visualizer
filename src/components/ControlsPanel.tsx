@@ -74,18 +74,18 @@ export default function ControlsPanel({
   const { t } = useI18n()
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg space-y-6">
-      <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">{t.controls.title}</h2>
+    <div className="ui-panel space-y-4">
+      <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100">{t.controls.title}</h2>
 
       {/* Algorithm Selection */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.algorithm}
         </label>
         <select
           value={algorithm}
           onChange={(e) => onAlgorithmChange(e.target.value as AlgorithmId)}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="ui-select"
           disabled={isPlaying}
         >
           {algorithmOptions.map((opt) => (
@@ -98,7 +98,7 @@ export default function ControlsPanel({
 
       {/* Array Size */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.arraySize}: {arraySize}
         </label>
         <input
@@ -107,14 +107,14 @@ export default function ControlsPanel({
           max={MAX_ARRAY_SIZE}
           value={arraySize}
           onChange={(e) => onArraySizeChange(parseInt(e.target.value))}
-          className="w-full"
+          className="ui-range"
           disabled={isPlaying}
         />
       </div>
 
       {/* Array Type */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.arrayDistribution}
         </label>
         <div className="space-y-2">
@@ -129,7 +129,7 @@ export default function ControlsPanel({
                 className="mr-2"
                 disabled={isPlaying}
               />
-              <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">
+              <span className="text-sm text-neutral-800 dark:text-neutral-300 capitalize">
                 {type === 'nearlySorted' ? t.controls.distributionTypes.nearlySorted : 
                  type === 'fewUnique' ? t.controls.distributionTypes.fewUnique : 
                  type === 'reversed' ? t.controls.distributionTypes.reversed : 
@@ -146,11 +146,7 @@ export default function ControlsPanel({
         <button
           onClick={onToggleCustomArray}
           disabled={isPlaying}
-          className={`w-full px-4 py-2 rounded-md transition-colors ${
-            showCustomArray
-              ? 'bg-orange-500 hover:bg-orange-600 text-white'
-              : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200'
-          } disabled:bg-gray-400 disabled:cursor-not-allowed`}
+          className={`w-full ${showCustomArray ? 'ui-btn-active' : 'ui-btn'} disabled:cursor-not-allowed disabled:opacity-50`}
         >
           {showCustomArray ? t.controls.customArray.hideButton : t.controls.customArray.showButton}
         </button>
@@ -160,7 +156,7 @@ export default function ControlsPanel({
       {(showCustomArray || customArrayError) && (
         <div className="space-y-3">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
               {t.controls.customArray.inputLabel}
             </label>
             <textarea
@@ -172,24 +168,24 @@ export default function ControlsPanel({
                 }
               }}
               placeholder={t.controls.customArray.inputPlaceholder}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 resize-none h-24 text-sm"
+              className="ui-textarea resize-none h-24 text-sm"
               disabled={isPlaying}
             />
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
               {t.controls.customArray.inputInstructions}
             </p>
           </div>
 
           {customArrayError && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-3">
-              <p className="text-sm text-red-600 dark:text-red-400">{customArrayError}</p>
+            <div className="ui-message-error">
+              <p>{customArrayError}</p>
             </div>
           )}
 
           <button
             onClick={onApplyCustomArray}
             disabled={isPlaying || !customArrayInput.trim()}
-            className="w-full px-4 py-2 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
+            className="w-full ui-btn disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t.controls.customArray.applyButton}
           </button>
@@ -198,7 +194,7 @@ export default function ControlsPanel({
 
       {/* Speed */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.speed}: {speed}{t.controls.speedUnit}
         </label>
         <input
@@ -207,13 +203,13 @@ export default function ControlsPanel({
           max={MAX_SPEED}
           value={speed}
           onChange={(e) => onSpeedChange(parseInt(e.target.value))}
-          className="w-full"
+          className="ui-range"
         />
       </div>
 
       {/* Sound Controls */}
       <div className="space-y-4">
-        <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100">{t.sound.title}</h3>
+        <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">{t.sound.title}</h3>
         
         {/* Sound Toggle */}
         <div>
@@ -224,9 +220,9 @@ export default function ControlsPanel({
               onChange={(e) => onSoundConfigChange({ enabled: e.target.checked })}
               className="mr-2"
             />
-            <span className="text-sm text-gray-700 dark:text-gray-300">
+            <span className="text-sm text-neutral-800 dark:text-neutral-300">
               {t.sound.enableSound}
-              <span className="ml-1 text-xs text-blue-500 dark:text-blue-400 font-medium">{t.sound.beta}</span>
+              <span className="ml-1 text-xs text-neutral-600 dark:text-neutral-400">{t.sound.beta}</span>
             </span>
           </label>
         </div>
@@ -234,7 +230,7 @@ export default function ControlsPanel({
         {/* Volume Control */}
         {soundConfig.enabled && (
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
               {t.sound.volume}: {Math.round(soundConfig.volume * 100)}%
             </label>
             <input
@@ -243,7 +239,7 @@ export default function ControlsPanel({
               max="100"
               value={soundConfig.volume * 100}
               onChange={(e) => onSoundConfigChange({ volume: parseInt(e.target.value) / 100 })}
-              className="w-full"
+              className="ui-range"
             />
           </div>
         )}
@@ -258,7 +254,7 @@ export default function ControlsPanel({
             onChange={onShowBarValuesChange}
             className="mr-2"
           />
-          <span className="text-sm text-gray-700 dark:text-gray-300">{t.controls.showBarValues}</span>
+          <span className="text-sm text-neutral-800 dark:text-neutral-300">{t.controls.showBarValues}</span>
         </label>
       </div>
 
@@ -267,11 +263,7 @@ export default function ControlsPanel({
         <button
           onClick={onToggleCustomAlgorithm}
           disabled={isPlaying}
-          className={`w-full px-4 py-2 rounded-md transition-colors ${
-            showCustomAlgorithm
-              ? 'bg-purple-500 hover:bg-purple-600 text-white'
-              : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200'
-          } disabled:bg-gray-400 disabled:cursor-not-allowed`}
+          className={`w-full ${showCustomAlgorithm ? 'ui-btn-active' : 'ui-btn'} disabled:cursor-not-allowed disabled:opacity-50`}
         >
           {showCustomAlgorithm ? (t.customAlgorithm?.title || 'Custom Algorithm') : (t.customAlgorithm?.title || 'Custom Algorithm')}
         </button>
@@ -283,11 +275,7 @@ export default function ControlsPanel({
           <button
             onClick={onToggleAdvancedSettings}
             disabled={isPlaying}
-            className={`w-full px-4 py-2 rounded-md transition-colors ${
-              showAdvancedSettings
-                ? 'bg-indigo-500 hover:bg-indigo-600 text-white'
-                : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200'
-            } disabled:bg-gray-400 disabled:cursor-not-allowed`}
+            className={`w-full ${showAdvancedSettings ? 'ui-btn-active' : 'ui-btn'} disabled:cursor-not-allowed disabled:opacity-50`}
           >
             {showAdvancedSettings ? `${t.advancedSettings.hide} ${t.advancedSettings.title}` : `${t.advancedSettings.show} ${t.advancedSettings.title}`}
           </button>
@@ -299,27 +287,27 @@ export default function ControlsPanel({
         <button
           onClick={onGenerateArray}
           disabled={isPlaying}
-          className="w-full px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
+          className="w-full ui-btn disabled:cursor-not-allowed disabled:opacity-50"
         >
           {t.controls.generateArray}
         </button>
         <button
           onClick={onStartPause}
-          className="w-full px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md transition-colors"
+          className="w-full ui-btn"
         >
           {isPlaying ? t.controls.pause : t.controls.start}
         </button>
         <button
           onClick={onStep}
           disabled={isPlaying}
-          className="w-full px-4 py-2 bg-yellow-500 hover:bg-yellow-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
+          className="w-full ui-btn disabled:cursor-not-allowed disabled:opacity-50"
         >
           {t.controls.step}
         </button>
         <button
           onClick={onJumpToStart}
           disabled={isPlaying}
-          className="w-full px-4 py-2 bg-red-500 hover:bg-red-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors"
+          className="w-full ui-btn disabled:cursor-not-allowed disabled:opacity-50"
         >
           {t.controls.reset}
         </button>

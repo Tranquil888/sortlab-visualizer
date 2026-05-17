@@ -62,13 +62,13 @@ export default function VisualizationCanvas({ array, currentStep, showBarValues 
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
-      <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4">
+    <div className="ui-panel">
+      <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 mb-4">
         {t.visualization.title}
       </h2>
       <div className="overflow-x-auto w-full">
         <div
-          className="flex items-end justify-center h-[600px] border-b-2 border-gray-300 dark:border-gray-600"
+          className="flex items-end justify-center h-[600px] border-b border-neutral-600 dark:border-neutral-500"
           style={{
             minWidth: `${array.length * (MIN_BAR_WIDTH + BAR_GAP)}px`,
             width: array.length <= 100 ? '100%' : `${array.length * (MIN_BAR_WIDTH + BAR_GAP)}px`,
@@ -91,7 +91,7 @@ export default function VisualizationCanvas({ array, currentStep, showBarValues 
         </div>
       </div>
       {currentStep?.description && (
-        <div className="mt-4 p-3 bg-gray-100 dark:bg-gray-700 rounded-md text-center text-gray-700 dark:text-gray-300 text-sm">
+        <div className="mt-4 ui-message text-center">
           {getTranslatedDescription(currentStep)}
         </div>
       )}

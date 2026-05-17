@@ -25,26 +25,26 @@ export default function Bar({
 }: BarProps) {
   const height = maxValue > 0 ? (value / maxValue) * 100 : 0
 
-  let bgColor = 'bg-gray-400 dark:bg-gray-600'
+  let bgColor = 'bg-neutral-500 dark:bg-neutral-600'
   if (isSorted) {
-    bgColor = 'bg-green-500 dark:bg-green-600'
+    bgColor = 'bg-neutral-900 dark:bg-neutral-300'
   } else if (isSwapping) {
-    bgColor = 'bg-red-500 dark:bg-red-600'
+    bgColor = 'bg-neutral-800 dark:bg-neutral-200'
   } else if (isMoving) {
-    bgColor = 'bg-orange-400 dark:bg-orange-500'
+    bgColor = 'bg-neutral-600 dark:bg-neutral-500'
   } else if (isComparing) {
-    bgColor = 'bg-yellow-400 dark:bg-yellow-500'
+    bgColor = 'bg-neutral-300 dark:bg-neutral-400'
   } else if (isPartition) {
-    bgColor = 'bg-blue-400 dark:bg-blue-500'
+    bgColor = 'bg-neutral-400 dark:bg-neutral-700'
   } else if (isHeap) {
-    bgColor = 'bg-purple-400 dark:bg-purple-500'
+    bgColor = 'bg-neutral-700 dark:bg-neutral-500'
   }
 
   return (
     <div className="flex flex-col items-center flex-1 self-stretch" style={{ minWidth: `${width}px`, maxWidth: '100%', height: '100%' }}>
       <div className="flex-1 w-full flex items-end">
         <div
-          className={`${bgColor} transition-all duration-75 rounded-t text-xs text-gray-800 dark:text-gray-200 w-full`}
+          className={`${bgColor} w-full border border-neutral-600 dark:border-neutral-500`}
           style={{
             height: `${height}%`,
             minHeight: '4px',
@@ -53,7 +53,7 @@ export default function Bar({
         />
       </div>
       {showValue && (
-        <span className="mt-1 text-[10px] text-gray-700 dark:text-gray-300 font-mono whitespace-nowrap flex-shrink-0">
+        <span className="mt-1 text-[10px] text-neutral-700 dark:text-neutral-300 font-mono whitespace-nowrap flex-shrink-0">
           {value}
         </span>
       )}

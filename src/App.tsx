@@ -874,7 +874,7 @@ function App() {
 
   return (
     <I18nContext.Provider value={{ language: state.language, t: translations[state.language], setLanguage: handleLanguageChange }}>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="ui-page">
         <Header isDark={state.isDark} onThemeToggle={handleThemeToggle} />
         <div className="container mx-auto px-4 py-6 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
