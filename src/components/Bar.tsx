@@ -27,17 +27,17 @@ export default function Bar({
 
   let bgColor = 'bg-neutral-500 dark:bg-neutral-600'
   if (isSorted) {
-    bgColor = 'bg-neutral-900 dark:bg-neutral-300'
+    bgColor = 'bg-green-600 dark:bg-green-500'
   } else if (isSwapping) {
-    bgColor = 'bg-neutral-800 dark:bg-neutral-200'
+    bgColor = 'bg-red-600 dark:bg-red-500'
   } else if (isMoving) {
-    bgColor = 'bg-neutral-600 dark:bg-neutral-500'
+    bgColor = 'bg-orange-500 dark:bg-orange-400'
   } else if (isComparing) {
-    bgColor = 'bg-neutral-300 dark:bg-neutral-400'
+    bgColor = 'bg-yellow-500 dark:bg-yellow-400'
   } else if (isPartition) {
-    bgColor = 'bg-neutral-400 dark:bg-neutral-700'
+    bgColor = 'bg-blue-600 dark:bg-blue-500'
   } else if (isHeap) {
-    bgColor = 'bg-neutral-700 dark:bg-neutral-500'
+    bgColor = 'bg-purple-600 dark:bg-purple-500'
   }
 
   return (

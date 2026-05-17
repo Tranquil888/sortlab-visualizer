@@ -46,10 +46,10 @@ export default function Header({ isDark, onThemeToggle }: HeaderProps) {
               {t.header.languageToggle}
             </button>
             {showLanguageMenu && (
-              <div className="absolute right-0 mt-0 w-32 border border-neutral-600 bg-neutral-200 z-10 dark:border-neutral-500 dark:bg-neutral-800">
+              <div className="absolute right-0 mt-0 w-32 border border-neutral-600 bg-neutral-200 z-10 dark:border-neutral-500 dark:bg-neutral-700">
                 <button
                   onClick={() => handleLanguageChange('en')}
-                  className={`w-full px-3 py-1 text-left text-sm hover:bg-neutral-300 dark:hover:bg-neutral-700 ${
+                  className={`w-full px-3 py-1 text-left text-sm hover:bg-neutral-300 dark:hover:bg-neutral-600 ${
                     language === 'en' ? 'ui-btn-active' : 'text-neutral-900 dark:text-neutral-200'
                   }`}
                 >
@@ -57,7 +57,7 @@ export default function Header({ isDark, onThemeToggle }: HeaderProps) {
                 </button>
                 <button
                   onClick={() => handleLanguageChange('ru')}
-                  className={`w-full px-3 py-1 text-left text-sm hover:bg-neutral-300 dark:hover:bg-neutral-700 ${
+                  className={`w-full px-3 py-1 text-left text-sm hover:bg-neutral-300 dark:hover:bg-neutral-600 ${
                     language === 'ru' ? 'ui-btn-active' : 'text-neutral-900 dark:text-neutral-200'
                   }`}
                 >

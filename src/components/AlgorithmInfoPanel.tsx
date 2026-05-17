@@ -102,7 +102,7 @@ export default function AlgorithmInfoPanel({
         <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           {t.algorithmInfo.pseudocode}
         </h3>
-        <pre className="border border-neutral-600 bg-neutral-100 p-3 overflow-x-auto text-xs text-neutral-900 dark:border-neutral-500 dark:bg-neutral-950 dark:text-neutral-200">
+        <pre className="border border-neutral-600 bg-neutral-100 p-3 overflow-x-auto text-xs text-neutral-900 dark:border-neutral-500 dark:bg-neutral-700 dark:text-neutral-200">
           {algorithm.pseudocode}
         </pre>
       </div>
