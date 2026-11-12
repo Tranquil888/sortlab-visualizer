@@ -9,11 +9,9 @@ export function mergeSort(array: number[], config?: MergeSortConfig): SortStep[]
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Use provided config or defaults
   const cfg = config || { execution: 'recursive', threshold: 10 }
   const { execution, threshold } = cfg
 
-  // Insertion sort for small subarrays
   function insertionSortSubarray(start: number, end: number) {
     for (let i = start + 1; i <= end; i++) {
       const key = arr[i]
@@ -99,7 +97,6 @@ export function mergeSort(array: number[], config?: MergeSortConfig): SortStep[]
       k++
     }
 
-    // Copy remaining elements
     while (i < leftArr.length) {
       arr[k] = leftArr[i]
       steps.push({
@@ -134,10 +131,8 @@ export function mergeSort(array: number[], config?: MergeSortConfig): SortStep[]
   }
 
   if (execution === 'recursive') {
-    // Recursive implementation
     function sort(left: number, right: number) {
       if (left < right) {
-        // Use insertion sort for small subarrays
         if (right - left + 1 <= threshold) {
           insertionSortSubarray(left, right)
           return
@@ -164,7 +159,6 @@ export function mergeSort(array: number[], config?: MergeSortConfig): SortStep[]
 
     sort(0, arr.length - 1)
   } else {
-    // Iterative (bottom-up) implementation
     const n = arr.length
     
     for (let width = 1; width < n; width *= 2) {
@@ -181,7 +175,6 @@ export function mergeSort(array: number[], config?: MergeSortConfig): SortStep[]
         const right = Math.min(i + 2 * width - 1, n - 1)
 
         if (mid < right) {
-          // Use insertion sort for small subarrays
           if (right - left + 1 <= threshold) {
             insertionSortSubarray(left, right)
           } else {
@@ -192,7 +185,6 @@ export function mergeSort(array: number[], config?: MergeSortConfig): SortStep[]
     }
   }
   
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

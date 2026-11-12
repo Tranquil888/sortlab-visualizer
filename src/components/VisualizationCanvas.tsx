@@ -13,7 +13,7 @@ export default function VisualizationCanvas({ array, currentStep, showBarValues 
   const maxValue = array.length > 0 ? Math.max(...array) : 1
   // Use a smaller minimum bar width to fit more bars
   const MIN_BAR_WIDTH = 6
-  const BAR_GAP = 2 // gap between bars in pixels (reduced to fit more bars)
+  const BAR_GAP = 2 // pixels, kept tight so 200 bars still fit
 
   const getBarState = (index: number) => {
     if (!currentStep) {
@@ -35,7 +35,7 @@ export default function VisualizationCanvas({ array, currentStep, showBarValues 
       isComparing: action === 'compare' && isInIndices,
       isSwapping: action === 'swap' && isInIndices,
       isMoving: action === 'move' && isInIndices,
-      isSorted: false, // Could be enhanced to track sorted portion
+      isSorted: false,
       isPartition:
         action === 'partition' &&
         metadata?.subarrayStart !== undefined &&
@@ -47,10 +47,9 @@ export default function VisualizationCanvas({ array, currentStep, showBarValues 
   }
 
   const getTranslatedDescription = (step: SortStep) => {
-    // Try to translate the action, fallback to original description
     const actionTranslation = t.visualization.actions[step.action as keyof typeof t.visualization.actions]
     if (actionTranslation && step.description) {
-      // Extract numbers from original description and preserve them
+      // Keep the numeric values from the original step text.
       const numbers = step.description.match(/\d+/g)
       if (numbers && numbers.length >= 2) {
         return `${actionTranslation} ${numbers[0]} и ${numbers[1]}`

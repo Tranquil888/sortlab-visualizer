@@ -1,12 +1,5 @@
 import type { SortStep, SoundData } from '../algorithms/types'
 
-/**
- * Helper functions to generate sound data for sorting algorithm steps
- */
-
-/**
- * Calculate frequency from array value
- */
 export const calculateFrequency = (value: number, maxValue: number, minFreq = 120, maxFreq = 1212): number => {
   if (maxValue === 0) return minFreq
   
@@ -14,9 +7,6 @@ export const calculateFrequency = (value: number, maxValue: number, minFreq = 12
   return minFreq + (normalized * (maxFreq - minFreq))
 }
 
-/**
- * Generate sound data for a comparison step
- */
 export const generateComparisonSound = (
   array: number[],
   indices: number[],
@@ -31,9 +21,6 @@ export const generateComparisonSound = (
   }
 }
 
-/**
- * Generate sound data for a swap step
- */
 export const generateSwapSound = (
   array: number[],
   indices: number[],
@@ -48,9 +35,6 @@ export const generateSwapSound = (
   }
 }
 
-/**
- * Generate sound data for a move step
- */
 export const generateMoveSound = (
   array: number[],
   indices: number[],
@@ -65,9 +49,6 @@ export const generateMoveSound = (
   }
 }
 
-/**
- * Generate sound data based on action type
- */
 export const generateSoundData = (
   array: number[],
   action: SortStep['action'],
@@ -95,9 +76,6 @@ export const generateSoundData = (
   }
 }
 
-/**
- * Add sound data to an existing sort step
- */
 export const addSoundToStep = (
   step: SortStep,
   maxValue: number
@@ -115,9 +93,6 @@ export const addSoundToStep = (
   }
 }
 
-/**
- * Add sound data to an array of sort steps
- */
 export const addSoundToSteps = (
   steps: SortStep[],
   maxValue: number
@@ -125,9 +100,6 @@ export const addSoundToSteps = (
   return steps.map(step => addSoundToStep(step, maxValue))
 }
 
-/**
- * Get the maximum value from an array of steps for sound calculation
- */
 export const getMaxValueFromSteps = (steps: SortStep[]): number => {
   let maxValue = 0
   

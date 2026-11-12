@@ -9,11 +9,9 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Use provided config or defaults
   const cfg = config || { pivotStrategy: 'last', partitionScheme: 'lomuto' }
   const { pivotStrategy, partitionScheme } = cfg
 
-  // Pivot selection strategies
   function selectPivot(low: number, high: number): number {
     switch (pivotStrategy) {
       case 'first':
@@ -36,12 +34,10 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
     }
   }
 
-  // Lomuto partition scheme
   function partitionLomuto(low: number, high: number): number {
     const pivotIndex = selectPivot(low, high)
     const pivot = arr[pivotIndex]
     
-    // Move pivot to end if not already there
     if (pivotIndex !== high) {
       ;[arr[pivotIndex], arr[high]] = [arr[high], arr[pivotIndex]]
       steps.push({
@@ -103,7 +99,6 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
       }
     }
 
-    // Place pivot in correct position
     if (i + 1 !== high) {
       ;[arr[i + 1], arr[high]] = [arr[high], arr[i + 1]]
       steps.push({
@@ -122,7 +117,6 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
     return i + 1
   }
 
-  // Hoare partition scheme
   function partitionHoare(low: number, high: number): number {
     const pivotIndex = selectPivot(low, high)
     const pivot = arr[pivotIndex]
@@ -143,7 +137,6 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
     let j = high + 1
 
     while (true) {
-      // Find element on left that should be on right
       do {
         i++
         // Safety check to prevent out-of-bounds access
@@ -163,7 +156,6 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
         })
       } while (arr[i] < pivot)
 
-      // Find element on right that should be on left
       do {
         j--
         // Safety check to prevent out-of-bounds access
@@ -187,7 +179,6 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
         return j
       }
 
-      // Swap elements
       if (i !== j) {
         ;[arr[i], arr[j]] = [arr[j], arr[i]]
         steps.push({
@@ -224,7 +215,6 @@ export function quickSort(array: number[], config?: QuickSortConfig): SortStep[]
 
   sort(0, arr.length - 1)
   
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

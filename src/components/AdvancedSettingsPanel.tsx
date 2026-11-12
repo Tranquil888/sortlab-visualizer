@@ -190,7 +190,7 @@ export default function AdvancedSettingsPanel({
           value={cfg.partitionScheme}
           onChange={(e) => {
             const newPartitionScheme = e.target.value as 'lomuto' | 'hoare'
-            // If switching to Hoare and current pivot is 'last', change it to 'first'
+            // Hoare cannot use the last element as pivot.
             const newPivotStrategy = newPartitionScheme === 'hoare' && cfg.pivotStrategy === 'last' ? 'first' : cfg.pivotStrategy
             onConfigChange({ ...cfg, partitionScheme: newPartitionScheme, pivotStrategy: newPivotStrategy })
           }}

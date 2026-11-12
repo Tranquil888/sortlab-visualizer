@@ -28,7 +28,6 @@ interface ControlsPanelProps {
   onToggleAdvancedSettings: () => void
   showAdvancedSettings: boolean
   hasConfigurableOptions: boolean
-  // Custom array props
   showCustomArray: boolean
   customArrayInput: string
   customArrayError: string
@@ -62,7 +61,6 @@ export default function ControlsPanel({
   onToggleAdvancedSettings,
   showAdvancedSettings,
   hasConfigurableOptions,
-  // Custom array props
   showCustomArray,
   customArrayInput,
   customArrayError,
@@ -77,7 +75,6 @@ export default function ControlsPanel({
     <div className="ui-panel space-y-4">
       <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100">{t.controls.title}</h2>
 
-      {/* Algorithm Selection */}
       <div>
         <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.algorithm}
@@ -96,7 +93,6 @@ export default function ControlsPanel({
         </select>
       </div>
 
-      {/* Array Size */}
       <div>
         <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.arraySize}: {arraySize}
@@ -112,7 +108,6 @@ export default function ControlsPanel({
         />
       </div>
 
-      {/* Array Type */}
       <div>
         <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.arrayDistribution}
@@ -141,7 +136,6 @@ export default function ControlsPanel({
         </div>
       </div>
 
-      {/* Custom Array Button */}
       <div>
         <button
           onClick={onToggleCustomArray}
@@ -152,7 +146,6 @@ export default function ControlsPanel({
         </button>
       </div>
 
-      {/* Custom Array Input */}
       {(showCustomArray || customArrayError) && (
         <div className="space-y-3">
           <div>
@@ -192,7 +185,6 @@ export default function ControlsPanel({
         </div>
       )}
 
-      {/* Speed */}
       <div>
         <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
           {t.controls.speed}: {speed}{t.controls.speedUnit}
@@ -207,11 +199,9 @@ export default function ControlsPanel({
         />
       </div>
 
-      {/* Sound Controls */}
       <div className="space-y-4">
         <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">{t.sound.title}</h3>
         
-        {/* Sound Toggle */}
         <div>
           <label className="flex items-center">
             <input
@@ -227,7 +217,6 @@ export default function ControlsPanel({
           </label>
         </div>
 
-        {/* Volume Control */}
         {soundConfig.enabled && (
           <div>
             <label className="block text-sm text-neutral-800 dark:text-neutral-300 mb-1">
@@ -245,7 +234,6 @@ export default function ControlsPanel({
         )}
       </div>
 
-      {/* Show Bar Values Toggle */}
       <div>
         <label className="flex items-center">
           <input
@@ -258,7 +246,6 @@ export default function ControlsPanel({
         </label>
       </div>
 
-      {/* Custom Algorithm Toggle */}
       <div>
         <button
           onClick={onToggleCustomAlgorithm}
@@ -269,7 +256,6 @@ export default function ControlsPanel({
         </button>
       </div>
 
-      {/* Advanced Settings Toggle */}
       {hasConfigurableOptions && (
         <div>
           <button
@@ -282,7 +268,6 @@ export default function ControlsPanel({
         </div>
       )}
 
-      {/* Control Buttons */}
       <div className="space-y-2">
         <button
           onClick={onGenerateArray}

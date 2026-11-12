@@ -94,7 +94,7 @@ type AppAction =
   | { type: 'CLEAR_CUSTOM_ARRAY_ERROR' }
   | { type: 'SET_CUSTOM_ARRAY_ERROR'; payload: string }
 
-// Sound generation function (moved outside component for reducer access)
+// Lives outside the component so the reducer can call it.
 const playStepSound = (step: SortStep, soundConfig: SoundConfig) => {
   if (!soundConfig.enabled || !audioManager.isReady() || !step.soundData) {
     return
@@ -142,11 +142,9 @@ function appReducer(state: AppState, action: AppAction): AppState {
       let steps: SortStep[]
       
       if (action.payload === 'custom' && state.customAlgorithmCode) {
-        // Use custom algorithm if available
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm with configuration
         const algorithm = algorithms[action.payload]
         const config = algorithm.hasConfigurableOptions 
           ? defaultConfigs[action.payload as keyof typeof defaultConfigs] as AlgorithmConfig
@@ -170,17 +168,14 @@ function appReducer(state: AppState, action: AppAction): AppState {
     }
 
     case 'GENERATE_ARRAY': {
-      // Generate new array based on current array type
-      // Always preserve custom array data for later use
+      // Rebuild in place; customArrayData is kept for later switches.
       const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.arrayType === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
-        // Use custom algorithm if available
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm with configuration
         const algorithm = algorithms[state.algorithm]
         const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
         steps = algorithm.sortFunction(newArray, config)
@@ -194,23 +189,19 @@ function appReducer(state: AppState, action: AppAction): AppState {
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
         changeDetection: null,
-        // Never clear custom array data - preserve it for the entire session
         customArrayError: '',
       }
     }
 
     case 'SET_ARRAY_SIZE': {
-      // Generate new array with new size
-      // Always preserve custom array data for later use
+      // Resize while keeping customArrayData for later switches.
       const newArray = generateArray(state.arrayType, action.payload, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.arrayType === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
-        // Use custom algorithm if available
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm with configuration
         const algorithm = algorithms[state.algorithm]
         const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
         steps = algorithm.sortFunction(newArray, config)
@@ -224,12 +215,11 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
-        // Never clear custom array data - preserve it for the entire session
       }
     }
 
     case 'SET_ARRAY_TYPE': {
-      // If switching to custom array type but no custom array data exists, show error message and panel
+      // Switching type keeps customArrayData available.
       if (action.payload === 'custom' && !state.customArrayData) {
         return {
           ...state,
@@ -239,17 +229,13 @@ function appReducer(state: AppState, action: AppAction): AppState {
         }
       }
       
-      // Generate new array based on selected type
-      // Always preserve custom array data for later use
       const newArray = generateArray(action.payload, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, action.payload === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
-        // Use custom algorithm if available
         const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm with configuration
         const algorithm = algorithms[state.algorithm]
         const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
         steps = algorithm.sortFunction(newArray, config)
@@ -264,7 +250,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
         changeDetection: null,
-        // Never clear custom array data - preserve it for the entire session
       }
     }
 
@@ -272,7 +257,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return { ...state, speed: action.payload }
 
     case 'START': {
-      // Perform change detection before starting
       const changeDetection = detectAlgorithmChanges(
         state.array, 
         state.algorithm, 
@@ -301,7 +285,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
           newStats.swaps++
         }
         
-        // Play sound for this step
         setTimeout(() => playStepSound(step, state.soundConfig), 0)
         
         return {
@@ -319,7 +302,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
         const prevIndex = state.currentStepIndex - 1
         const step = state.steps[prevIndex]
         
-        // Recalculate stats up to the previous step
         const newStats = { comparisons: 0, swaps: 0 }
         for (let i = 0; i <= prevIndex; i++) {
           const currentStep = state.steps[i]
@@ -347,7 +329,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
       if (targetIndex !== state.currentStepIndex) {
         const step = state.steps[targetIndex]
         
-        // Recalculate stats up to the target step
         const newStats = { comparisons: 0, swaps: 0 }
         for (let i = 0; i <= targetIndex; i++) {
           const currentStep = state.steps[i]
@@ -371,17 +352,14 @@ function appReducer(state: AppState, action: AppAction): AppState {
     }
 
     case 'RESET': {
-      // Reset to initial array based on current array type
-      // Always preserve custom array data for later use
+      // Rebuild the starting array; customArrayData stays available.
       const initialArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX, state.arrayType === 'custom' ? state.customArrayData || undefined : undefined)
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
-        // Use custom algorithm if available
         const result = validateCustomAlgorithm(state.customAlgorithmCode, initialArray)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm
         const algorithm = algorithms[state.algorithm]
         steps = algorithm.sortFunction(initialArray)
       }
@@ -393,7 +371,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
         currentStepIndex: 0,
         isPlaying: false,
         stats: { comparisons: 0, swaps: 0 },
-        // Never clear custom array data - preserve it for the entire session
       }
     }
 
@@ -423,7 +400,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
           newStats.swaps++
         }
         
-        // Play sound for this step
         setTimeout(() => playStepSound(step, state.soundConfig), 0)
         
         return {
@@ -477,7 +453,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
       }
       
       const newArray = generateArray(state.arrayType, state.arraySize, DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX)
-      // Re-run the custom algorithm with the new array
       const result = validateCustomAlgorithm(state.customAlgorithmCode, newArray)
       
       if (result.success && result.steps) {
@@ -489,7 +464,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
           currentStepIndex: 0,
           isPlaying: false,
           stats: { comparisons: 0, swaps: 0 },
-          showCustomAlgorithm: false // Hide the custom panel when using the algorithm
+          showCustomAlgorithm: false
         }
       }
       
@@ -499,7 +474,6 @@ function appReducer(state: AppState, action: AppAction): AppState {
     case 'SET_SOUND_CONFIG': {
       const newSoundConfig = { ...state.soundConfig, ...action.payload }
       
-      // Update audio manager configuration
       audioManager.updateConfig(newSoundConfig)
       
       return {
@@ -558,11 +532,9 @@ function appReducer(state: AppState, action: AppAction): AppState {
       let steps: SortStep[]
       
       if (state.algorithm === 'custom' && state.customAlgorithmCode) {
-        // Use custom algorithm if available
         const result = validateCustomAlgorithm(state.customAlgorithmCode, action.payload)
         steps = result.success && result.steps ? result.steps : []
       } else {
-        // Use built-in algorithm with configuration
         const algorithm = algorithms[state.algorithm]
         const config = algorithm.hasConfigurableOptions ? state.algorithmConfig : undefined
         steps = algorithm.sortFunction(action.payload, config)
@@ -608,11 +580,10 @@ function getInitialState(): AppState {
   const algorithm = algorithms[initialAlgorithm]
   const steps = algorithm.sortFunction(initialArray)
 
-  // Check if dark mode is preferred
+  // Without a saved theme, follow the system preference.
   const isDark = localStorage.getItem('theme') === 'dark' || 
     (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
   
-  // Check if language is saved in localStorage
   const savedLanguage = localStorage.getItem('language') as Language
   const language = savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ru') ? savedLanguage : defaultLanguage
   
@@ -698,7 +669,6 @@ function App() {
   const [state, dispatch] = useReducer(appReducer, undefined, getInitialState)
   const intervalRef = useRef<number | null>(null)
 
-  // Initialize audio manager on first user interaction
   useEffect(() => {
     const handleUserInteraction = async () => {
       if (!audioManager.isReady()) {
@@ -711,7 +681,6 @@ function App() {
       }
     }
 
-    // Add event listeners for user interaction
     document.addEventListener('click', handleUserInteraction, { once: true })
     document.addEventListener('keydown', handleUserInteraction, { once: true })
 
@@ -721,14 +690,12 @@ function App() {
     }
   }, [])
 
-  // Initialize audio manager with current config
   useEffect(() => {
     if (audioManager.isReady()) {
       audioManager.updateConfig(state.soundConfig)
     }
   }, [state.soundConfig])
 
-  // Animation loop
   useEffect(() => {
     if (state.isPlaying) {
       intervalRef.current = window.setInterval(() => {
@@ -771,7 +738,6 @@ function App() {
     const testArray = generateArray('random', 10, 1, 100)
     dispatch({ type: 'TEST_CUSTOM_ALGORITHM', payload: { code: state.customAlgorithmCode, testArray } })
     
-    // Validate the algorithm
     const result = validateCustomAlgorithm(state.customAlgorithmCode, testArray)
     dispatch({ 
       type: 'SET_CUSTOM_ALGORITHM_RESULT', 
@@ -808,7 +774,6 @@ function App() {
     dispatch({ type: 'DETECT_NO_CHANGES', payload: null })
   }
 
-  // Custom array handlers
   const handleToggleCustomArray = () => {
     dispatch({ type: 'TOGGLE_CUSTOM_ARRAY' })
   }
@@ -907,7 +872,6 @@ function App() {
               onToggleAdvancedSettings={handleToggleAdvancedSettings}
               showAdvancedSettings={state.showAdvancedSettings}
               hasConfigurableOptions={algorithms[state.algorithm].hasConfigurableOptions}
-              // Custom array props
               showCustomArray={state.showCustomArray}
               customArrayInput={state.customArrayInput}
               customArrayError={state.customArrayError}
@@ -920,14 +884,12 @@ function App() {
 
           {/* Right Column - Visualization and Algorithm Info */}
           <div className="lg:col-span-3 space-y-6">
-            {/* Visualization Canvas */}
             <VisualizationCanvas
               array={currentArray}
               currentStep={currentStep}
               showBarValues={state.showBarValues}
             />
 
-            {/* Control Bar */}
             <ControlBar
               currentStepIndex={state.currentStepIndex}
               totalSteps={state.steps.length}
@@ -938,7 +900,6 @@ function App() {
               onSeek={(stepIndex) => dispatch({ type: 'SEEK_TO_STEP', payload: stepIndex })}
             />
 
-            {/* Advanced Settings Panel */}
             {state.showAdvancedSettings && algorithms[state.algorithm].hasConfigurableOptions && (
               <AdvancedSettingsPanel
                 algorithm={state.algorithm}
@@ -948,7 +909,6 @@ function App() {
               />
             )}
 
-            {/* Algorithm Info Panel or Custom Algorithm Panel */}
             {state.showCustomAlgorithm ? (
               <CustomAlgorithmPanel
                 isVisible={true}
@@ -973,7 +933,6 @@ function App() {
         </div>
       </div>
 
-      {/* Change Detection Notification */}
       {state.changeDetection && (
         <ChangeDetectionNotification
           detection={state.changeDetection}

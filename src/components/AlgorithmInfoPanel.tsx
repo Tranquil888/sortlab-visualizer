@@ -18,7 +18,6 @@ export default function AlgorithmInfoPanel({
 }: AlgorithmInfoPanelProps) {
   const { t } = useI18n()
 
-  // Show message when custom algorithm is selected but no valid code exists
   if (isCustomAlgorithm && !hasValidCustomCode) {
     return (
       <div className="ui-panel">
@@ -40,7 +39,6 @@ export default function AlgorithmInfoPanel({
   return (
     <div className="ui-panel">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {/* Algorithm Name and Description */}
         <div className="md:col-span-2">
           <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 mb-2">
             {t.algorithms[algorithm.id]?.name || algorithm.name}
@@ -50,7 +48,6 @@ export default function AlgorithmInfoPanel({
           </p>
         </div>
 
-        {/* Complexity */}
         <div>
           <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 mb-2">
             {t.algorithmInfo.timeComplexity}
@@ -79,7 +76,6 @@ export default function AlgorithmInfoPanel({
           </div>
         </div>
 
-        {/* Live Stats */}
         <div>
           <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 mb-2">
             {t.algorithmInfo.liveStatistics}
@@ -97,7 +93,6 @@ export default function AlgorithmInfoPanel({
         </div>
       </div>
 
-      {/* Pseudocode - Full Width Below */}
       <div className="mt-6 pt-6 border-t border-neutral-500 dark:border-neutral-600">
         <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           {t.algorithmInfo.pseudocode}

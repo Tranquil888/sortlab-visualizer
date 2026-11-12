@@ -17,7 +17,6 @@ export function countingSort(array: number[]): SortStep[] {
   const count = new Array(range).fill(0)
   const output = new Array(arr.length).fill(0)
 
-  // Count occurrences of each value
   for (let i = 0; i < arr.length; i++) {
     count[arr[i] - min]++
     steps.push({
@@ -28,7 +27,6 @@ export function countingSort(array: number[]): SortStep[] {
     })
   }
 
-  // Modify count to store actual positions
   for (let i = 1; i < range; i++) {
     count[i] += count[i - 1]
   }
@@ -50,7 +48,7 @@ export function countingSort(array: number[]): SortStep[] {
     })
   }
 
-  // Final step - ensure array is fully sorted
+  // Output holds the sorted result; copy it back for the final step.
   for (let i = 0; i < arr.length; i++) {
     arr[i] = output[i]
   }
@@ -61,7 +59,6 @@ export function countingSort(array: number[]): SortStep[] {
     description: 'Counting sort complete',
   })
 
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

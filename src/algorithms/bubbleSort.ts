@@ -9,7 +9,6 @@ export function bubbleSort(array: number[], config?: BubbleSortConfig): SortStep
   const steps: SortStep[] = []
   const arr = [...array] // Clone to avoid mutation
   
-  // Use provided config or defaults
   const cfg = config || { direction: 'ascending', earlyExit: true }
   const { direction, earlyExit } = cfg
 
@@ -20,7 +19,6 @@ export function bubbleSort(array: number[], config?: BubbleSortConfig): SortStep
     let swapped = false
     
     for (let j = 0; j < arr.length - i - 1; j++) {
-      // Compare step
       steps.push({
         array: [...arr],
         action: 'compare',
@@ -29,7 +27,6 @@ export function bubbleSort(array: number[], config?: BubbleSortConfig): SortStep
       })
 
       if (compare(arr[j], arr[j + 1])) {
-        // Swap step
         ;[arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
         swapped = true
         steps.push({
@@ -41,13 +38,11 @@ export function bubbleSort(array: number[], config?: BubbleSortConfig): SortStep
       }
     }
     
-    // Early exit if no swaps occurred in this pass
     if (earlyExit && !swapped) {
       break
     }
   }
 
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

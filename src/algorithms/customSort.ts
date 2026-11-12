@@ -1,12 +1,10 @@
 import type { SortStep } from './types'
 
 export function customSort(array: number[]): SortStep[] {
-  // This is a placeholder implementation
-  // The actual implementation will be provided by the user's code
+  // Fallback until the user's own implementation is loaded.
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Default bubble sort implementation as fallback
   for (let i = 0; i < arr.length - 1; i++) {
     for (let j = 0; j < arr.length - i - 1; j++) {
       steps.push({

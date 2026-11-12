@@ -8,15 +8,11 @@ export interface ChangeDetectionResult {
   message?: string
 }
 
-/**
- * Detects if running an algorithm on an array will produce changes
- */
 export function detectAlgorithmChanges(
   array: number[], 
   algorithm: AlgorithmId, 
   config?: AlgorithmConfig
 ): ChangeDetectionResult {
-  // Handle empty array
   if (array.length === 0) {
     return {
       willChange: false,
@@ -24,7 +20,6 @@ export function detectAlgorithmChanges(
     }
   }
 
-  // Handle single element array
   if (array.length === 1) {
     return {
       willChange: false,
@@ -33,17 +28,14 @@ export function detectAlgorithmChanges(
   }
 
   try {
-    // Get the algorithm function
     const algorithmFunc = algorithms[algorithm].sortFunction
     
-    // Run algorithm on a copy of the array
+    // Sort a copy so the caller's array is never mutated.
     const resultArray = [...array]
     const steps = algorithmFunc(resultArray, config)
     
-    // Get the final state from the last step
     const finalState = steps.length > 0 ? steps[steps.length - 1].array : resultArray
     
-    // Compare original array with final state
     const changes: Array<{from: number, to: number, index: number}> = []
     let hasChanges = false
     
@@ -82,9 +74,6 @@ export function detectAlgorithmChanges(
   }
 }
 
-/**
- * Quick check if array is already sorted in ascending order
- */
 export function isSortedAscending(array: number[]): boolean {
   for (let i = 0; i < array.length - 1; i++) {
     if (array[i] > array[i + 1]) {
@@ -94,9 +83,6 @@ export function isSortedAscending(array: number[]): boolean {
   return true
 }
 
-/**
- * Quick check if array is already sorted in descending order
- */
 export function isSortedDescending(array: number[]): boolean {
   for (let i = 0; i < array.length - 1; i++) {
     if (array[i] < array[i + 1]) {
@@ -106,16 +92,11 @@ export function isSortedDescending(array: number[]): boolean {
   return true
 }
 
-/**
- * Get sorting direction from algorithm config
- */
 export function getSortDirection(algorithm: AlgorithmId, config?: AlgorithmConfig): 'ascending' | 'descending' {
-  // Handle algorithms that have direction settings
   if (algorithm === 'bubble' || algorithm === 'shaker') {
     const typedConfig = config as { direction?: 'ascending' | 'descending' }
     return typedConfig?.direction || 'ascending'
   }
   
-  // Default to ascending for all other algorithms
   return 'ascending'
 }

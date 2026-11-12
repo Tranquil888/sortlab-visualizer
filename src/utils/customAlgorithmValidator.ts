@@ -8,7 +8,7 @@ export interface ValidationResult {
 
 export function validateCustomAlgorithm(code: string, testArray: number[]): ValidationResult {
   try {
-    // Create a safe execution context
+    // The code runs through new Function, unsandboxed.
     const customSortFunction = createCustomSortFunction(code)
     
     if (typeof customSortFunction !== 'function') {
@@ -18,7 +18,6 @@ export function validateCustomAlgorithm(code: string, testArray: number[]): Vali
       }
     }
 
-    // Test the algorithm with the provided array
     const steps = customSortFunction(testArray)
     
     if (!Array.isArray(steps)) {
@@ -35,7 +34,6 @@ export function validateCustomAlgorithm(code: string, testArray: number[]): Vali
       }
     }
 
-    // Validate each step
     for (let i = 0; i < steps.length; i++) {
       const step = steps[i]
       
@@ -82,7 +80,6 @@ export function validateCustomAlgorithm(code: string, testArray: number[]): Vali
         }
       }
 
-      // Check if indices are valid
       for (const index of step.indices) {
         if (typeof index !== 'number' || index < 0 || index >= testArray.length) {
           return {
@@ -93,7 +90,6 @@ export function validateCustomAlgorithm(code: string, testArray: number[]): Vali
       }
     }
 
-    // Check if the final array is sorted
     const finalArray = steps[steps.length - 1].array
     const isSorted = finalArray.every((val: number, i: number) => i === 0 || finalArray[i - 1] <= val)
     
@@ -104,7 +100,6 @@ export function validateCustomAlgorithm(code: string, testArray: number[]): Vali
       }
     }
 
-    // Check if the final array contains the same elements as the input (no duplicates or missing elements)
     const sortedInput = [...testArray].sort((a, b) => a - b)
     const sortedOutput = [...finalArray].sort((a, b) => a - b)
     
@@ -132,13 +127,11 @@ export function validateCustomAlgorithm(code: string, testArray: number[]): Vali
 
 function createCustomSortFunction(code: string) {
   try {
-    // Create a function from the user's code
     const func = new Function('steps', `
       ${code}
       return typeof customSort === 'function' ? customSort : undefined;
     `)
     
-    // Execute the function to get the customSort function
     const steps: SortStep[] = []
     return func(steps)
   } catch (error) {

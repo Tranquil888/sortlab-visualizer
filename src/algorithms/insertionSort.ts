@@ -9,11 +9,9 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Use provided config or defaults
   const cfg = config || { search: 'linear', writeStrategy: 'swap' }
   const { search, writeStrategy } = cfg
 
-  // Binary search helper function
   function binarySearch(key: number, start: number, end: number): number {
     let left = start
     let right = end
@@ -45,10 +43,8 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
     let insertPos = i
 
     if (search === 'binary') {
-      // Use binary search to find insertion position
       insertPos = binarySearch(key, 0, i - 1)
     } else {
-      // Linear search: find position by scanning backwards
       let j = i - 1
       while (j >= 0 && arr[j] > key) {
         steps.push({
@@ -63,10 +59,8 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
     }
 
     if (writeStrategy === 'shift') {
-      // Shift strategy: save element, shift array right, place element
       let j = i - 1
 
-      // Shift elements to make space
       while (j >= insertPos) {
         steps.push({
           array: [...arr],
@@ -85,7 +79,6 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
         j--
       }
 
-      // Insert the key at the correct position
       if (insertPos !== i) {
         arr[insertPos] = key
         steps.push({
@@ -96,7 +89,6 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
         })
       }
     } else {
-      // Swap strategy: swap elements until key is in correct position
       let j = i
       while (j > insertPos) {
         steps.push({
@@ -118,7 +110,6 @@ export function insertionSort(array: number[], config?: InsertionSortConfig): So
     }
   }
 
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

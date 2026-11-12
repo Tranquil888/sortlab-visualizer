@@ -1,11 +1,8 @@
 export type SortActionType = 'compare' | 'swap' | 'merge' | 'partition' | 'heapify' | 'move'
 
-// Base configuration interface
 export interface BaseAlgorithmConfig {
-  // Common settings could be added here in the future
 }
 
-// Algorithm-specific configuration interfaces
 export interface BubbleSortConfig extends BaseAlgorithmConfig {
   direction: 'ascending' | 'descending'
   earlyExit: boolean
@@ -49,7 +46,6 @@ export interface RadixSortConfig extends BaseAlgorithmConfig {
   direction: 'LSD' | 'MSD'
 }
 
-// Union type for all algorithm configurations
 export type AlgorithmConfig = 
   | BubbleSortConfig
   | ShakerSortConfig
@@ -61,7 +57,6 @@ export type AlgorithmConfig =
   | ShellSortConfig
   | RadixSortConfig
 
-// Default configurations for each algorithm
 export const defaultConfigs = {
   bubble: { direction: 'ascending' as const, earlyExit: true },
   shaker: { direction: 'ascending' as const, earlyExit: true },
@@ -75,19 +70,18 @@ export const defaultConfigs = {
 } as const
 
 export interface SoundData {
-  frequencies: number[] // Frequencies to play for each index
+  frequencies: number[] // One per index
   maxValue: number // Maximum value in the array for frequency calculation
-  soundType: 'tone' | 'comparison' | 'slide' // Type of sound to play
+  soundType: 'tone' | 'comparison' | 'slide'
 }
 
 export interface SortStep {
   array: number[]
   action: SortActionType
-  indices: number[] // Indices being compared/swapped/moved
-  description?: string // Human-readable description
-  soundData?: SoundData // Audio data for this step
+  indices: number[]
+  description?: string
+  soundData?: SoundData
   metadata?: {
-    // Algorithm-specific information
     subarrayStart?: number
     subarrayEnd?: number
     pivotIndex?: number

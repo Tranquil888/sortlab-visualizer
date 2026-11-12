@@ -9,22 +9,18 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Use provided config or defaults
   const cfg = config || { mode: 'min' }
   const { mode } = cfg
 
   if (mode === 'double') {
-    // Double-ended selection sort
     let left = 0
     let right = arr.length - 1
 
     while (left < right) {
-      // Find both min and max in the remaining array
       let minIndex = left
       let maxIndex = left
 
       for (let j = left; j <= right; j++) {
-        // Compare with current minimum
         steps.push({
           array: [...arr],
           action: 'compare',
@@ -36,7 +32,6 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
           minIndex = j
         }
 
-        // Compare with current maximum
         steps.push({
           array: [...arr],
           action: 'compare',
@@ -49,7 +44,6 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
         }
       }
 
-      // Swap minimum to the beginning
       if (minIndex !== left) {
         ;[arr[left], arr[minIndex]] = [arr[minIndex], arr[left]]
         steps.push({
@@ -65,7 +59,6 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
         maxIndex = minIndex
       }
 
-      // Swap maximum to the end
       if (maxIndex !== right) {
         ;[arr[right], arr[maxIndex]] = [arr[maxIndex], arr[right]]
         steps.push({
@@ -80,13 +73,11 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
       right--
     }
   } else {
-    // Standard selection sort (min or max mode)
     const isMinMode = mode === 'min'
     
     for (let i = 0; i < arr.length - 1; i++) {
       let targetIndex = i
 
-      // Find minimum or maximum element in remaining array
       for (let j = i + 1; j < arr.length; j++) {
         steps.push({
           array: [...arr],
@@ -100,7 +91,6 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
         }
       }
 
-      // Swap if target is not at current position
       if (targetIndex !== i) {
         ;[arr[i], arr[targetIndex]] = [arr[targetIndex], arr[i]]
         steps.push({
@@ -113,7 +103,6 @@ export function selectionSort(array: number[], config?: SelectionSortConfig): So
     }
   }
 
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

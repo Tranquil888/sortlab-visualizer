@@ -9,7 +9,6 @@ export function heapSort(array: number[], config?: HeapSortConfig): SortStep[] {
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Use provided config or defaults
   const cfg = config || { type: 'max', heapifyMethod: 'floyd' }
   const { type, heapifyMethod } = cfg
 
@@ -69,7 +68,6 @@ export function heapSort(array: number[], config?: HeapSortConfig): SortStep[] {
     }
   }
 
-  // Sift-up heapify method (top-down)
   function siftUpHeapify() {
     for (let i = 1; i < arr.length; i++) {
       let child = i
@@ -103,7 +101,6 @@ export function heapSort(array: number[], config?: HeapSortConfig): SortStep[] {
     }
   }
 
-  // Build heap
   if (heapifyMethod === 'floyd') {
     // Floyd's bottom-up heapify (O(n))
     for (let i = Math.floor(arr.length / 2) - 1; i >= 0; i--) {
@@ -114,7 +111,6 @@ export function heapSort(array: number[], config?: HeapSortConfig): SortStep[] {
     siftUpHeapify()
   }
 
-  // Extract elements from heap one by one
   for (let i = arr.length - 1; i > 0; i--) {
     ;[arr[0], arr[i]] = [arr[i], arr[0]]
     steps.push({
@@ -130,7 +126,6 @@ export function heapSort(array: number[], config?: HeapSortConfig): SortStep[] {
     heapify(i, 0)
   }
 
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

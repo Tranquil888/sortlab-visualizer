@@ -9,11 +9,9 @@ export function shellSort(array: number[], config?: ShellSortConfig): SortStep[]
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Use provided config or defaults
   const cfg = config || { gapSequence: 'shell' }
   const { gapSequence } = cfg
 
-  // Gap sequence generators
   function* shellGaps(n: number): Generator<number> {
     for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
       yield gap
@@ -32,7 +30,6 @@ export function shellSort(array: number[], config?: ShellSortConfig): SortStep[]
   }
 
   function* ciuraGaps(n: number): Generator<number> {
-    // Ciura's gap sequence (empirically optimal for many cases)
     const ciuraSequence = [701, 301, 132, 57, 23, 10, 4, 1]
     for (const gap of ciuraSequence) {
       if (gap < n) {
@@ -41,7 +38,6 @@ export function shellSort(array: number[], config?: ShellSortConfig): SortStep[]
     }
   }
 
-  // Select gap sequence based on configuration
   let gaps: number[]
   if (gapSequence === 'knuth') {
     gaps = Array.from(knuthGaps(arr.length))
@@ -51,7 +47,6 @@ export function shellSort(array: number[], config?: ShellSortConfig): SortStep[]
     gaps = Array.from(shellGaps(arr.length))
   }
 
-  // Shell sort with the selected gap sequence
   for (const gap of gaps) {
     steps.push({
       array: [...arr],
@@ -60,12 +55,10 @@ export function shellSort(array: number[], config?: ShellSortConfig): SortStep[]
       description: `Starting pass with gap ${gap} (${gapSequence} sequence)`,
     })
 
-    // Do a gapped insertion sort for this gap size
     for (let i = gap; i < arr.length; i++) {
       const temp = arr[i]
       let j = i
 
-      // Compare elements at gap distance
       while (j >= gap && arr[j - gap] > temp) {
         steps.push({
           array: [...arr],
@@ -96,7 +89,6 @@ export function shellSort(array: number[], config?: ShellSortConfig): SortStep[]
     }
   }
 
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

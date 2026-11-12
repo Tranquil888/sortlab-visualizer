@@ -1,8 +1,3 @@
-/**
- * Audio Manager for Sorting Algorithm Visualization
- * Uses Web Audio API to generate sounds based on array values
- */
-
 export interface SoundConfig {
   enabled: boolean
   volume: number // 0.0 to 1.0
@@ -28,7 +23,7 @@ class AudioManager {
   private activeOscillators: Map<string, ActiveOscillator> = new Map()
   private isInitialized = false
   private lastSoundTime = 0
-  private soundThrottleMs = 5 // Minimum time between sounds
+  private soundThrottleMs = 5 // Minimum gap between sounds, in ms
 
   private defaultConfig: SoundConfig = {
     enabled: true,
@@ -44,17 +39,13 @@ class AudioManager {
 
   private config: SoundConfig = { ...this.defaultConfig }
 
-  /**
-   * Initialize audio context (requires user interaction)
-   */
+  // Browsers block audio until a user gesture.
   async initialize(): Promise<void> {
     if (this.isInitialized) return
 
     try {
-      // Create audio context
       this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)()
       
-      // Create master gain node for volume control
       this.masterGainNode = this.audioContext.createGain()
       this.masterGainNode.gain.value = this.config.volume
       this.masterGainNode.connect(this.audioContext.destination)
@@ -68,35 +59,22 @@ class AudioManager {
     }
   }
 
-  /**
-   * Check if audio is ready to use
-   */
   isReady(): boolean {
     return this.isInitialized && this.audioContext !== null
   }
 
-  /**
-   * Update sound configuration
-   */
   updateConfig(newConfig: Partial<SoundConfig>): void {
     this.config = { ...this.config, ...newConfig }
     
-    // Update master gain if volume changed
     if (this.masterGainNode && 'volume' in newConfig) {
       this.masterGainNode.gain.value = this.config.volume
     }
   }
 
-  /**
-   * Get current configuration
-   */
   getConfig(): SoundConfig {
     return { ...this.config }
   }
 
-  /**
-   * Calculate frequency from array value
-   */
   calculateFrequency(value: number, maxValue: number): number {
     if (maxValue === 0) return this.config.minFrequency
     
@@ -104,9 +82,6 @@ class AudioManager {
     return this.config.minFrequency + (normalized * (this.config.maxFrequency - this.config.minFrequency))
   }
 
-  /**
-   * Play a tone for a specific value
-   */
   playTone(value: number, maxValue: number, actionType: string = 'compare'): void {
     if (!this.config.enabled || !this.isReady()) return
 
@@ -121,9 +96,6 @@ class AudioManager {
     this.playFrequency(frequency, actionType)
   }
 
-  /**
-   * Play two tones for comparison
-   */
   playComparison(value1: number, value2: number, maxValue: number): void {
     if (!this.config.enabled || !this.isReady()) return
 
@@ -137,14 +109,10 @@ class AudioManager {
     const freq1 = this.calculateFrequency(value1, maxValue)
     const freq2 = this.calculateFrequency(value2, maxValue)
     
-    // Play both frequencies simultaneously
     this.playFrequency(freq1, 'compare')
     this.playFrequency(freq2, 'compare')
   }
 
-  /**
-   * Play a swap sound with pitch slide
-   */
   playSwap(fromValue: number, toValue: number, maxValue: number): void {
     if (!this.config.enabled || !this.isReady()) return
 
@@ -161,16 +129,12 @@ class AudioManager {
     this.playPitchSlide(fromFreq, toFreq)
   }
 
-  /**
-   * Play a specific frequency
-   */
   private playFrequency(frequency: number, actionType: string): void {
     if (!this.audioContext || !this.masterGainNode) return
 
     const oscillator = this.audioContext.createOscillator()
     const gainNode = this.audioContext.createGain()
 
-    // Configure oscillator based on action type
     switch (actionType) {
       case 'compare':
         oscillator.type = 'sine'
@@ -187,46 +151,37 @@ class AudioManager {
 
     oscillator.frequency.value = frequency
 
-    // Connect nodes
     oscillator.connect(gainNode)
     gainNode.connect(this.masterGainNode)
 
-    // Apply ADSR envelope
+    // ADSR envelope
     const now = this.audioContext.currentTime
     const attackTime = this.config.attack / 1000
     const decayTime = this.config.decay / 1000
     const releaseTime = this.config.release / 1000
 
-    // Attack
     gainNode.gain.setValueAtTime(0, now)
     gainNode.gain.linearRampToValueAtTime(1, now + attackTime)
 
-    // Decay to sustain
     gainNode.gain.linearRampToValueAtTime(
       this.config.sustain,
       now + attackTime + decayTime
     )
 
-    // Release
     gainNode.gain.linearRampToValueAtTime(
       0,
       now + attackTime + decayTime + releaseTime
     )
 
-    // Start and stop oscillator
     oscillator.start(now)
     oscillator.stop(now + attackTime + decayTime + releaseTime)
 
-    // Clean up after sound finishes
     oscillator.onended = () => {
       oscillator.disconnect()
       gainNode.disconnect()
     }
   }
 
-  /**
-   * Play a pitch slide effect (for swaps)
-   */
   private playPitchSlide(fromFreq: number, toFreq: number): void {
     if (!this.audioContext || !this.masterGainNode) return
 
@@ -243,7 +198,6 @@ class AudioManager {
     oscillator.connect(gainNode)
     gainNode.connect(this.masterGainNode)
 
-    // Apply envelope
     const now = this.audioContext.currentTime
     gainNode.gain.setValueAtTime(0, now)
     gainNode.gain.linearRampToValueAtTime(0.8, now + 0.01)
@@ -258,9 +212,6 @@ class AudioManager {
     }
   }
 
-  /**
-   * Stop all currently playing sounds
-   */
   stopAllSounds(): void {
     this.activeOscillators.forEach((node) => {
       try {
@@ -274,18 +225,13 @@ class AudioManager {
     this.activeOscillators.clear()
   }
 
-  /**
-   * Resume audio context if suspended (browser requirement)
-   */
+  // Browsers suspend the context after navigation or backgrounding.
   async resumeContext(): Promise<void> {
     if (this.audioContext && this.audioContext.state === 'suspended') {
       await this.audioContext.resume()
     }
   }
 
-  /**
-   * Cleanup resources
-   */
   dispose(): void {
     this.stopAllSounds()
     
@@ -299,8 +245,6 @@ class AudioManager {
   }
 }
 
-// Singleton instance
 export const audioManager = new AudioManager()
 
-// Export types
 export type { AudioManager }

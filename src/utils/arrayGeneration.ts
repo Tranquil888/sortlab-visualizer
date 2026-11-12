@@ -1,8 +1,5 @@
 import { DEFAULT_ARRAY_MIN, DEFAULT_ARRAY_MAX } from '@/config/defaults'
 
-/**
- * Generates a random array of integers
- */
 export function generateRandomArray(
   size: number,
   min: number = DEFAULT_ARRAY_MIN,
@@ -11,22 +8,17 @@ export function generateRandomArray(
   return Array.from({ length: size }, () => Math.floor(Math.random() * (max - min + 1)) + min)
 }
 
-/**
- * Generates a nearly sorted array by starting with sorted array and making random swaps
- */
 export function generateNearlySortedArray(
   size: number,
   swaps: number = Math.floor(size * 0.1),
   min: number = DEFAULT_ARRAY_MIN,
   max: number = DEFAULT_ARRAY_MAX
 ): number[] {
-  // Start with a sorted array
   const sortedArray = Array.from(
     { length: size },
     (_, i) => min + Math.floor((i * (max - min)) / (size - 1 || 1))
   )
 
-  // Make random swaps
   const array = [...sortedArray]
   for (let i = 0; i < swaps; i++) {
     const idx1 = Math.floor(Math.random() * size)
@@ -37,9 +29,6 @@ export function generateNearlySortedArray(
   return array
 }
 
-/**
- * Generates a reversed (descending) array
- */
 export function generateReversedArray(
   size: number,
   min: number = DEFAULT_ARRAY_MIN,
@@ -51,38 +40,29 @@ export function generateReversedArray(
   )
 }
 
-/**
- * Generates an array with few unique values (many duplicates)
- */
 export function generateFewUniqueArray(
   size: number,
   uniqueCount: number = Math.max(3, Math.floor(size * 0.1)),
   min: number = DEFAULT_ARRAY_MIN,
   max: number = DEFAULT_ARRAY_MAX
 ): number[] {
-  // Generate unique values
   const uniqueValues: number[] = []
   const step = (max - min) / (uniqueCount - 1 || 1)
   for (let i = 0; i < uniqueCount; i++) {
     uniqueValues.push(min + Math.floor(i * step))
   }
 
-  // Fill array with random selections from unique values
   return Array.from({ length: size }, () => {
     return uniqueValues[Math.floor(Math.random() * uniqueCount)]
   })
 }
 
-/**
- * Validates and parses custom array input string
- * Format: "11, 32, 16, 78, 56, 132"
- */
+// Format: "11, 32, 16, 78, 56, 132"
 export function validateAndParseCustomArray(input: string): {
   success: boolean
   array: number[]
   error: string
 } {
-  // Remove whitespace and check if empty
   const trimmed = input.trim()
   if (!trimmed) {
     return {
@@ -92,7 +72,6 @@ export function validateAndParseCustomArray(input: string): {
     }
   }
 
-  // Check for invalid characters (only numbers, commas, and spaces allowed)
   if (!/^[0-9,\s]+$/.test(trimmed)) {
     return {
       success: false,
@@ -101,7 +80,6 @@ export function validateAndParseCustomArray(input: string): {
     }
   }
 
-  // Split by comma and parse numbers
   const parts = trimmed.split(',').map(part => part.trim())
   const numbers: number[] = []
   
@@ -134,7 +112,6 @@ export function validateAndParseCustomArray(input: string): {
     numbers.push(num)
   }
 
-  // Check array size constraints
   if (numbers.length < 5) {
     return {
       success: false,
@@ -160,9 +137,6 @@ export function validateAndParseCustomArray(input: string): {
 
 export type ArrayType = 'random' | 'nearlySorted' | 'reversed' | 'fewUnique' | 'custom'
 
-/**
- * Generates an array based on the specified type
- */
 export function generateArray(
   type: ArrayType,
   size: number,

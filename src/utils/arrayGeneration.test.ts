@@ -31,12 +31,12 @@ describe('arrayGeneration', () => {
 
     it('should be mostly sorted', () => {
       const array = generateNearlySortedArray(20, 2)
-      // Count inversions - should be low
+      // Only a few adjacent pairs should be out of order.
       let inversions = 0
       for (let i = 0; i < array.length - 1; i++) {
         if (array[i] > array[i + 1]) inversions++
       }
-      expect(inversions).toBeLessThan(10) // Should have few inversions
+      expect(inversions).toBeLessThan(10)
     })
   })
 

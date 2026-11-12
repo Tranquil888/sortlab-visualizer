@@ -9,7 +9,6 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
   const steps: SortStep[] = []
   const arr = [...array]
   
-  // Use provided config or defaults
   const cfg = config || { direction: 'ascending', earlyExit: true }
   const { direction, earlyExit } = cfg
 
@@ -23,7 +22,6 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
   while (swapped) {
     swapped = false
 
-    // Forward pass (left to right)
     for (let i = start; i < end; i++) {
       steps.push({
         array: [...arr],
@@ -49,7 +47,6 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
     swapped = false
     end--
 
-    // Backward pass (right to left)
     for (let i = end - 1; i >= start; i--) {
       steps.push({
         array: [...arr],
@@ -70,13 +67,11 @@ export function shakerSort(array: number[], config?: ShakerSortConfig): SortStep
       }
     }
 
-    // Early exit if no swaps occurred in this full pass (forward + backward)
     if (!swapped && earlyExit) break
 
     start++
   }
 
-  // Add sound data to all steps
   const maxValue = getMaxValueFromSteps(steps)
   return addSoundToSteps(steps, maxValue)
 }

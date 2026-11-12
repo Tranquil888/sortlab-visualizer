@@ -1,6 +1,3 @@
-/**
- * Debounce function to limit how often a function can be called
- */
 export function debounce<T extends (...args: any[]) => any>(
   func: T,
   wait: number
