@@ -1,0 +1,51 @@
+name: Сообщение об ошибке
+description: Что-то работает не так, как ожидалось
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за сообщение. Не публикуйте здесь данные об уязвимостях: для них есть [SECURITY.md](https://github.com/Tranquil888/sortlab-visualizer/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Опишите ошибку и ожидаемое поведение.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыть приложение
+        2. Выбрать алгоритм
+        3. Нажать запуск
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Браузер
+      options:
+        - Chrome / Chromium
+        - Firefox
+        - Safari
+        - Edge
+        - Другой
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: ОС и версия
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Дополнительно
+      description: Скриншоты, запись экрана, сообщения консоли.
+    validations:
+      required: false

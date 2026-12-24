@@ -1,0 +1,32 @@
+name: Предложение функции
+description: Идея нового алгоритма, настройки или улучшения интерфейса
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Задача
+      description: Какую проблему решает предложение?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+      description: Опишите, как это должно работать.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+      description: Какие варианты вы рассматривали?
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Дополнительно
+      description: Ссылки, макеты, примеры.
+    validations:
+      required: false
